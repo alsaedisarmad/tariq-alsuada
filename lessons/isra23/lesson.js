@@ -485,3 +485,4 @@ renderCloseKWL();
 // ========== SHARED STATE ==========
 // vows already saved in pledge section
 // kwl saved in goals section
+boot();
