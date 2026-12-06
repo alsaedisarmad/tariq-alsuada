@@ -133,6 +133,18 @@ LESSONS = [
         verse="﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾", color="plum2",
         desktop="الثناء_على_إبراهيم_والملة_الحنيفية_وأساليب_الدعوة_سورة_النحل_120-128.html",
     ),
+    dict(
+        id="isra23", key="isra22", kit=True, name="بيان الحقوق والواجبات",
+        title="بيان الحقوق والواجبات | سورة الإسراء ٢٣–٣٠",
+        sub="تفسير سورة الإسراء ٢٣–٣٠ | الوحدة العاشرة | الدرس الثاني والعشرون",
+        desc="بيان الحقوق والواجبات: درس تفاعلي في تفسير سورة الإسراء من الآية ٢٣ إلى ٣٠. إعداد الأستاذة فاطمة الطلحي.",
+        chaps="البداية:sun,الآيات:sea,الحقوق:plum2,التدبر:rose,التطبيق:plum,الختام:ash",
+        teams="البارّات,الوصلات,المنفقات,القوّمات,الذاكرات,الشاكرات",
+        media={"__AUDIO__": ("recite.m4a", "audio/mp4")},
+        unit="الوحدة العاشرة", lesson="الدرس الثاني والعشرون", sura="سورة الإسراء", ayat="الآيات ٢٣–٣٠",
+        verse="﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾", color="plum2",
+        desktop="بيان_الحقوق_والواجبات_سورة_الإسراء_23-30.html",
+    ),
 ]
 
 
@@ -223,6 +235,7 @@ def build_lesson(L):
 
 def build_hub():
     cards = []
+    arabic_nums = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "١٠", "١١", "١٢", "١٣", "١٤", "١٥"]
     for i, L in enumerate(LESSONS):
         cards.append(
             '<a class="lcard" href="%(id)s/" style="--c:var(--%(color)s)"><span class="num">%(n)s</span>'
@@ -230,7 +243,7 @@ def build_hub():
             '<h2>%(name)s</h2><p class="q">%(verse)s</p>'
             '<div class="meta"><b>%(sura)s</b><span>%(ayat)s</span></div>'
             '<span class="go">افتحي الدرس <svg><use href="#i-next"/></svg></span></a>'
-            % dict(L, n="١٢٣٤٥٦٧٨٩"[i]))
+            % dict(L, n=arabic_nums[i] if i < len(arabic_nums) else str(i+1)))
     html = read("shared/hub.html").replace("{{CARDS}}", "\n".join(cards))
     css = read("shared/base.css") + "\n" + read("shared/hub.css")
     html = inline(html.replace("/*__CSS__*/", css), FONTS)
