@@ -933,15 +933,158 @@ a.ib{color:inherit;text-decoration:none}
   .sits{grid-template-columns:1fr}
   .flips{grid-template-columns:1fr 1fr}
 }
+/* ============================================================
+   مكونات جديدة مبتكرة لدرس الإسراء ٢٣–٣٠: الحقوق والواجبات
+   ============================================================ */
+
+/* 1. ميزان الحقوق التفاعلي - Rights Balance Scale */
+.rights-scale{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;margin:20px 0}
+.scale-pan{display:flex;flex-direction:column;align-items:center;gap:8px}
+.scale-pan .label{font-weight:700;font-size:.9rem;color:var(--ink2);text-align:center}
+.scale-pan .weight{width:100%;min-height:120px;display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding:10px;background:var(--card);border:2px dashed var(--line);border-radius:16px;transition:all .3s}
+.scale-pan .weight.has-items{border-style:solid;border-color:var(--c)}
+.scale-pan .weight-item{width:90%;padding:8px 12px;background:var(--c);color:#fff;border-radius:10px;font-weight:600;font-size:.85rem;text-align:center;animation:popIn .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.scale-pan .weight-item small{display:block;font-weight:400;font-size:.7rem;opacity:.9;margin-top:2px}
+.scale-beam{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scale-beam .fulcrum{width:8px;height:8px;border-radius:50%;background:var(--ink);z-index:2}
+.scale-beam .beam{width:120px;height:6px;background:linear-gradient(90deg,var(--ash),var(--ink2),var(--ash));border-radius:3px;position:relative;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.scale-beam .beam::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--sun);border-radius:50%;box-shadow:0 0 8px var(--sun);animation:balance 2s ease-in-out infinite}
+@keyframes balance{0%,100%{transform:translateX(-8px) rotate(-3deg)}50%{transform:translateX(8px) rotate(3deg)}}
+.scale-beam.tipped-left .beam{transform:rotate(-8deg)}
+.scale-beam.tipped-right .beam{transform:rotate(8deg)}
+.scale-beam.balanced .beam{transform:rotate(0deg);animation:none}
+.scale-beam.balanced .beam::before{background:var(--sea);box-shadow:0 0 8px var(--sea)}
+.scale-result{grid-column:1/-1;text-align:center;padding:12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-weight:700;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.scale-result.balanced{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
+.scale-result.imbalanced{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
+
+/* 2. خريطة الحقوق المتصلة - Rights Constellation Map */
+.constellation{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(ellipse at center,var(--bg2) 0%,var(--bg) 70%);border-radius:24px;overflow:hidden}
+.constellation svg{width:100%;height:100%}
+.constellation .node{cursor:pointer;transition:all .3s}
+.constellation .node circle{transition:r .3s,fill .3s,stroke .3s}
+.constellation .node text{font-family:"Body";font-size:.75rem;fill:var(--ink);pointer-events:none;opacity:0;transition:opacity .3s}
+.constellation .node.active circle{r:28;fill:var(--c);stroke:#fff;stroke-width:3}
+.constellation .node.active text{opacity:1;font-weight:700;fill:#fff;paint-order:stroke fill;stroke:#000;stroke-width:3px}
+.constellation .node:hover circle{r:24}
+.constellation .edge{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;transition:stroke .3s,stroke-width .3s}
+.constellation .edge.active{stroke:var(--c);stroke-width:2.5;stroke-dasharray:none;animation:flow 1.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-8}}
+.constellation .legend{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:8px 16px;background:var(--card);border-radius:999px;border:1.5px solid var(--line);box-shadow:var(--sh)}
+.constellation .legend-item{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.constellation .legend-dot{width:12px;height:12px;border-radius:50%}
+
+/* 3. مرآة النية - Intention Mirror */
+.intention-mirror{display:grid;gap:16px}
+.mirror-input{position:relative}
+.mirror-input textarea{width:100%;min-height:100px;resize:vertical;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;line-height:1.9;font-family:"Body";font-size:1rem;transition:border-color .3s,box-shadow .3s}
+.mirror-input textarea:focus{outline:none;border-color:var(--plum2);box-shadow:0 0 0 4px color-mix(in srgb,var(--plum2) 20%,transparent)}
+.mirror-input .hint{font-size:.85rem;color:var(--ink2);margin-top:6px;text-align:end}
+.mirror-analysis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.mirror-metric{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center;transition:all .3s}
+.mirror-metric.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.mirror-metric .icon{width:40px;height:40px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;border-radius:12px}
+.mirror-metric .icon svg{width:24px;height:24px}
+.mirror-metric .value{font-family:"Display";font-size:2rem;font-weight:700;color:var(--c);line-height:1}
+.mirror-metric .label{font-size:.8rem;color:var(--ink2);margin-top:4px;font-weight:600}
+.mirror-feedback{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center}
+.mirror-feedback.pure{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
+.mirror-feedback.mixed{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.mirror-feedback.showoff{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
+
+/* 4. بناء الدعاء - Dua Builder */
+.dua-builder{display:grid;gap:16px}
+.dua-target{background:linear-gradient(135deg,var(--seasoft),var(--card));border:2px solid var(--sea);border-radius:20px;padding:20px;text-align:center}
+.dua-target .arabic{font-family:"Mushaf";font-size:1.6rem;line-height:2.2;color:var(--sea);font-weight:700;margin-bottom:8px}
+.dua-target .meaning{font-size:.95rem;color:var(--ink2);line-height:1.8}
+.dua-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dua-word{padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:grab;transition:all .2s;user-select:none}
+.dua-word:hover{border-color:var(--plum2);transform:translateY(-2px);box-shadow:var(--sh)}
+.dua-word:active{cursor:grabbing}
+.dua-word.used{opacity:.4;pointer-events:none}
+.dua-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;padding:16px;background:var(--card);border:2px dashed var(--line);border-radius:16px;transition:border-color .3s}
+.dua-slots.ready{border-color:var(--sea);border-style:solid;background:var(--seasoft)}
+.dua-slot{min-width:80px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border-radius:10px;border:1.5px solid var(--line);font-weight:700;color:var(--ink2);transition:all .2s}
+.dua-slot.filled{background:var(--seasoft);border-color:var(--sea);color:var(--sea)}
+.dua-feedback{text-align:center;font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:center;gap:10px}
+.dua-feedback.complete{color:var(--sea)}
+.dua-feedback.incomplete{color:var(--rose)}
+
+/* 5. رحلة الرزق - Rizq Journey */
+.rizq-journey{position:relative;overflow:hidden}
+.rizq-path{position:relative;height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px}
+.rizq-path::before{content:"";position:absolute;top:50%;left:20px;right:20px;height:4px;background:linear-gradient(90deg,var(--rose),var(--sun),var(--sea));border-radius:2px;transform:translateY(-50%)}
+.rizq-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.rizq-stage .marker{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--line);z-index:2;transition:all .4s}
+.rizq-stage.active .marker{background:var(--c);border-color:var(--c);transform:scale(1.3);box-shadow:0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
+.rizq-stage.completed .marker{background:var(--sea);border-color:var(--sea)}
+.rizq-stage .label{font-size:.75rem;font-weight:700;text-align:center;color:var(--ink2);max-width:100px;line-height:1.4}
+.rizq-stage.active .label{color:var(--c);font-weight:800}
+.rizq-stage .desc{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:200px;padding:10px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-size:.8rem;line-height:1.7;text-align:center;box-shadow:var(--sh);z-index:10;margin-bottom:10px}
+.rizq-stage:hover .desc,.rizq-stage.active .desc{display:block;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.rizq-controls{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.rizq-controls button{padding:10px 20px;border-radius:999px;font-weight:700;transition:all .2s}
+.rizq-result{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;line-height:1.9;min-height:80px;display:flex;flex-direction:column;gap:8px}
+.rizq-result.expanded{border-color:var(--sea);background:var(--seasoft)}
+.rizq-result.constricted{border-color:var(--rose);background:var(--rosesoft)}
+
+/* 6. طيف الإنفاق - Spending Spectrum */
+.spending-spectrum{display:grid;gap:16px}
+.spectrum-track{position:relative;height:60px;background:linear-gradient(90deg,var(--rose) 0%,var(--sun) 50%,var(--sea) 100%);border-radius:30px;overflow:hidden}
+.spectrum-track::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#fff2 50%,transparent 100%)}
+.spectrum-labels{display:flex;justify-content:space-between;padding:0 10px;font-size:.75rem;font-weight:700;color:var(--ink2)}
+.spectrum-labels .l1{color:var(--rose)}
+.spectrum-labels .l2{color:var(--sun)}
+.spectrum-labels .l3{color:var(--sea)}
+.spectrum-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 4px 16px #0003;cursor:grab;z-index:5;transition:transform .15s,box-shadow .15s}
+.spectrum-handle:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.1)}
+.spectrum-handle::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--c)}
+.spectrum-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.spectrum-zone{padding:12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;transition:all .3s}
+.spectrum-zone.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card))}
+.spectrum-zone .icon{width:36px;height:36px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;border-radius:10px}
+.spectrum-zone .icon svg{width:20px;height:20px}
+.spectrum-zone .title{font-weight:700;font-size:.9rem;color:var(--c)}
+.spectrum-zone .desc{font-size:.75rem;color:var(--ink2);margin-top:4px;line-height:1.6}
+.spectrum-verdict{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center}
+.spectrum-verdict.qawam{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
+.spectrum-verdict.israf{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
+.spectrum-verdict.iqtar{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+
+/* 7. سلسلة العواقب - Consequence Chain */
+.consequence-chain{display:grid;gap:12px}
+.chain-link{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;transition:all .3s}
+.chain-link.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.chain-link .step{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-family:"Display";font-size:1.1rem;font-weight:700;flex:none}
+.chain-link .cause,.chain-link .effect{font-weight:600;line-height:1.7}
+.chain-link .cause{color:var(--ink)}
+.chain-link .effect{color:var(--c)}
+.chain-link .arrow{color:var(--ink2);font-size:1.5rem;flex:none;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.chain-link .evidence{font-size:.8rem;color:var(--ink2);background:var(--bg2);padding:6px 10px;border-radius:8px;max-width:200px}
+
+/* Responsive for new components */
+@media (max-width:980px){
+  .rights-scale{grid-template-columns:1fr;gap:16px}
+  .scale-beam{order:-1}
+  .scale-beam .beam{width:80%}
+  .constellation{aspect-ratio:1/1}
+  .chain-link{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto auto}
+  .chain-link .step{grid-row:1/3}
+  .chain-link .arrow{grid-column:1;grid-row:3;justify-self:center}
+  .chain-link .effect{grid-column:2;grid-row:3}
+  .chain-link .evidence{grid-column:2;grid-row:4}
+}
 @media (max-width:640px){
-  .vows.three{grid-template-columns:1fr}
-  .chests{grid-template-columns:1fr}
-  .vs2,.ideas,.flip2,.roads.three,.locks.wide .lock{grid-template-columns:1fr}
-  .hidayat{border-radius:20px}
-  .tfr{grid-template-columns:auto 1fr}
-  .tfb{grid-column:1/-1;justify-content:flex-end}
-  .flips{grid-template-columns:1fr}
-  .arkan{grid-template-columns:1fr}
+  .mirror-analysis{grid-template-columns:1fr 1fr}
+  .spectrum-zones{grid-template-columns:1fr}
+  .rizq-path{height:160px;flex-direction:column;align-items:center;justify-content:space-between;padding:20px}
+  .rizq-path::before{width:4px;height:auto;left:50%;top:20px;bottom:20px;transform:translateX(-50%)}
+  .rizq-stage{flex-direction:row;gap:12px;width:100%;justify-content:flex-start}
+  .rizq-stage .desc{left:auto;right:100%;transform:none;margin-bottom:0;margin-right:10px}
+  .rizq-stage:hover .desc,.rizq-stage.active .desc{transform:translateY(0)}
 }
 
 /* درس الحجر ٨٥–٩٩: مكوّنات خاصة بالدرس */
@@ -2514,6 +2657,418 @@ function valuesCard(O){
   $("#pPrint").onclick=()=>{if(ready())printImage(vURL,"بطاقة-قيمتي.png")};
   $("#pSave").onclick=()=>{if(ready()){sfx.win();shareImage(vURL,vFile,"بطاقة-قيمتي.png","بطاقة قيمتي")}};
   render();
+}
+
+/* ============================================================
+   مكونات جديدة مبتكرة لدرس الإسراء ٢٣–٣٠
+   ============================================================ */
+
+/* 1. ميزان الحقوق التفاعلي */
+function rightsScaleInit(scaleSel, leftItems, rightItems, fbSel, onBalanced){
+  const leftPan=$(scaleSel+" .left .weight");
+  const rightPan=$(scaleSel+" .right .weight");
+  const beam=$(scaleSel+" .beam");
+  const result=$(scaleSel+" .scale-result");
+  let leftCount=0, rightCount=0;
+  const totalLeft=leftItems.length, totalRight=rightItems.length;
+  
+  function updateBalance(){
+    const diff=leftCount-rightCount;
+    beam.classList.remove("tipped-left","tipped-right","balanced");
+    if(diff>1) beam.classList.add("tipped-left");
+    else if(diff<-1) beam.classList.add("tipped-right");
+    else beam.classList.add("balanced");
+    
+    if(leftCount===totalLeft && rightCount===totalRight){
+      result.className="scale-result balanced";
+      result.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24"><use href="#i-check"/></svg> الميزان مستقر — الحقوق متوازنة';
+      if(onBalanced){onBalanced(); confetti(); sfx.win()}
+    }else if(leftCount>0 || rightCount>0){
+      result.className="scale-result imbalanced";
+      result.textContent=`الجانب الأيمن: ${rightCount}/${totalRight} — الجانب الأيسر: ${leftCount}/${totalLeft} — أكملي الميزان`;
+    }
+  }
+  
+  // Make items draggable
+  $$(scaleSel+" .weight-item").forEach(item=>{
+    item.draggable=true;
+    item.ondragstart=e=>{e.dataTransfer.setData("text",item.dataset.side+","+item.dataset.id); item.classList.add("dragging"); sfx.tap()};
+    item.ondragend=e=>{item.classList.remove("dragging")};
+  });
+  
+  [leftPan, rightPan].forEach(pan=>{
+    pan.ondragover=e=>{e.preventDefault(); pan.classList.add("drag-over")};
+    pan.ondragleave=e=>{pan.classList.remove("drag-over")};
+    pan.ondrop=e=>{
+      e.preventDefault(); pan.classList.remove("drag-over");
+      const [side,id]=e.dataTransfer.getData("text").split(",");
+      const targetSide=pan.closest(".scale-pan").classList.contains("left")?"left":"right";
+      if(side!==targetSide) return; // Can't move to same side
+      
+      const item=$$(scaleSel+` .weight-item[data-side="${side}"][data-id="${id}"]`)[0];
+      if(!item || item.classList.contains("placed")) return;
+      
+      item.classList.add("placed");
+      pan.appendChild(item);
+      if(targetSide==="left") leftCount++; else rightCount++;
+      updateBalance();
+      sfx.ok();
+    };
+  });
+  
+  updateBalance();
+}
+
+/* 2. خريطة الحقوق المتصلة */
+function constellationInit(sel, nodes, edges, onComplete){
+  const svg=$(sel+" svg");
+  const legend=$(sel+" .legend");
+  let activeNode=null;
+  let completed=0;
+  
+  // Build SVG
+  svg.innerHTML=`
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--line)"/>
+      </marker>
+    </defs>
+    ${edges.map(([from,to])=>`<line class="edge" data-from="${from}" data-to="${to}" marker-end="url(#arrowhead)"/>`).join("")}
+    ${nodes.map((n,i)=>`<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})">
+      <circle r="18" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <text text-anchor="middle" dominant-baseline="middle" dy="0.35em">${n.label}</text>
+    </g>`).join("")}
+  `;
+  
+  // Position edges
+  function positionEdges(){
+    $$(sel+" .edge").forEach(line=>{
+      const fromNode=$(sel+` .node[data-id="${line.dataset.from}"]`);
+      const toNode=$(sel+` .node[data-id="${line.dataset.to}"]`);
+      if(fromNode && toNode){
+        const fromRect=fromNode.getBoundingClientRect();
+        const toRect=toNode.getBoundingClientRect();
+        const svgRect=svg.getBoundingClientRect();
+        line.setAttribute("x1",fromRect.left-svgRect.left);
+        line.setAttribute("y1",fromRect.top-svgRect.top);
+        line.setAttribute("x2",toRect.left-svgRect.left);
+        line.setAttribute("y2",toRect.top-svgRect.top);
+      }
+    });
+  }
+  
+  // Node click
+  $$(sel+" .node").forEach(node=>{
+    node.onclick=()=>{
+      const id=node.dataset.id;
+      const nodeData=nodes.find(n=>n.id===id);
+      if(!nodeData) return;
+      
+      if(activeNode===id){
+        node.classList.remove("active");
+        $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
+        activeNode=null;
+        $(fbSel).textContent="اضغطي على عقدة لاستكشاف الحق";
+        return;
+      }
+      
+      $$(sel+" .node").forEach(n=>n.classList.remove("active"));
+      $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
+      node.classList.add("active");
+      activeNode=id;
+      
+      // Highlight connected edges
+      $$(sel+` .edge[data-from="${id}"]`).forEach(e=>e.classList.add("active"));
+      $$(sel+` .edge[data-to="${id}"]`).forEach(e=>e.classList.add("active"));
+      
+      $(fbSel).innerHTML=`<b>${nodeData.label}</b>: ${nodeData.detail}<br><small>${nodeData.ayah}</small>`;
+      sfx.ok();
+      
+      if(!node.classList.contains("visited")){
+        node.classList.add("visited");
+        completed++;
+        if(completed===nodes.length){
+          $(fbSel).className="fb ok";
+          $(fbSel).innerHTML+="<br><b>أحسنتِ! اكتملت خريطة الحقوق</b>";
+          confetti(); sfx.win();
+          if(onComplete) onComplete();
+        }
+      }
+    };
+  });
+  
+  // Resize handler
+  new ResizeObserver(positionEdges).observe(svg);
+  positionEdges();
+  
+  // Legend
+  legend.innerHTML=nodes.map(n=>`<span class="legend-item"><span class="legend-dot" style="background:${n.color}"></span>${n.label}</span>`).join("");
+}
+
+/* 3. مرآة النية */
+function intentionMirrorInit(sel, keywords){
+  const textarea=$(sel+" textarea");
+  const metrics=$(sel+" .mirror-metric");
+  const feedback=$(sel+" .mirror-feedback");
+  
+  const categories={
+    pure:["لله","وجه الله","إخلاص","نية صالحة","ابتغاء الأجر","رضا الرب"],
+    mixed:["الناس","السمعة","الرياء","المدح","الشكر","المصلحة"],
+    showoff:["تفاخر","تكبر","استعلاء","مباهاة","رياء محض"]
+  };
+  
+  textarea.oninput=()=>{
+    const text=textarea.value;
+    let scores={pure:0,mixed:0,showoff:0};
+    
+    Object.entries(categories).forEach(([cat,words])=>{
+      words.forEach(w=>{
+        const regex=new RegExp(w,"gi");
+        const matches=text.match(regex);
+        if(matches) scores[cat]+=matches.length;
+      });
+    });
+    
+    metrics.forEach(m=>{
+      const cat=m.dataset.cat;
+      const val=scores[cat]||0;
+      m.querySelector(".value").textContent=ar(val);
+      m.classList.toggle("active",val>0);
+    });
+    
+    const total=scores.pure+scores.mixed+scores.showoff;
+    if(total===0){
+      feedback.className="mirror-feedback";
+      feedback.textContent="اكتبي نيتك لتحليلها";
+    }else if(scores.pure>scores.mixed+scores.showoff){
+      feedback.className="mirror-feedback pure";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> نية خالصة — تقبل الله';
+    }else if(scores.showoff>0){
+      feedback.className="mirror-feedback showoff";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-alert"/></svg> حذارِ الرياء — أصلحي النية';
+    }else{
+      feedback.className="mirror-feedback mixed";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-help"/></svg> نية مختلطة — جردي قلبك';
+    }
+  };
+}
+
+/* 4. بناء الدعاء */
+function duaBuilderInit(sel, targetDua, words, onComplete){
+  const slots=$(sel+" .dua-slots");
+  const wordPool=$(sel+" .dua-words");
+  const feedback=$(sel+" .dua-feedback");
+  let placed=0;
+  const total=targetDua.length;
+  
+  // Render target
+  $(sel+" .dua-target .arabic").textContent=targetDua.join(" ");
+  $(sel+" .dua-target .meaning").textContent=targetDua.map(w=>w.meaning).join(" — ");
+  
+  // Render word pool (shuffled)
+  wordPool.innerHTML=shuffle(words.map((w,i)=>({...w,id:i}))).map(w=>`<button class="dua-word" data-id="${w.id}" draggable="true">${w.text}</button>`).join("");
+  
+  // Drag and drop
+  $$(sel+" .dua-word").forEach(word=>{
+    word.ondragstart=e=>{e.dataTransfer.setData("text",word.dataset.id); word.classList.add("dragging"); sfx.tap()};
+    word.ondragend=e=>{word.classList.remove("dragging")};
+  });
+  
+  slots.ondragover=e=>{e.preventDefault(); slots.classList.add("drag-over")};
+  slots.ondragleave=e=>{slots.classList.remove("drag-over")};
+  slots.ondrop=e=>{
+    e.preventDefault(); slots.classList.remove("drag-over");
+    const id=e.dataTransfer.getData("text");
+    const word=$$(sel+`.dua-word[data-id="${id}"]`)[0];
+    if(!word || word.classList.contains("used")) return;
+    
+    // Create slot element
+    const slot=document.createElement("div");
+    slot.className="dua-slot filled";
+    slot.textContent=word.textContent;
+    slot.dataset.id=id;
+    slots.appendChild(slot);
+    
+    word.classList.add("used");
+    placed++;
+    
+    if(placed===total){
+      slots.classList.add("ready");
+      feedback.className="dua-feedback complete";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> الدعاء مكتمل — اللهم تقبل';
+      if(onComplete){onComplete(); confetti(); sfx.win()}
+    }else{
+      feedback.className="dua-feedback incomplete";
+      feedback.textContent=`أكمل الدعاء: ${placed}/${total}`;
+    }
+    sfx.ok();
+  };
+  
+  // Click to add (alternative to drag)
+  $$(sel+" .dua-word").forEach(word=>{
+    word.onclick=()=>{
+      if(word.classList.contains("used")) return;
+      const event=new DragEvent("drop",{dataTransfer:{getData:()=>word.dataset.id}});
+      slots.dispatchEvent(event);
+    };
+  });
+}
+
+/* 5. رحلة الرزق */
+function rizqJourneyInit(sel, stages, onComplete){
+  const path=$(sel+" .rizq-path");
+  let current=0;
+  let completed=0;
+  
+  path.innerHTML=stages.map((s,i)=>`<div class="rizq-stage" data-i="${i}" style="--c:${s.color}">
+    <div class="marker"></div>
+    <div class="label">${s.label}</div>
+    <div class="desc">${s.desc}</div>
+  </div>`).join("");
+  
+  const stageEls=$$(sel+" .rizq-stage");
+  stageEls.forEach((el,i)=>{
+    el.onclick=()=>{
+      if(i!==current && i!==current-1) return; // Can only go forward or revisit
+      if(i===current){
+        el.classList.add("active");
+        $(sel+" .rizq-result").className="rizq-result expanded";
+        $(sel+" .rizq-result").innerHTML=`<b>${stages[i].label}</b>: ${stages[i].detail}<br><small>${stages[i].ayah}</small>`;
+        sfx.ok();
+      }
+    };
+  });
+  
+  $(sel+" .rizq-next").onclick=()=>{
+    if(current>=stages.length) return;
+    const el=stageEls[current];
+    el.classList.remove("active");
+    el.classList.add("completed");
+    completed++;
+    current++;
+    if(current<stages.length){
+      stageEls[current].classList.add("active");
+      $(sel+" .rizq-result").className="rizq-result expanded";
+      $(sel+" .rizq-result").innerHTML=`<b>${stages[current].label}</b>: ${stages[current].detail}<br><small>${stages[current].ayah}</small>`;
+      sfx.ok();
+    }else{
+      $(sel+" .rizq-result").className="rizq-result expanded";
+      $(sel+" .rizq-result").innerHTML="<b>انتهت الرحلة</b> — إن ربك يبسط الرزق لمن يشاء ويقدر، إنه كان بعباده خبيراً بصيراً";
+      if(onComplete){onComplete(); confetti(); sfx.win()}
+    }
+  };
+  
+  $(sel+" .rizq-reset").onclick=()=>{
+    stageEls.forEach(el=>el.classList.remove("active","completed"));
+    current=0; completed=0;
+    stageEls[0].classList.add("active");
+    $(sel+" .rizq-result").className="rizq-result";
+    $(sel+" .rizq-result").innerHTML="اضغطي «التالي» لبدء الرحلة";
+  };
+  
+  // Init first stage
+  stageEls[0].classList.add("active");
+}
+
+/* 6. طيف الإنفاق */
+function spendingSpectrumInit(sel, zones, onVerdict){
+  const handle=$(sel+" .spectrum-handle");
+  const track=$(sel+" .spectrum-track");
+  const zonesEl=$(sel+" .spectrum-zones");
+  const verdict=$(sel+" .spectrum-verdict");
+  let position=50; // 0-100
+  
+  zonesEl.innerHTML=zones.map((z,i)=>`<div class="spectrum-zone" data-i="${i}" style="--c:${z.color}">
+    <div class="icon"><svg viewBox="0 0 24 24">${z.icon}</svg></div>
+    <div class="title">${z.title}</div>
+    <div class="desc">${z.desc}</div>
+  </div>`).join("");
+  
+  const zoneEls=$$(sel+" .spectrum-zone");
+  
+  function updateHandle(pos){
+    position=Math.max(0,Math.min(100,pos));
+    handle.style.left=position+"%";
+    handle.style.setProperty("--c", getZoneColor(position));
+    handle.querySelector("::before")?.style.setProperty("background", getZoneColor(position));
+    
+    // Update zones
+    zoneEls.forEach((z,i)=>{
+      const zone=zones[i];
+      const inZone=position>=zone.range[0] && position<=zone.range[1];
+      z.classList.toggle("active",inZone);
+    });
+    
+    // Update verdict
+    const zone=zones.find(z=>position>=z.range[0] && position<=z.range[1]);
+    if(zone){
+      verdict.className=`spectrum-verdict ${zone.verdict}`;
+      verdict.textContent=zone.verdictText;
+      if(onVerdict) onVerdict(zone);
+    }
+  }
+  
+  function getZoneColor(pos){
+    const zone=zones.find(z=>pos>=z.range[0] && pos<=z.range[1]);
+    return zone?zone.color:"var(--line)";
+  }
+  
+  // Drag handle
+  let dragging=false;
+  handle.onmousedown=e=>{dragging=true; e.preventDefault(); sfx.tap()};
+  document.onmousemove=e=>{
+    if(!dragging) return;
+    const rect=track.getBoundingClientRect();
+    const pos=((e.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  document.onmouseup=()=>{if(dragging){dragging=false; sfx.ok()}};
+  
+  // Touch
+  handle.ontouchstart=e=>{dragging=true; sfx.tap()};
+  document.ontouchmove=e=>{
+    if(!dragging) return;
+    const rect=track.getBoundingClientRect();
+    const touch=e.touches[0];
+    const pos=((touch.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  document.ontouchend=()=>{if(dragging){dragging=false; sfx.ok()}};
+  
+  // Click on track
+  track.onclick=e=>{
+    const rect=track.getBoundingClientRect();
+    const pos=((e.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  
+  updateHandle(50);
+}
+
+/* 7. سلسلة العواقب */
+function consequenceChainInit(sel, links, onComplete){
+  const container=$(sel);
+  let revealed=0;
+  
+  container.innerHTML=links.map((l,i)=>`<div class="chain-link" data-i="${i}" style="--c:${l.color}">
+    <div class="step">${ar(i+1)}</div>
+    <div class="cause">${l.cause}</div>
+    <div class="arrow">→</div>
+    <div class="effect">${l.effect}</div>
+    <div class="evidence">${l.evidence}</div>
+  </div>`).join("");
+  
+  $$(sel+" .chain-link").forEach((link,i)=>{
+    link.onclick=()=>{
+      if(link.classList.contains("active")) return;
+      link.classList.add("active");
+      revealed++;
+      sfx.ok();
+      if(revealed===links.length){
+        if(onComplete){onComplete(); confetti(); sfx.win()}
+      }
+    };
+  });
 }
 
 /* درس الحجر ٨٥–٩٩: تفاعلات المحطات (الهيكل المشترك في shared/core.js) */

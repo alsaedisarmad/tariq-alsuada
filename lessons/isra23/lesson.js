@@ -1,7 +1,7 @@
 /* ============================================================
    isra23 — الدرس الثاني والعشرون: بيان الحقوق والواجبات
    سورة الإسراء ٢٣–٣٠
-   يستخدم أدوات kit.js المشتركة (keyLock, sortInit, gapInit, huntInit, lightAll, sitInit, filmInit, mcqInit, keepFields, valuesCard)
+   يستخدم أدوات kit.js المشتركة + مكونات جديدة مبتكرة
    ============================================================ */
 
 // ========== 0 COVER ==========
@@ -92,35 +92,12 @@ const AW = {
 
 versesInit(AYAT, AW);
 
-// ========== 6 GOALS ==========
-$$(".goal").forEach(btn => btn.onclick = () => go(+btn.dataset.go));
-keepFields("#kwlIn, #kwlCol", "kwl");
-$("#kwlAdd").onclick = () => {
-  const txt = $("#kwlIn").value.trim();
-  const col = +$("#kwlCol").value;
-  if (!txt) return;
-  const kwl = store.get("kwl", {0: [], 1: [], 2: []});
-  kwl[col].push({txt, time: Date.now()});
-  store.set("kwl", kwl);
-  $("#kwlIn").value = "";
-  renderKWL();
-};
-function renderKWL() {
-  const kwl = store.get("kwl", {0: [], 1: [], 2: []});
-  const labels = ["ماذا أعرف؟", "ماذا أريد أن أعرف؟", "ماذا تعلمت؟"];
-  $("#kwl").innerHTML = labels.map((l, i) => `
-    <div class="kwl-col"><h4>${l}</h4>
-    <ul>${kwl[i].map((item, idx) => `<li>${item.txt} <button class="del" data-col="${i}" data-idx="${idx}">×</button></li>`).join("")}</ul>
-    </div>`).join("");
-  $$("#kwl .del").forEach(btn => btn.onclick = () => {
-    const col = +btn.dataset.col, idx = +btn.dataset.idx;
-    const kwl = store.get("kwl", {0: [], 1: [], 2: []});
-    kwl[col].splice(idx, 1);
-    store.set("kwl", kwl);
-    renderKWL();
-  });
-}
-renderKWL();
+// ========== 6 MEANING (Touch-Reveal) ==========
+$$(".jrow").forEach(r => r.onclick = () => {
+  if (r.classList.contains("on")) return;
+  r.classList.add("on");
+  sfx.ok();
+});
 
 // ========== 7 VOCAB ==========
 const VOC = [
@@ -181,53 +158,197 @@ $("#vgrid").onclick = e => {
   }
 };
 
-// ========== 8 PARENTS RIGHTS (sort) ==========
-sortInit("#parentSort", "#parentLanes", "#sortFb", "#resetSort", [
-  ["حق الله تعالى: ألا تعبدوا إلا إياه", "p"],
-  ["الإحسان بالقول: قولًا كريمًا، لا أف، لا تنهر", "s"],
-  ["الإحسان بالفعل: اخفض لهما جناح الذل من الرحمة", "f"],
-  ["الدعاء لهما: رب ارحمهما كما ربياني صغيرًا", "d"]
+// ========== 8 GOALS ==========
+$$(".goal").forEach(btn => btn.onclick = () => go(+btn.dataset.go));
+keepFields("#kwlIn, #kwlCol", "kwl");
+$("#kwlAdd").onclick = () => {
+  const txt = $("#kwlIn").value.trim();
+  const col = +$("#kwlCol").value;
+  if (!txt) return;
+  const kwl = store.get("kwl", {0: [], 1: [], 2: []});
+  kwl[col].push({txt, time: Date.now()});
+  store.set("kwl", kwl);
+  $("#kwlIn").value = "";
+  renderKWL();
+};
+function renderKWL() {
+  const kwl = store.get("kwl", {0: [], 1: [], 2: []});
+  const labels = ["ماذا أعرف؟", "ماذا أريد أن أعرف؟", "ماذا تعلمت؟"];
+  $("#kwl").innerHTML = labels.map((l, i) => `
+    <div class="kwl-col"><h4>${l}</h4>
+    <ul>${kwl[i].map((item, idx) => `<li>${item.txt} <button class="del" data-col="${i}" data-idx="${idx}">×</button></li>`).join("")}</ul>
+    </div>`).join("");
+  $$("#kwl .del").forEach(btn => btn.onclick = () => {
+    const col = +btn.dataset.col, idx = +btn.dataset.idx;
+    const kwl = store.get("kwl", {0: [], 1: [], 2: []});
+    kwl[col].splice(idx, 1);
+    store.set("kwl", kwl);
+    renderKWL();
+  });
+}
+renderKWL();
+
+// ========== 9 RIGHTS BALANCE SCALE (NEW) ==========
+rightsScaleInit("#rightsScale",
+  [ // left items (already in HTML)
+    {id:0, text:"حق الله: العبادة وحدها", ayah:"﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾"},
+    {id:1, text:"حق الوالدين: الإحسان بالقول", ayah:"﴿قَوْلًا كَرِيمًا﴾"},
+    {id:2, text:"حق الوالدين: الإحسان بالفعل", ayah:"﴿اخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ﴾"},
+    {id:3, text:"حق الوالدين: الدعاء", ayah:"﴿رَبِّ ارْحَمْهُمَا﴾"}
+  ],
+  [ // right items (already in HTML)
+    {id:0, text:"حق ذوي القربى: الصلة والنفقة", ayah:"﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾"},
+    {id:1, text:"حق المسكين: الإطعام والكفاية", ayah:"﴿وَالْمِسْكِينَ﴾"},
+    {id:2, text:"حق ابن السبيل: الإيواء والنفقة", ayah:"﴿وَابْنَ السَّبِيلِ﴾"},
+    {id:3, text:"القول الميسور عند العجز", ayah:"﴿فَقُل لَّهُمْ قَوْلًا مَّيْسُورًا﴾"}
+  ],
+  "#scaleResult",
+  () => {} // onBalanced
+);
+
+// ========== 10 CONSTELLATION MAP (NEW) ==========
+const constellationNodes = [
+  {id:"allah", label:"حق الله", x:400, y:80, color:"var(--plum2)", detail:"العبادة وحدها لا شريك له", ayah:"﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾"},
+  {id:"parents", label:"حق الوالدين", x:400, y:200, color:"var(--sea)", detail:"الإحسان بالقول والفعل والدعاء", ayah:"﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾"},
+  {id:"relatives", label:"ذوو القربى", x:200, y:320, color:"var(--sun)", detail:"الصلة والنفقة واجبة", ayah:"﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾"},
+  {id:"poor", label:"المساكين", x:400, y:320, color:"var(--rose)", detail:"الكفاية والإطعام", ayah:"﴿وَالْمِسْكِينَ﴾"},
+  {id:"traveler", label:"ابن السبيل", x:600, y:320, color:"var(--emerald)", detail:"الإيواء والنفقة في السفر", ayah:"﴿وَابْنَ السَّبِيلِ﴾"},
+  {id:"moderation", label:"الوسطية", x:400, y:440, color:"var(--teal)", detail:"قوام بين الإقتار والإسراف", ayah:"﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾"},
+  {id:"rizq", label:"الرزق بيد الله", x:400, y:520, color:"var(--indigo)", detail:"بسط وقدر بحكمة إلهية", ayah:"﴿يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾"}
+];
+
+const constellationEdges = [
+  ["allah","parents"],
+  ["parents","relatives"],
+  ["parents","poor"],
+  ["parents","traveler"],
+  ["relatives","moderation"],
+  ["poor","moderation"],
+  ["traveler","moderation"],
+  ["moderation","rizq"]
+];
+
+constellationInit("#constellation", constellationNodes, constellationEdges, () => {});
+
+// ========== 11 INTENTION MIRROR (NEW) ==========
+intentionMirrorInit("#intentionMirror", {
+  pure:["لله","وجه الله","إخلاص","نية صالحة","ابتغاء الأجر","رضا الرب"],
+  mixed:["الناس","السمعة","الرياء","المدح","الشكر","المصلحة"],
+  showoff:["تفاخر","تكبر","استعلاء","مباهاة","رياء محض"]
+});
+
+// ========== 12 DUA BUILDER (NEW) ==========
+const duaTarget = [
+  {text:"رَبِّ", meaning:"يا رب"},
+  {text:"ارْحَمْهُمَا", meaning:"ارحمهما"},
+  {text:"كَمَا", meaning:"كما"},
+  {text:"رَبَّيَانِي", meaning:"ربّاني"},
+  {text:"صَغِيرًا", meaning:"صغيرًا"}
+];
+
+const duaWords = [
+  {text:"رَبِّ", meaning:"يا رب"},
+  {text:"ارْحَمْهُمَا", meaning:"ارحمهما"},
+  {text:"كَمَا", meaning:"كما"},
+  {text:"رَبَّيَانِي", meaning:"ربّاني"},
+  {text:"صَغِيرًا", meaning:"صغيرًا"},
+  {text:"اللَّهُمَّ", meaning:"يا الله"},
+  {text:"وَ", meaning:"و"},
+  {text:"اغْفِرْ", meaning:"اغفر"},
+  {text:"لِي", meaning:"لي"},
+  {text:"وَلِوَالِدَيَّ", meaning:"ولوالدي"}
+];
+
+duaBuilderInit("#duaBuilder", duaTarget, duaWords, () => {});
+
+// ========== 13 SPENDING SPECTRUM (NEW) ==========
+const spendingZones = [
+  {title:"إقتار / بخل", desc:"اليد مغلولة إلى العنق — بخل بالواجب والمستحب", color:"var(--rose)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>', range:[0,30], verdict:"iqtar", verdictText:"⚠ إقتار — اليد مغلولة، ملوم محظور ﴿فَتَقْعُدَ مَلُومًا مَحْظُورًا﴾"},
+  {title:"إسراف / تبذير", desc:"اليد مبسوطة كل البسط — إنفاق في غير حق، تبذير", color:"var(--sun)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 17h-2v-2h2zm0-4h-2V7h2z"/>', range:[70,100], verdict:"israf", verdictText:"⚠ إسراف — التبذير أخوة الشياطين ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾"},
+  {title:"قوام / وسطية", desc:"بين ذلك قوام — إنفاق متوازن في الواجب والمستحب", color:"var(--sea)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/>', range:[31,69], verdict:"qawam", verdictText:"✓ قوام — وسطية محمودة ﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾"}
+];
+
+spendingSpectrumInit("#spendingSpectrum", spendingZones, (zone) => {
+  // onVerdict callback
+});
+
+// ========== 14 RIZQ JOURNEY (NEW) ==========
+const rizqStages = [
+  {label:"السعي", desc:"السعي المشروع سبب من أسباب الرزق — ﴿فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِن رِّزْقِهِ﴾", ayah:"الملك ١٥", color:"var(--sea)"},
+  {label:"التوكل", desc:"الثقة بالله بعد الأخذ بالأسباب — ﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾", ayah:"الطلاق ٣", color:"var(--sun)"},
+  {label:"البسط", desc:"الله يبسط الرزق لمن يشاء ابتلاء بالشكر — ﴿إِنَّ رَبَّكَ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ﴾", ayah:"الإسراء ٣٠", color:"var(--plum2)"},
+  {label:"القدر", desc:"الله يقدر الرزق على من يشاء ابتلاء بالصبر — ﴿وَيَقْدِرُ﴾", ayah:"الإسراء ٣٠", color:"var(--rose)"},
+  {label:"الحكمة", desc:"﴿وَلَوْ بَسَطَ اللَّهُ الرِّزْقَ لِعِبَادِهِ لَبَغَوْا فِي الْأَرْضِ﴾ — الشورى ٢٧", ayah:"الشورى ٢٧", color:"var(--teal)"}
+];
+
+rizqJourneyInit("#rizqJourney", rizqStages, () => {});
+
+// ========== 15 CONSEQUENCE CHAIN (NEW) ==========
+const consequenceLinks = [
+  {cause:"التبذير: إنفاق المال في غير حقه", effect:"متابعة لسبيل الشيطان في الإفساد", evidence:"﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾", color:"var(--rose)"},
+  {cause:"الإسراف في المباحات", effect:"ذهاب البركة من المال والرزق", evidence:"التبذير يذهب البركة — ابن القيم", color:"var(--sun)"},
+  {cause:"منع الحق الواجب (زكاة، نفقة)", effect:"الملامة والحظر من الخير", evidence:"﴿فَتَقْعُدَ مَلُومًا مَحْظُورًا﴾", color:"var(--rose)"},
+  {cause:"كفران نعمة المال", effect:"التشبه بالشيطان الكفور", evidence:"﴿وَكَانَ الشَّيْطَانُ لِرَبِّهِ كَفُورًا﴾", color:"var(--plum2)"},
+  {cause:"القوام في الإنفاق", effect:"البركة والنماء والرضا الإلهي", evidence:"﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾", color:"var(--sea)"}
+];
+
+consequenceChainInit("#consequenceChain", consequenceLinks, () => {});
+
+// ========== 16 PARENT RIGHTS (Sort) ==========
+sortInit("#parentPool", "#parentSort", "#parentFb", "#resetParent", [
+  ["قولًا كريمًا — لا أف، لا تنهر", "g"],
+  ["اخفض لهما جناح الذل من الرحمة", "g"],
+  ["رب ارحمهما كما ربياني صغيرًا", "g"],
+  ["الإنصات لهما وعدم مقاطعتهما", "g"],
+  ["تلبية طلباتهما ما لم تكن معصية", "g"],
+  ["الدعاء لهما في حياتهما وبعد مماتهما", "g"]
 ]);
 
-// ========== 9 RELATIVES & POOR (vs2 + flip2) ==========
-// vs2 handled by CSS, flip2 handled by core.js .fl click
+// ========== 17 RELATIVES & POOR ==========
+// VS2 and Flip2 handled by core.js
 
-// ========== 10 SPENDING ETIQUETTE (sort three lanes) ==========
+// ========== 18 SPENDING ETIQUETTE (Sort 3 Lanes) ==========
 sortInit("#spendPool", "#spendRoads", "#spendFb", "#resetSpend", [
-  ["الإنفاق في المعاصي والمنكرات", "l"],
-  ["الإسراف في المباحات بغير حاجة", "l"],
-  ["التبذير في الأعراس والمناسبات", "l"],
-  ["الإنفاق الواجب (زكاة، نفقة واجبة)", "m"],
-  ["الإنفاق المستحب (صدقة، هدية، صلة رحم)", "m"],
-  ["منع الواجب عن المستحقين", "r"],
-  ["البخل بالنفس والعيال", "r"],
-  ["التقتير في النفقة الواجبة", "r"]
+  ["زكاة المال", "g"],
+  ["نفقة الوالدين الواجبة", "g"],
+  ["نفقة الزوجة والأولاد", "g"],
+  ["صدقة التطوع", "g"],
+  ["هدية للأقارب", "g"],
+  ["صلة الرحم بالنفقة", "g"],
+  ["إطعام المسكين", "g"],
+  ["إيواء ابن السبيل", "g"],
+  ["الإنفاق في المعاصي", "h"],
+  ["الإسراف في الأعراس", "h"],
+  ["التبذير في الكماليات", "h"],
+  ["منع الزكاة عن مستحقيها", "h"],
+  ["البخل بالنفس والعيال", "h"],
+  ["التقتير في النفقة الواجبة", "h"]
 ]);
 
-// ========== 11 CONSEQUENCES (ideas) ==========
-// Handled by CSS .ideas grid
+// ========== 19 IDEAS ==========
+// Handled by CSS
 
-// ========== 12 BASIRA (just touch-reveal) ==========
+// ========== 20 BASIRA ==========
 $$(".jrow").forEach(r => r.onclick = () => {
   if (r.classList.contains("on")) return;
   r.classList.add("on");
   sfx.ok();
 });
 
-// ========== 13 KHASHYA (situations) ==========
+// ========== 21 KHASHYA (Situations) ==========
 sitInit("#fearHope", "#khashyaFb", [
-  ["تخافين أن تكوني من إخوان الشياطين بسبب التبذير", 0],
-  ["تخافين أن تفقري بعد غنى بسبب الإسراف", 0],
-  ["تخافين أن تحاسبي على كل درهم صرفته في غير طاعة", 0],
-  ["ترجين أن يرزقك الله من حيث لا تحتسبين", 1],
-  ["ترجين أن يجعل إنفاقك في ميزان حسناتك", 1],
-  ["ترجين أن تكوني من القوامين بين الإسراف والتقتير", 1]
-], ["خوف", "رجاء"], "أحسنتِ! الخوف والرجاء جناحا المؤمن.");
+  ["تنفقين بسخاء في غير طاعة، وتخافين أن تكوني من إخوان الشياطين", 0],
+  ["تمنعين النفقة الواجبة عن والديكِ، وتخافين الملامة والحظر", 0],
+  ["تسرفي في مالِكِ كلّه، وتخافين أن تذهبي بركة رزقكِ", 0],
+  ["تتصدقين سرًا لوجه الله، وترجين أن يتقبل الله ويبارك في رزقكِ", 1],
+  ["تصلين رحمكِ بالنفقة، وترجين أن يبسط الله لكِ في الرزق والعمر", 1],
+  ["تلتزمين القوام في ميزانيتكِ، وترجين الثبات على الوسطية", 1]
+], ["خوف", "رجاء"], "أحسنتِ! الخوف والرجاء جناحا المؤمن في باب الإنفاق.");
 
-// ========== 14 DALALA (flip2) ==========
-// Handled by core.js .fl click
+// ========== 22 DALALA ==========
+// Flip2 handled by core.js
 
-// ========== 15 DOORS (keyLock) ==========
+// ========== 23 DOORS (Key-Lock) ==========
 keyLock("#doorKeys", "#doorLocks", "#doorFb", [
   ["بر الوالدين", "مفتاح الجنة، وسبب لرضا الرب، وبركة في العمر والرزق", "بر الوالدين"],
   ["صلة الرحم", "من وصلها وصله الله، ومن قطعها قطعه الله. تزيد في الرزق والعمر", "صلة الرحم"],
@@ -238,7 +359,7 @@ keyLock("#doorKeys", "#doorLocks", "#doorFb", [
   ["الإنفاق المستحب", "صدقة تطوع، هدية، صلة رحم — تمحو الخطايا، وتضاعف الحسنات", "الإنفاق المستحب"]
 ], [], "أحسنتِ! فتحتِ أبواب البر السبعة.");
 
-// ========== 16 RAHIM (valuesCard) ==========
+// ========== 24 RAHIM (Values Card) ==========
 valuesCard({
   label: "بطاقة القيمة والمبادرة",
   def: "﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ﴾",
@@ -249,20 +370,17 @@ valuesCard({
   ]
 });
 
-// ========== 17 RIZQ (lightAll) ==========
-lightAll("#rizqGrid", ".rizq-card", () => { confetti(); sfx.win(); });
-
-// ========== 18 KEYS (keyLock) ==========
+// ========== 25 KEYS (Key-Lock) ==========
 keyLock("#keyKeys", "#keyLocks", "#keyFb", [
   ["التقديم والتأخير: حق الله → حق الوالدين → حق الأقارب", "الأولويات في الحقوق", "التقديم والتأخير"],
   ["الوسطية: لا إفراط (تبذير)، لا تفريط (إقتار)، بل قوام", "التوازن في الإنفاق", "الوسطية"],
   ["النية: الإحسان والإنفاق كله لله، لا للرياء ولا السمعة", "الإخلاص في العمل", "النية"]
 ], [], "أحسنتِ! المفاتيح الثلاثة للتدبر في يدك.");
 
-// ========== 19 DHIKR (flip2) ==========
-// Handled by core.js .fl click
+// ========== 26 DHIKR ==========
+// Flip2 handled by core.js
 
-// ========== 20 IMAN (gears + flist) ==========
+// ========== 27 IMAN (Gears + Flist) ==========
 $$(".gear").forEach(g => g.onclick = () => {
   if (g.classList.contains("on")) return;
   g.classList.add("on");
@@ -273,7 +391,7 @@ $$(".gear").forEach(g => g.onclick = () => {
 });
 keepFields(".flist textarea", "imanList");
 
-// ========== 21 CONNECT (keyLock) ==========
+// ========== 28 CONNECT (Key-Lock) ==========
 keyLock("#connectKeys", "#connectLocks", "#connectFb", [
   ["بر الوالدين", "﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾", "بر الوالدين"],
   ["صلة الرحم", "﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾", "صلة الرحم"],
@@ -283,7 +401,7 @@ keyLock("#connectKeys", "#connectLocks", "#connectFb", [
   ["الوسطية في الإنفاق", "﴿وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً…﴾", "الوسطية في الإنفاق"]
 ], [], "أحسنتِ! ربطتِ كل حق بآيته.");
 
-// ========== 22 QALQALA (hunt) ==========
+// ========== 29 QALQALA (Hunt) ==========
 huntInit("#qHunt", "#qCount", "#qBar", "#qFb", [
   ["أَفٍّ", 23, "فاء ساكنة", true],
   ["تَنْهَرْهُمَا", 23, "راء ساكنة، هاء ساكنة", true],
@@ -326,20 +444,23 @@ huntInit("#qHunt", "#qCount", "#qBar", "#qFb", [
   ["بَصِيرًا", 30, "باء ساكنة، صاد ساكنة، ياء ساكنة، راء ساكنة", true]
 ], "أحسنتِ! أتقنتِ حروف القلقلة في آيات الدرس.");
 
-// ========== 23 RESEARCH ==========
+// ========== 30 RESEARCH ==========
 // Static content
 
-// ========== 24 ATHAR ==========
+// ========== 31 ATHAR ==========
 // Static content
 
-// ========== 25 QUIZ ==========
+// ========== 32 QUIZ ==========
 mcqInit();
 
-// ========== 26 STARS ==========
+// ========== 33 TAAMMUL ==========
+// Handled by HTML onclick
+
+// ========== 34 STARS ==========
 const vows = store.get("vows", [false, false, false, false]);
 $$(".star-final").forEach((star, i) => star.classList.toggle("lit", vows[i]));
 
-// ========== 27 CLOSE ==========
+// ========== 35 CLOSE ==========
 keepFields("#kwlIn2", "kwl2");
 $("#kwlAdd2").onclick = () => {
   const txt = $("#kwlIn2").value.trim();
@@ -359,4 +480,3 @@ renderCloseKWL();
 // ========== SHARED STATE ==========
 // vows already saved in pledge section
 // kwl saved in goals section
-// weekPlan, tracker, maysur saved in connect section

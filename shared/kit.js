@@ -116,3 +116,415 @@ function valuesCard(O){
   $("#pSave").onclick=()=>{if(ready()){sfx.win();shareImage(vURL,vFile,"بطاقة-قيمتي.png","بطاقة قيمتي")}};
   render();
 }
+
+/* ============================================================
+   مكونات جديدة مبتكرة لدرس الإسراء ٢٣–٣٠
+   ============================================================ */
+
+/* 1. ميزان الحقوق التفاعلي */
+function rightsScaleInit(scaleSel, leftItems, rightItems, fbSel, onBalanced){
+  const leftPan=$(scaleSel+" .left .weight");
+  const rightPan=$(scaleSel+" .right .weight");
+  const beam=$(scaleSel+" .beam");
+  const result=$(scaleSel+" .scale-result");
+  let leftCount=0, rightCount=0;
+  const totalLeft=leftItems.length, totalRight=rightItems.length;
+  
+  function updateBalance(){
+    const diff=leftCount-rightCount;
+    beam.classList.remove("tipped-left","tipped-right","balanced");
+    if(diff>1) beam.classList.add("tipped-left");
+    else if(diff<-1) beam.classList.add("tipped-right");
+    else beam.classList.add("balanced");
+    
+    if(leftCount===totalLeft && rightCount===totalRight){
+      result.className="scale-result balanced";
+      result.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24"><use href="#i-check"/></svg> الميزان مستقر — الحقوق متوازنة';
+      if(onBalanced){onBalanced(); confetti(); sfx.win()}
+    }else if(leftCount>0 || rightCount>0){
+      result.className="scale-result imbalanced";
+      result.textContent=`الجانب الأيمن: ${rightCount}/${totalRight} — الجانب الأيسر: ${leftCount}/${totalLeft} — أكملي الميزان`;
+    }
+  }
+  
+  // Make items draggable
+  $$(scaleSel+" .weight-item").forEach(item=>{
+    item.draggable=true;
+    item.ondragstart=e=>{e.dataTransfer.setData("text",item.dataset.side+","+item.dataset.id); item.classList.add("dragging"); sfx.tap()};
+    item.ondragend=e=>{item.classList.remove("dragging")};
+  });
+  
+  [leftPan, rightPan].forEach(pan=>{
+    pan.ondragover=e=>{e.preventDefault(); pan.classList.add("drag-over")};
+    pan.ondragleave=e=>{pan.classList.remove("drag-over")};
+    pan.ondrop=e=>{
+      e.preventDefault(); pan.classList.remove("drag-over");
+      const [side,id]=e.dataTransfer.getData("text").split(",");
+      const targetSide=pan.closest(".scale-pan").classList.contains("left")?"left":"right";
+      if(side!==targetSide) return; // Can't move to same side
+      
+      const item=$$(scaleSel+` .weight-item[data-side="${side}"][data-id="${id}"]`)[0];
+      if(!item || item.classList.contains("placed")) return;
+      
+      item.classList.add("placed");
+      pan.appendChild(item);
+      if(targetSide==="left") leftCount++; else rightCount++;
+      updateBalance();
+      sfx.ok();
+    };
+  });
+  
+  updateBalance();
+}
+
+/* 2. خريطة الحقوق المتصلة */
+function constellationInit(sel, nodes, edges, onComplete){
+  const svg=$(sel+" svg");
+  const legend=$(sel+" .legend");
+  let activeNode=null;
+  let completed=0;
+  
+  // Build SVG
+  svg.innerHTML=`
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--line)"/>
+      </marker>
+    </defs>
+    ${edges.map(([from,to])=>`<line class="edge" data-from="${from}" data-to="${to}" marker-end="url(#arrowhead)"/>`).join("")}
+    ${nodes.map((n,i)=>`<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})">
+      <circle r="18" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <text text-anchor="middle" dominant-baseline="middle" dy="0.35em">${n.label}</text>
+    </g>`).join("")}
+  `;
+  
+  // Position edges
+  function positionEdges(){
+    $$(sel+" .edge").forEach(line=>{
+      const fromNode=$(sel+` .node[data-id="${line.dataset.from}"]`);
+      const toNode=$(sel+` .node[data-id="${line.dataset.to}"]`);
+      if(fromNode && toNode){
+        const fromRect=fromNode.getBoundingClientRect();
+        const toRect=toNode.getBoundingClientRect();
+        const svgRect=svg.getBoundingClientRect();
+        line.setAttribute("x1",fromRect.left-svgRect.left);
+        line.setAttribute("y1",fromRect.top-svgRect.top);
+        line.setAttribute("x2",toRect.left-svgRect.left);
+        line.setAttribute("y2",toRect.top-svgRect.top);
+      }
+    });
+  }
+  
+  // Node click
+  $$(sel+" .node").forEach(node=>{
+    node.onclick=()=>{
+      const id=node.dataset.id;
+      const nodeData=nodes.find(n=>n.id===id);
+      if(!nodeData) return;
+      
+      if(activeNode===id){
+        node.classList.remove("active");
+        $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
+        activeNode=null;
+        $(fbSel).textContent="اضغطي على عقدة لاستكشاف الحق";
+        return;
+      }
+      
+      $$(sel+" .node").forEach(n=>n.classList.remove("active"));
+      $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
+      node.classList.add("active");
+      activeNode=id;
+      
+      // Highlight connected edges
+      $$(sel+` .edge[data-from="${id}"]`).forEach(e=>e.classList.add("active"));
+      $$(sel+` .edge[data-to="${id}"]`).forEach(e=>e.classList.add("active"));
+      
+      $(fbSel).innerHTML=`<b>${nodeData.label}</b>: ${nodeData.detail}<br><small>${nodeData.ayah}</small>`;
+      sfx.ok();
+      
+      if(!node.classList.contains("visited")){
+        node.classList.add("visited");
+        completed++;
+        if(completed===nodes.length){
+          $(fbSel).className="fb ok";
+          $(fbSel).innerHTML+="<br><b>أحسنتِ! اكتملت خريطة الحقوق</b>";
+          confetti(); sfx.win();
+          if(onComplete) onComplete();
+        }
+      }
+    };
+  });
+  
+  // Resize handler
+  new ResizeObserver(positionEdges).observe(svg);
+  positionEdges();
+  
+  // Legend
+  legend.innerHTML=nodes.map(n=>`<span class="legend-item"><span class="legend-dot" style="background:${n.color}"></span>${n.label}</span>`).join("");
+}
+
+/* 3. مرآة النية */
+function intentionMirrorInit(sel, keywords){
+  const textarea=$(sel+" textarea");
+  const metrics=$(sel+" .mirror-metric");
+  const feedback=$(sel+" .mirror-feedback");
+  
+  const categories={
+    pure:["لله","وجه الله","إخلاص","نية صالحة","ابتغاء الأجر","رضا الرب"],
+    mixed:["الناس","السمعة","الرياء","المدح","الشكر","المصلحة"],
+    showoff:["تفاخر","تكبر","استعلاء","مباهاة","رياء محض"]
+  };
+  
+  textarea.oninput=()=>{
+    const text=textarea.value;
+    let scores={pure:0,mixed:0,showoff:0};
+    
+    Object.entries(categories).forEach(([cat,words])=>{
+      words.forEach(w=>{
+        const regex=new RegExp(w,"gi");
+        const matches=text.match(regex);
+        if(matches) scores[cat]+=matches.length;
+      });
+    });
+    
+    metrics.forEach(m=>{
+      const cat=m.dataset.cat;
+      const val=scores[cat]||0;
+      m.querySelector(".value").textContent=ar(val);
+      m.classList.toggle("active",val>0);
+    });
+    
+    const total=scores.pure+scores.mixed+scores.showoff;
+    if(total===0){
+      feedback.className="mirror-feedback";
+      feedback.textContent="اكتبي نيتك لتحليلها";
+    }else if(scores.pure>scores.mixed+scores.showoff){
+      feedback.className="mirror-feedback pure";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> نية خالصة — تقبل الله';
+    }else if(scores.showoff>0){
+      feedback.className="mirror-feedback showoff";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-alert"/></svg> حذارِ الرياء — أصلحي النية';
+    }else{
+      feedback.className="mirror-feedback mixed";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-help"/></svg> نية مختلطة — جردي قلبك';
+    }
+  };
+}
+
+/* 4. بناء الدعاء */
+function duaBuilderInit(sel, targetDua, words, onComplete){
+  const slots=$(sel+" .dua-slots");
+  const wordPool=$(sel+" .dua-words");
+  const feedback=$(sel+" .dua-feedback");
+  let placed=0;
+  const total=targetDua.length;
+  
+  // Render target
+  $(sel+" .dua-target .arabic").textContent=targetDua.join(" ");
+  $(sel+" .dua-target .meaning").textContent=targetDua.map(w=>w.meaning).join(" — ");
+  
+  // Render word pool (shuffled)
+  wordPool.innerHTML=shuffle(words.map((w,i)=>({...w,id:i}))).map(w=>`<button class="dua-word" data-id="${w.id}" draggable="true">${w.text}</button>`).join("");
+  
+  // Drag and drop
+  $$(sel+" .dua-word").forEach(word=>{
+    word.ondragstart=e=>{e.dataTransfer.setData("text",word.dataset.id); word.classList.add("dragging"); sfx.tap()};
+    word.ondragend=e=>{word.classList.remove("dragging")};
+  });
+  
+  slots.ondragover=e=>{e.preventDefault(); slots.classList.add("drag-over")};
+  slots.ondragleave=e=>{slots.classList.remove("drag-over")};
+  slots.ondrop=e=>{
+    e.preventDefault(); slots.classList.remove("drag-over");
+    const id=e.dataTransfer.getData("text");
+    const word=$$(sel+`.dua-word[data-id="${id}"]`)[0];
+    if(!word || word.classList.contains("used")) return;
+    
+    // Create slot element
+    const slot=document.createElement("div");
+    slot.className="dua-slot filled";
+    slot.textContent=word.textContent;
+    slot.dataset.id=id;
+    slots.appendChild(slot);
+    
+    word.classList.add("used");
+    placed++;
+    
+    if(placed===total){
+      slots.classList.add("ready");
+      feedback.className="dua-feedback complete";
+      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> الدعاء مكتمل — اللهم تقبل';
+      if(onComplete){onComplete(); confetti(); sfx.win()}
+    }else{
+      feedback.className="dua-feedback incomplete";
+      feedback.textContent=`أكمل الدعاء: ${placed}/${total}`;
+    }
+    sfx.ok();
+  };
+  
+  // Click to add (alternative to drag)
+  $$(sel+" .dua-word").forEach(word=>{
+    word.onclick=()=>{
+      if(word.classList.contains("used")) return;
+      const event=new DragEvent("drop",{dataTransfer:{getData:()=>word.dataset.id}});
+      slots.dispatchEvent(event);
+    };
+  });
+}
+
+/* 5. رحلة الرزق */
+function rizqJourneyInit(sel, stages, onComplete){
+  const path=$(sel+" .rizq-path");
+  let current=0;
+  let completed=0;
+  
+  path.innerHTML=stages.map((s,i)=>`<div class="rizq-stage" data-i="${i}" style="--c:${s.color}">
+    <div class="marker"></div>
+    <div class="label">${s.label}</div>
+    <div class="desc">${s.desc}</div>
+  </div>`).join("");
+  
+  const stageEls=$$(sel+" .rizq-stage");
+  stageEls.forEach((el,i)=>{
+    el.onclick=()=>{
+      if(i!==current && i!==current-1) return; // Can only go forward or revisit
+      if(i===current){
+        el.classList.add("active");
+        $(sel+" .rizq-result").className="rizq-result expanded";
+        $(sel+" .rizq-result").innerHTML=`<b>${stages[i].label}</b>: ${stages[i].detail}<br><small>${stages[i].ayah}</small>`;
+        sfx.ok();
+      }
+    };
+  });
+  
+  $(sel+" .rizq-next").onclick=()=>{
+    if(current>=stages.length) return;
+    const el=stageEls[current];
+    el.classList.remove("active");
+    el.classList.add("completed");
+    completed++;
+    current++;
+    if(current<stages.length){
+      stageEls[current].classList.add("active");
+      $(sel+" .rizq-result").className="rizq-result expanded";
+      $(sel+" .rizq-result").innerHTML=`<b>${stages[current].label}</b>: ${stages[current].detail}<br><small>${stages[current].ayah}</small>`;
+      sfx.ok();
+    }else{
+      $(sel+" .rizq-result").className="rizq-result expanded";
+      $(sel+" .rizq-result").innerHTML="<b>انتهت الرحلة</b> — إن ربك يبسط الرزق لمن يشاء ويقدر، إنه كان بعباده خبيراً بصيراً";
+      if(onComplete){onComplete(); confetti(); sfx.win()}
+    }
+  };
+  
+  $(sel+" .rizq-reset").onclick=()=>{
+    stageEls.forEach(el=>el.classList.remove("active","completed"));
+    current=0; completed=0;
+    stageEls[0].classList.add("active");
+    $(sel+" .rizq-result").className="rizq-result";
+    $(sel+" .rizq-result").innerHTML="اضغطي «التالي» لبدء الرحلة";
+  };
+  
+  // Init first stage
+  stageEls[0].classList.add("active");
+}
+
+/* 6. طيف الإنفاق */
+function spendingSpectrumInit(sel, zones, onVerdict){
+  const handle=$(sel+" .spectrum-handle");
+  const track=$(sel+" .spectrum-track");
+  const zonesEl=$(sel+" .spectrum-zones");
+  const verdict=$(sel+" .spectrum-verdict");
+  let position=50; // 0-100
+  
+  zonesEl.innerHTML=zones.map((z,i)=>`<div class="spectrum-zone" data-i="${i}" style="--c:${z.color}">
+    <div class="icon"><svg viewBox="0 0 24 24">${z.icon}</svg></div>
+    <div class="title">${z.title}</div>
+    <div class="desc">${z.desc}</div>
+  </div>`).join("");
+  
+  const zoneEls=$$(sel+" .spectrum-zone");
+  
+  function updateHandle(pos){
+    position=Math.max(0,Math.min(100,pos));
+    handle.style.left=position+"%";
+    handle.style.setProperty("--c", getZoneColor(position));
+    handle.querySelector("::before")?.style.setProperty("background", getZoneColor(position));
+    
+    // Update zones
+    zoneEls.forEach((z,i)=>{
+      const zone=zones[i];
+      const inZone=position>=zone.range[0] && position<=zone.range[1];
+      z.classList.toggle("active",inZone);
+    });
+    
+    // Update verdict
+    const zone=zones.find(z=>position>=z.range[0] && position<=z.range[1]);
+    if(zone){
+      verdict.className=`spectrum-verdict ${zone.verdict}`;
+      verdict.textContent=zone.verdictText;
+      if(onVerdict) onVerdict(zone);
+    }
+  }
+  
+  function getZoneColor(pos){
+    const zone=zones.find(z=>pos>=z.range[0] && pos<=z.range[1]);
+    return zone?zone.color:"var(--line)";
+  }
+  
+  // Drag handle
+  let dragging=false;
+  handle.onmousedown=e=>{dragging=true; e.preventDefault(); sfx.tap()};
+  document.onmousemove=e=>{
+    if(!dragging) return;
+    const rect=track.getBoundingClientRect();
+    const pos=((e.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  document.onmouseup=()=>{if(dragging){dragging=false; sfx.ok()}};
+  
+  // Touch
+  handle.ontouchstart=e=>{dragging=true; sfx.tap()};
+  document.ontouchmove=e=>{
+    if(!dragging) return;
+    const rect=track.getBoundingClientRect();
+    const touch=e.touches[0];
+    const pos=((touch.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  document.ontouchend=()=>{if(dragging){dragging=false; sfx.ok()}};
+  
+  // Click on track
+  track.onclick=e=>{
+    const rect=track.getBoundingClientRect();
+    const pos=((e.clientX-rect.left)/rect.width)*100;
+    updateHandle(pos);
+  };
+  
+  updateHandle(50);
+}
+
+/* 7. سلسلة العواقب */
+function consequenceChainInit(sel, links, onComplete){
+  const container=$(sel);
+  let revealed=0;
+  
+  container.innerHTML=links.map((l,i)=>`<div class="chain-link" data-i="${i}" style="--c:${l.color}">
+    <div class="step">${ar(i+1)}</div>
+    <div class="cause">${l.cause}</div>
+    <div class="arrow">→</div>
+    <div class="effect">${l.effect}</div>
+    <div class="evidence">${l.evidence}</div>
+  </div>`).join("");
+  
+  $$(sel+" .chain-link").forEach((link,i)=>{
+    link.onclick=()=>{
+      if(link.classList.contains("active")) return;
+      link.classList.add("active");
+      revealed++;
+      sfx.ok();
+      if(revealed===links.length){
+        if(onComplete){onComplete(); confetti(); sfx.win()}
+      }
+    };
+  });
+}
