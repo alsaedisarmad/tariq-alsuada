@@ -1112,6 +1112,7 @@ a.ib{color:inherit;text-decoration:none}
 .rights-cover .cover>.subtitle,
 .rights-cover .cover>.ayat-ref,
 .rights-cover .cover>.cover-meta,
+.rights-cover .cover>.namebox,
 .rights-cover .cover>.btn{
   grid-column:1;
   position:relative;
@@ -1124,6 +1125,7 @@ a.ib{color:inherit;text-decoration:none}
 .rights-cover .cover>.ayat-ref{max-width:38ch;margin:16px 0;color:var(--sea);font-family:"Mushaf";font-size:clamp(1.2rem,2vw,1.5rem);line-height:2}
 .rights-cover .cover-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .rights-cover .cover-meta .tag{white-space:nowrap}
+.rights-cover .cover>.namebox{max-width:440px;margin:0 0 10px}
 .rights-cover .cover>.btn{justify-self:start}
 .rights-cover .lanterns,
 .rights-cover .pillars{
@@ -1210,7 +1212,9 @@ a.ib{color:inherit;text-decoration:none}
   .rights-cover .cover>.subtitle,
   .rights-cover .cover>.ayat-ref,
   .rights-cover .cover>.cover-meta,
+  .rights-cover .cover>.namebox,
   .rights-cover .cover>.btn{text-align:center}
+  .rights-cover .cover>.namebox{justify-self:center}
   .rights-cover .cover-meta{justify-content:center}
   .rights-cover .cover>.btn{justify-self:center}
 }
@@ -1308,6 +1312,10 @@ a.ib{color:inherit;text-decoration:none}
     <div class="cover-meta" style="animation:popIn 0.8s ease-out forwards 2s;opacity:0">
       <span class="tag plum2">الوحدة العاشرة • الدرس ٢٢</span>
       <span class="tag">كتاب التفسير ١٤٤٨هـ • ص١٤٦–١٥٢</span>
+    </div>
+    <div class="namebox">
+      <label for="stName">اكتبي اسمك الثلاثي ليظهر في شهادتك</label>
+      <input class="field" id="stName" maxlength="40" placeholder="اسم الطالبة" autocomplete="name">
     </div>
     <button class="btn sun lg mt" data-go="1" style="animation:popIn 0.8s ease-out forwards 2.2s;opacity:0"><svg><use href="#i-play"/></svg> ابدئي الدرس</button>
   </div>
@@ -1663,8 +1671,8 @@ a.ib{color:inherit;text-decoration:none}
     <div class="side"><small>حق المسكين وابن السبيل</small><div class="q">﴿وَالْمِسْكِينَ وَابْنَ السَّبِيلِ﴾</div><span>الكفاية والإيواء — صدقة مضمونة الأجر</span></div>
   </div>
   <div class="flip2">
-    <div class="fl"><div class="front"><b>حديث الصلة</b><small>«من أحب أن يُبسط له في رزقه، وينسأ له في أثره، فليصل رحمه»</small></div><div class="back"><b>الشرح</b>صلة الرحم سبب لبسط الرزق وطول العمر — البخاري</div></div>
-    <div class="fl"><div class="front"><b>حديث المسكين</b><small>«الساعي على الأرملة والمسكين كالمجاهد في سبيل الله»</small></div><div class="back"><b>الشرح</b>كفالة المسكين وابن السبيل من أعظم القربات — البخاري ومسلم</div></div>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>حديث الصلة</b><small>«من أحب أن يُبسط له في رزقه، وينسأ له في أثره، فليصل رحمه»</small></div><div class="fc back"><b>الشرح</b>صلة الرحم سبب لبسط الرزق وطول العمر — البخاري</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>حديث المسكين</b><small>«الساعي على الأرملة والمسكين كالمجاهد في سبيل الله»</small></div><div class="fc back"><b>الشرح</b>كفالة المسكين وابن السبيل من أعظم القربات — البخاري ومسلم</div></div></button>
   </div>
 </div>
 </section>
@@ -1727,12 +1735,12 @@ a.ib{color:inherit;text-decoration:none}
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢١</i>دلالات</span><h2>دلالات <mark>الآيات</mark> — بطاقات قلب</h2>
   <div class="flip2">
-    <div class="fl"><div class="front"><b>تقديم حق الله</b><small>﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾</small></div><div class="back"><b>الدلالة</b>حق الله مقدم على كل حق — توحيد العبادة أساس الدين</div></div>
-    <div class="fl"><div class="front"><b>اقتران حق الوالدين</b><small>﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾</small></div><div class="back"><b>الدلالة</b>حق الوالدين أعظم حقوق الخلق — قرنه الله بحق نفسه</div></div>
-    <div class="fl"><div class="front"><b>النهي عن أف</b><span class="q">﴿فَلَا تَقُل لَّهُمَا أُفٍّ﴾</span></div><div class="back"><b>الدلالة</b>أدنى كلمة تأفف محرمة — الإحسان بالقول يبدأ من ترك الأذى اللفظي</div></div>
-    <div class="fl"><div class="front"><b>التبذير أخوة الشياطين</b><span class="q">﴿إِخْوَانَ الشَّيَاطِينِ﴾</span></div><div class="back"><b>الدلالة</b>الإسراف ليس مجرد سوء تدبير، بل اتباع لسبيل الشيطان</div></div>
-    <div class="fl"><div class="front"><b>القوام وسطية</b><span class="q">﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾</span></div><div class="back"><b>الدلالة</b>الإسلام دين وسطية — لا إفراط (إسراف) ولا تفريط (إقتار)</div></div>
-    <div class="fl"><div class="front"><b>البسط والقدر</b><span class="q">﴿يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾</span></div><div class="back"><b>الدلالة</b>الرزق مقدر بحكمة — البسط ابتلاء بالشكر، والقدر ابتلاء بالصبر</div></div>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>تقديم حق الله</b><small>﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾</small></div><div class="fc back"><b>الدلالة</b>حق الله مقدم على كل حق — توحيد العبادة أساس الدين</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>اقتران حق الوالدين</b><small>﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾</small></div><div class="fc back"><b>الدلالة</b>حق الوالدين أعظم حقوق الخلق — قرنه الله بحق نفسه</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>النهي عن أف</b><span class="q">﴿فَلَا تَقُل لَّهُمَا أُفٍّ﴾</span></div><div class="fc back"><b>الدلالة</b>أدنى كلمة تأفف محرمة — الإحسان بالقول يبدأ من ترك الأذى اللفظي</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>التبذير أخوة الشياطين</b><span class="q">﴿إِخْوَانَ الشَّيَاطِينِ﴾</span></div><div class="fc back"><b>الدلالة</b>الإسراف ليس مجرد سوء تدبير، بل اتباع لسبيل الشيطان</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>القوام وسطية</b><span class="q">﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾</span></div><div class="fc back"><b>الدلالة</b>الإسلام دين وسطية — لا إفراط (إسراف) ولا تفريط (إقتار)</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>البسط والقدر</b><span class="q">﴿يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾</span></div><div class="fc back"><b>الدلالة</b>الرزق مقدر بحكمة — البسط ابتلاء بالشكر، والقدر ابتلاء بالصبر</div></div></button>
   </div>
 </div>
 </section>
@@ -1785,9 +1793,9 @@ a.ib{color:inherit;text-decoration:none}
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٥</i>أذكار</span><h2>أذكار <mark>البر والوالدين</mark> — بطاقات قلب</h2>
   <div class="flip2">
-    <div class="fl"><div class="front"><b>دعاء الوالدين</b><small>﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</small></div><div class="back"><b>الوقت</b>بعد كل صلاة، وعند رؤية الوالدين، وفي السجود</div></div>
-    <div class="fl"><div class="front"><b>دعاء الرزق</b><small>«اللهم ارزقني رزقًا واسعًا حلالًا طيبًا، وبارك لي فيه»</small></div><div class="back"><b>الأساس</b>﴿إِنَّ رَبَّكَ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ﴾ — الرزق بيد الله</div></div>
-    <div class="fl"><div class="front"><b>دعاء الوسطية</b><small>«اللهم قني شر نفسي، وأعني على طاعتك، واجعلني من القوامين»</small></div><div class="back"><b>الأساس</b>﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾ — اسألي الله الثبات على الوسطية</div></div>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>دعاء الوالدين</b><small>﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</small></div><div class="fc back"><b>الوقت</b>بعد كل صلاة، وعند رؤية الوالدين، وفي السجود</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>دعاء الرزق</b><small>«اللهم ارزقني رزقًا واسعًا حلالًا طيبًا، وبارك لي فيه»</small></div><div class="fc back"><b>الأساس</b>﴿إِنَّ رَبَّكَ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ﴾ — الرزق بيد الله</div></div></button>
+    <button class="fl" type="button"><div class="in"><div class="fc front"><b>دعاء الوسطية</b><small>«اللهم قني شر نفسي، وأعني على طاعتك، واجعلني من القوامين»</small></div><div class="fc back"><b>الأساس</b>﴿وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا﴾ — اسألي الله الثبات على الوسطية</div></div></button>
   </div>
 </div>
 </section>

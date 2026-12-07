@@ -23,6 +23,7 @@
 .rights-cover .cover>.subtitle,
 .rights-cover .cover>.ayat-ref,
 .rights-cover .cover>.cover-meta,
+.rights-cover .cover>.namebox,
 .rights-cover .cover>.btn{
   grid-column:1;
   position:relative;
@@ -35,6 +36,7 @@
 .rights-cover .cover>.ayat-ref{max-width:38ch;margin:16px 0;color:var(--sea);font-family:"Mushaf";font-size:clamp(1.2rem,2vw,1.5rem);line-height:2}
 .rights-cover .cover-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .rights-cover .cover-meta .tag{white-space:nowrap}
+.rights-cover .cover>.namebox{max-width:440px;margin:0 0 10px}
 .rights-cover .cover>.btn{justify-self:start}
 .rights-cover .lanterns,
 .rights-cover .pillars{
@@ -121,7 +123,9 @@
   .rights-cover .cover>.subtitle,
   .rights-cover .cover>.ayat-ref,
   .rights-cover .cover>.cover-meta,
+  .rights-cover .cover>.namebox,
   .rights-cover .cover>.btn{text-align:center}
+  .rights-cover .cover>.namebox{justify-self:center}
   .rights-cover .cover-meta{justify-content:center}
   .rights-cover .cover>.btn{justify-self:center}
 }
