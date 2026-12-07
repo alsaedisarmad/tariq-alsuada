@@ -85,12 +85,16 @@ const ICO={drop:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><pa
   star:'<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>'};
 function valuesCard(O){
   const A=O.items;let athI=store.get("athI",-1),vURL="",vFile=null,vJob=0,vT=null;
+  if(!Number.isInteger(athI)||athI < -1||athI >= A.length)athI=-1;
   $("#athar").innerHTML=A.map(([t,s,c,,ic],i)=>`<button class="ath" style="--c:${c}" data-i="${i}"><svg viewBox="0 0 24 24">${ic}</svg><b>${t}</b><small>${s}</small></button>`).join("");
   $("#pName").value=store.get("pName","");$("#pStep").value=store.get("pStep","");
   function render(){$$("#athar .ath").forEach((b,i)=>b.classList.toggle("on",i===athI));const a=A[athI],nm=$("#pName").value.trim(),st=$("#pStep").value.trim();
     $("#pN").textContent=nm||"اسمك هنا";$("#pQ").textContent=a?a[3]:O.def;
     $("#pD").innerHTML=a?`قيمتي: <b>${a[0]}</b><br>مبادرتي: ${esc(st||a[1])}`:"اختاري قيمة من الأعلى";
-    store.set("pName",nm);store.set("pStep",st);store.set("athI",athI);clearTimeout(vT);vT=setTimeout(draw,250)}
+    store.set("pName",nm);store.set("pStep",st);store.set("athI",athI);
+    const preview=$("#pPreview");
+    if(preview){vURL="";preview.hidden=true;$("#pPrint").disabled=true;$("#pSave").disabled=true;$("#pStatus").textContent=a?"جارٍ تجهيز معاينة البطاقة…":"اختاري قيمة لعرض معاينة البطاقة."}
+    clearTimeout(vT);vT=setTimeout(draw,250)}
   $("#athar").onclick=e=>{const b=e.target.closest(".ath");if(!b)return;athI=+b.dataset.i;render();sfx.ok()};
   $("#pName").oninput=render;$("#pStep").oninput=render;
   async function draw(){
@@ -109,7 +113,10 @@ function valuesCard(O){
     x.font="600 34px Body";x.fillStyle="#F6C66B";x.fillText("وطن طموح • اقتصاد مزدهر • مجتمع حيوي",W-90,H-210);
     x.font="400 30px Body";x.fillStyle="#ffffffcc";x.fillText("أستاذة المادة: "+TEACHER,W-90,H-130);x.fillText("مديرة المدرسة: "+PRINCIPAL,W-90,H-84);
     if(logo)x.drawImage(tinted(logo,200,200*logo.naturalHeight/logo.naturalWidth,"#fff"),80,H-230);
-    vURL=c.toDataURL("image/png");c.toBlob(b=>{if(job===vJob&&b)try{vFile=new File([b],"بطاقة-قيمتي.png",{type:"image/png"})}catch(e){vFile=null}},"image/png");
+    vURL=c.toDataURL("image/png");
+    const preview=$("#pPreview");
+    if(preview&&job===vJob){preview.src=vURL;preview.hidden=false;$("#pStatus").textContent="معاينة البطاقة جاهزة للطباعة أو الحفظ.";$("#pPrint").disabled=false;$("#pSave").disabled=false}
+    c.toBlob(b=>{if(job===vJob&&b)try{vFile=new File([b],"بطاقة-قيمتي.png",{type:"image/png"})}catch(e){vFile=null}},"image/png");
   }
   function ready(){if(athI<0){toast("اختاري قيمة أولًا");return false}if(!vURL){toast("لحظة… يتم تجهيز البطاقة");draw();return false}return true}
   $("#pPrint").onclick=()=>{if(ready())printImage(vURL,"بطاقة-قيمتي.png")};

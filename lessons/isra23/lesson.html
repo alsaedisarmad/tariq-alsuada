@@ -1,6 +1,6 @@
 <!--@sections-->
 <!-- ============ 0 COVER ============ -->
-<section class="st" data-title="الدرس الثاني والعشرون" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st cover rights-cover" dir="rtl" data-title="الدرس الثاني والعشرون" data-chap="سورة الإسراء ٢٣–٣٠">
 <div class="wrap">
   <div class="cover">
     <div class="lanterns" aria-hidden="true">
@@ -16,7 +16,7 @@
     <h1 class="title" style="animation:popIn 0.8s ease-out forwards 1.4s;opacity:0">الدرس الثاني والعشرون</h1>
     <h2 class="subtitle" style="animation:popIn 0.8s ease-out forwards 1.6s;opacity:0">سورة الإسراء • الآيات ٢٣–٣٠</h2>
     <p class="ayat-ref" style="animation:popIn 0.8s ease-out forwards 1.8s;opacity:0">﴿وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا…﴾</p>
-    <div class="meta" style="animation:popIn 0.8s ease-out forwards 2s;opacity:0">
+    <div class="cover-meta" style="animation:popIn 0.8s ease-out forwards 2s;opacity:0">
       <span class="tag plum2">الوحدة العاشرة • الدرس ٢٢</span>
       <span class="tag">كتاب التفسير ١٤٤٨هـ • ص١٤٦–١٥٢</span>
     </div>
@@ -105,42 +105,37 @@
 </section>
 
 <!-- ============ 5 VERSES ============ -->
-<section class="st" data-title="الآيات: عرض وشرح" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" dir="rtl" data-title="الآيات: عرض وشرح" data-chap="سورة الإسراء ٢٣–٣٠">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٤</i>الآيات</span><h2>آيات <mark>الحقوق والواجبات</mark> — عرض وشرح</h2></div>
-  <div class="ayat-wrap">
-    <div class="ayat-tools">
-      <div class="lenses" role="group" aria-label="عدسات التدبر">
-        <button class="lens active" data-lens="all"><svg><use href="#i-eye"/></svg> الكل</button>
-        <button class="lens" data-lens="g"><svg><use href="#i-sun"/></svg> حق الله</button>
-        <button class="lens" data-lens="j"><svg><use href="#i-heart"/></svg> حق الوالدين</button>
-        <button class="lens" data-lens="s"><svg><use href="#i-users"/></svg> حق الأقارب والمساكين</button>
-        <button class="lens" data-lens="q"><svg><use href="#i-scale"/></svg> الوسطية</button>
-      </div>
+  <div class="grid2">
+    <div>
       <div class="player" data-audio="aud">
-              <button class="pp" aria-label="تشغيل"><svg><use href="#i-play"/></svg></button>
-              <div class="meta"><b>الاستماع إلى آيات الدرس</b><small>سورة الإسراء ٢٣–٣٠ | ص١٤٦–١٥٢ | القارئ ياسر الدوسري</small><div class="seek"><i></i></div></div>
-              <span class="t" id="ayatTime">٠:٠٠ / ٠:٠٠</span>
-              <button class="spd" title="السرعة">١×</button>
+      <button class="pp" aria-label="تشغيل"><svg><use href="#i-play"/></svg></button>
+      <div class="meta"><b>الاستماع إلى آيات الدرس</b><small>سورة الإسراء ٢٣–٣٠ | ص١٤٦–١٥٢ | القارئ ياسر الدوسري</small><div class="seek"><i></i></div></div>
+      <span class="t" id="ayatTime">٠:٠٠ / ٠:٠٠</span>
+      <button class="spd" title="السرعة">١×</button>
         <audio id="aud" preload="metadata" src="__AUDIO__"></audio>
       </div>
+    <div class="lenses" role="group" aria-label="عدسات التدبر">
+      <button class="chip lens" data-lens="g" aria-pressed="false"><span class="sw" style="background:var(--sun)"></span>حق الله</button>
+      <button class="chip lens" data-lens="j" aria-pressed="false"><span class="sw" style="background:var(--plum2)"></span>حق الوالدين</button>
+      <button class="chip lens" data-lens="s" aria-pressed="false"><span class="sw" style="background:var(--sea)"></span>حق الأقارب والمساكين</button>
+      <button class="chip lens" data-lens="q" aria-pressed="false"><span class="sw" style="background:var(--rose)"></span>الوسطية</button>
     </div>
-      <div class="grid2 even">
-        <div>
-          <div class="mushaf">
-            <div class="bism">قال تعالى:</div>
-            <div class="ayat" id="ayat"></div>
-            <div class="legend" id="legend"></div>
-          </div>
-        </div>
-        <aside class="card lil tafsir" aria-live="polite">
-          <span class="tag">المعنى الإجمالي</span>
-          <div class="row" style="margin-top:10px;gap:14px"><span class="refn" id="tfRef">٢٣</span><span class="tag sun" id="tfTheme"></span></div>
-          <p class="txt" id="tfTxt"></p>
-          <div class="wlist" id="tfWords"></div>
-          <div class="row mt"><button class="btn sm ghost" id="tfPrev"><svg><use href="#i-prev"/></svg> السابقة</button><button class="btn sm ghost" id="tfNext">التالية <svg><use href="#i-next"/></svg></button></div>
-        </aside>
+    <div class="mushaf">
+      <div class="bism">قال تعالى:</div>
+      <div class="ayat" id="ayat"></div>
+      <div class="legend" id="legend"></div>
     </div>
+    </div>
+    <aside class="card lil tafsir" aria-live="polite">
+    <span class="tag">المعنى الإجمالي</span>
+    <div class="row" style="margin-top:10px;gap:14px"><span class="refn" id="tfRef">٢٣</span><span class="tag sun" id="tfTheme"></span></div>
+    <p class="txt" id="tfTxt"></p>
+    <div class="wlist" id="tfWords"></div>
+    <div class="row mt"><button class="btn sm ghost" id="tfPrev"><svg><use href="#i-prev"/></svg> السابقة</button><button class="btn sm ghost" id="tfNext">التالية <svg><use href="#i-next"/></svg></button></div>
+    </aside>
   </div>
   <div class="word-meanings" id="wordMeanings"></div>
 </div>
@@ -469,16 +464,18 @@
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٣</i>القيمة والمبادرة</span><h2>بطاقة <mark>قيمتي ومبادرتي</mark> — ربط بالوطن</h2>
   <div id="athar"></div>
-  <div id="pcard" class="card" style="margin-top:16px;padding:16px;text-align:center">
+  <div id="pcard" class="card" dir="rtl" style="margin-top:16px;padding:16px;text-align:center">
     <div id="pN" style="font-family:'Display';font-size:1.5rem;color:var(--plum2)"></div>
     <div id="pQ" class="q" style="margin:12px 0;font-size:1.1rem"></div>
     <div id="pD" style="font-size:.95rem;line-height:2;color:var(--ink2)"></div>
+    <input type="text" id="pName" class="ta" aria-label="اسمك على البطاقة" placeholder="اسمك" style="max-width:260px;margin:8px auto 0">
+    <textarea id="pStep" class="ta" aria-label="المبادرة العملية التي ستظهر على البطاقة" placeholder="مبادرتي العملية..." style="max-width:260px;margin:8px auto 0;min-height:70px"></textarea>
+    <p id="pStatus" class="card-status" role="status">اختاري قيمة لعرض معاينة البطاقة.</p>
+    <img id="pPreview" class="card-preview" alt="معاينة بطاقة القيمة والمبادرة" hidden>
     <div class="row center mt">
-      <button class="btn sun" id="pPrint"><svg><use href="#i-printer"/></svg> طباعة</button>
-      <button class="btn sea" id="pSave"><svg><use href="#i-download"/></svg> حفظ</button>
+      <button class="btn sun" id="pPrint" disabled><svg><use href="#i-printer"/></svg> طباعة</button>
+      <button class="btn sea" id="pSave" disabled><svg><use href="#i-download"/></svg> حفظ</button>
     </div>
-    <input type="text" id="pName" class="ta" placeholder="اسمك" style="max-width:260px;margin:8px auto 0">
-    <textarea id="pStep" class="ta" placeholder="مبادرتي العملية..." style="max-width:260px;margin:8px auto 0;min-height:70px"></textarea>
   </div>
 </div>
 </section>
