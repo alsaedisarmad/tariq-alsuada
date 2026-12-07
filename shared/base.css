@@ -375,6 +375,7 @@ h3{font-size:1.15rem;margin:0 0 8px;font-weight:700;color:var(--plum)}
 .road.s header b{color:var(--sun)}
 .road.h header b{color:var(--ash)}
 .road .lane{display:flex;flex-direction:column;gap:8px;flex:1}
+.road .lane .trait:disabled{pointer-events:none}
 .road .end{margin-top:12px;border-radius:18px;padding:12px 14px;font-weight:600;display:none;animation:pop .5s}
 .road.s .end{background:var(--seasoft);color:var(--sea)}
 .road.h .end{background:var(--rosesoft);color:var(--rose)}
