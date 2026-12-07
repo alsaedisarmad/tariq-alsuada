@@ -33,7 +33,7 @@ function dawnPlay() {
   dawnT.push(setTimeout(() => d.classList.add("up"), 120));
   $$(".ln", d).forEach((l, i) => dawnT.push(setTimeout(() => l.classList.add("on"), 800 + i * 1000)));
 }
-ENTER[2] = dawnPlay;
+ENTER[4] = dawnPlay;
 $("#dawnAgain").onclick = dawnPlay;
 
 // ========== 3 REVIEW (film strip) ==========
@@ -47,6 +47,26 @@ filmInit([
   ["الدرس ١٥ | إبراهيم ٢٤–٣١", "بيّني معاني: كلمة طيبة، كلمة خبيثة، اجتُثّت، دار البوار، خِلال. فضل كلمة التوحيد.", "كلمة طيبة: لا إله إلا الله. كلمة خبيثة: كلمة الكفر. اجتُثّت: اقتُلعت. دار البوار: جهنم. خِلال: صداقة. كلمة التوحيد مفتاح الجنة، وموجبة الشفاعة."]
 ]);
 mcqInit();
+const raadQuiz = $("#raadQuiz");
+raadQuiz.onclick = e => {
+  const choice = e.target.closest(".raad-options button");
+  if (!choice) return;
+  const question = choice.closest(".raad-question");
+  if (question.dataset.answered) return;
+  const correct = choice.dataset.correct === "true";
+  question.dataset.answered = "true";
+  $$(".raad-options button", question).forEach(button => {
+    button.disabled = true;
+    if (button.dataset.correct === "true") button.classList.add("correct");
+  });
+  if (!correct) choice.classList.add("incorrect");
+  question.querySelector(".raad-answer").hidden = false;
+  const done = $$(".raad-question[data-answered]", raadQuiz).length;
+  $("#raadQuizFb").textContent = done === $$(".raad-question", raadQuiz).length
+    ? "أحسنتِ! اكتملت مراجعة سورة الرعد."
+    : `أجبتِ عن ${ar(done)} من ${ar($$(".raad-question", raadQuiz).length)} أسئلة.`;
+  correct ? sfx.ok() : sfx.no();
+};
 
 // ========== 4 HOOK ==========
 $$("#topics .clue").forEach(c => c.onclick = () => {
@@ -59,6 +79,32 @@ $$("#topics .clue").forEach(c => c.onclick = () => {
   }
 });
 keepFields(".keep-hook", "hook");
+$("#suraCheck").onclick = () => {
+  let score = 0;
+  const fields = $$("#suraFill select");
+  fields.forEach(field => {
+    const correct = field.value === field.dataset.answer;
+    if (correct) score++;
+    field.classList.toggle("is-correct", correct);
+    field.classList.toggle("is-incorrect", !correct);
+    field.setAttribute("aria-invalid", String(!correct));
+  });
+  $$("#suraFill label").forEach(label => {
+    const missed = $$("select", label).filter(field => field.value !== field.dataset.answer);
+    let answer = label.querySelector(".fill-answer");
+    if (!answer || !answer.classList.contains("fill-answer")) {
+      answer = document.createElement("small");
+      answer.className = "fill-answer";
+      label.append(answer);
+    }
+    answer.textContent = missed.length ? "راجعي الإجابة الصحيحة: " + missed.map(field => field.dataset.answer).join("، ") : "";
+    answer.hidden = missed.length === 0;
+  });
+  $("#suraFeedback").textContent = score === fields.length
+    ? "أحسنتِ! اكتملت بطاقة سورة الإسراء."
+    : `إجابات صحيحة: ${ar(score)} من ${ar(fields.length)}. راجعي الفراغات المظللة وأعيدي المحاولة.`;
+  score === fields.length ? sfx.win() : sfx.tap();
+};
 
 // ========== 5 VERSES ==========
 const T23 = "أوجب الله تعالى عبادته وحده لا شريك له، وأوجب الإحسان إلى الوالدين. فإذا بلغ أحد الكبر أو كلاهما، فلا تقل لهما كلمة تأفف، ولا تنهرهما، وقل لهما قولًا كريمًا طيبًا.";
@@ -121,12 +167,43 @@ const VOC = [
 ];
 
 const kr = store.get("kr", {});
+Object.keys(kr).forEach(i => {
+  if (kr[i] === "أ") kr[i] = "1";
+  else if (kr[i] === "ب") kr[i] = "2";
+  else if (kr[i] === "ج" || kr[i] === "د") kr[i] = "3";
+});
+$("#vscale").innerHTML = VOC.map((v, i) => `
+  <div class="vcard" data-i="${i}">
+    <div class="w">${v[0]}</div>
+    <div class="ctx">${v[1]}</div>
+    <div class="kr" role="group" aria-label="مستوى معرفتي بالكلمة ${v[0]}">
+      ${["لا أعرفها","سمعتها","أعرفها"].map((label, level) => `<button type="button" data-l="${level+1}" aria-pressed="${kr[i]===String(level+1)}" class="${kr[i]===String(level+1)?"on":""}">${label}</button>`).join("")}
+    </div>
+  </div>`).join("");
+$("#vscale").onclick = e => {
+  const button = e.target.closest(".kr button");
+  if (!button) return;
+  const card = button.closest(".vcard"), i = card.dataset.i;
+  kr[i] = kr[i] === button.dataset.l ? "" : button.dataset.l;
+  store.set("kr", kr);
+  $$(".kr button", card).forEach(item => {
+    const active = item.dataset.l === kr[i];
+    item.classList.toggle("on", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+  const rated = Object.values(kr).filter(Boolean).length;
+  $("#vscaleFb").textContent = rated === VOC.length
+    ? "اكتمل تقييمك لمستوى معرفتك بكل الكلمات."
+    : `قيّمتِ ${ar(rated)} من ${ar(VOC.length)} كلمات.`;
+  sfx.tap();
+};
+$("#vscaleFb").textContent = Object.values(kr).filter(Boolean).length
+  ? `قيّمتِ ${ar(Object.values(kr).filter(Boolean).length)} من ${ar(VOC.length)} كلمات.`
+  : "اختاري مستوى معرفتك بكل كلمة.";
+
 $("#vgrid").innerHTML = VOC.map((v, i) => {
   const others = shuffle(VOC.map((_, k) => k).filter(k => k !== i)).slice(0, 2);
   return `<div class="vcard" data-i="${i}">
-    <div class="kr" role="group" aria-label="مقياس معرفتي بالكلمة">
-      ${["أ","ب","ج","د"].map(l => `<button data-l="${l}" class="${kr[i]===l?"on":""}">${l}</button>`).join("")}
-    </div>
     <div class="w">${v[0]}</div>
     <div class="ctx">${v[1]}</div>
     <div class="opts">${shuffle([i, ...others]).map(k => `<button data-k="${k}">${VOC[k][2]}</button>`).join("")}</div>
@@ -135,18 +212,11 @@ $("#vgrid").innerHTML = VOC.map((v, i) => {
 }).join("");
 
 $("#vgrid").onclick = e => {
-  const r = e.target.closest(".kr button");
-  if (r) {
-    const c = r.closest(".vcard"), i = c.dataset.i;
-    kr[i] = kr[i] === r.dataset.l ? "" : r.dataset.l;
-    store.set("kr", kr);
-    $$(".kr button", c).forEach(x => x.classList.toggle("on", x.dataset.l === kr[i]));
-    sfx.tap();
-    return;
-  }
   const b = e.target.closest(".opts button");
   if (!b) return;
   const c = b.closest(".vcard");
+  if (c.classList.contains("done")) return;
+  $$(".opts button", c).forEach(option => option.classList.remove("ok", "no"));
   if (b.dataset.k === c.dataset.i) {
     b.classList.add("ok");
     sfx.ok();
@@ -166,8 +236,18 @@ $("#vgrid").onclick = e => {
 };
 
 // ========== 8 GOALS ==========
-$$(".goal").forEach(btn => btn.onclick = () => go(+btn.dataset.go));
+$$(".goal").forEach(btn => btn.onclick = () => {
+  const target = ST.findIndex(section => section.dataset.title === btn.dataset.target);
+  if (target < 0) {
+    toast("تعذّر العثور على محطة هذا الهدف.");
+    return;
+  }
+  go(target);
+});
 keepFields("#kwlIn, #kwlCol", "kwl");
+keepFields(".parent-idea", "parentIdeas");
+keepFields(".rizq-recall", "rizqRecall");
+keepFields(".drop-action", "dropAction");
 $("#kwlAdd").onclick = () => {
   const txt = $("#kwlIn").value.trim();
   const col = +$("#kwlCol").value;
@@ -482,6 +562,82 @@ function renderCloseKWL() {
   $("#kwl2").innerHTML = `<div class="kwl-col"><h4>ماذا تعلمتِ؟</h4><ul>${kwl[2].map(item => `<li>${item.txt}</li>`).join("")}</ul></div>`;
 }
 renderCloseKWL();
+keepFields("#closeNotes textarea", "closeNotes");
+
+const IMPACT_OPTIONS = [
+  {name:"وفاء", verse:"﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾", action:"أبرّ والديّ بقول كريم ورعاية صادقة."},
+  {name:"صلة", verse:"﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾", action:"أطمئن على قريب وأصل رحمه هذا الأسبوع."},
+  {name:"قوام", verse:"﴿وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ﴾", action:"أوازن بين حاجاتي والحقوق الواجبة والصدقة."},
+  {name:"رحمة", verse:"﴿وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾", action:"أدعو لوالديّ بالرحمة كما ربّياني صغيرًا."},
+  {name:"حفظ النعمة", verse:"﴿وَلَا تُبَذِّرْ تَبْذِيرًا﴾", action:"أحفظ النعم وأتجنب الإسراف والتبذير."}
+];
+let impactIndex = store.get("impactIndex", -1);
+if (!Number.isInteger(impactIndex) || impactIndex < -1 || impactIndex >= IMPACT_OPTIONS.length) impactIndex = -1;
+const impactRoot = $("#impactValues");
+const impactNameInput = $("#impactName");
+const impactActionInput = $("#impactAction");
+impactRoot.innerHTML = IMPACT_OPTIONS.map((item, index) =>
+  `<button type="button" data-i="${index}" aria-pressed="${index === impactIndex}">${item.name}</button>`
+).join("");
+impactNameInput.value = store.get("impactName", "");
+impactActionInput.value = store.get("impactAction", "");
+function renderImpact() {
+  const item = IMPACT_OPTIONS[impactIndex];
+  $$("#impactValues button").forEach(button => button.setAttribute("aria-pressed", String(+button.dataset.i === impactIndex)));
+  $("#impactVerse").textContent = item ? item.verse : "";
+  $("#impactStudentName").textContent = impactNameInput.value.trim() || "اسمك هنا";
+  $("#impactValueName").textContent = item ? item.name : "اختاري قيمة";
+  $("#impactValueText").textContent = item ? impactActionInput.value.trim() || item.action : "ستظهر مبادرتك هنا.";
+  $("#impactStatus").textContent = !item
+    ? "اختاري قيمة من الدرس لتظهر آيتها ومبادرتك في البطاقة."
+    : impactNameInput.value.trim() && impactActionInput.value.trim()
+      ? "اكتملت بطاقة أثر الدرس."
+      : "أضيفي اسمك وخطوة عملية، أو عدّلي المبادرة المقترحة.";
+  store.set("impactIndex", impactIndex);
+  store.set("impactName", impactNameInput.value);
+  store.set("impactAction", impactActionInput.value);
+}
+impactRoot.onclick = e => {
+  const button = e.target.closest("button[data-i]");
+  if (!button) return;
+  impactIndex = +button.dataset.i;
+  renderImpact();
+  sfx.ok();
+};
+impactNameInput.oninput = renderImpact;
+impactActionInput.oninput = renderImpact;
+renderImpact();
+
+ST.forEach((section, index) => {
+  const number = section.querySelector(".kick>i");
+  if (number) number.textContent = ar(index + 1);
+});
+
+// Preserve slide progress saved against the lesson's previous section order.
+const previousSlideOrder = [0,3,4,1,2,5,8,13,6,16,17,24,25,21,23,26,18,19,20,22,27,28,29,30,32,33,34,35,36,37,38,39,40,41,42,43,44];
+if (store.get("orderVersion", 0) !== 2) {
+  const mapPreviousIndex = index => {
+    const oldIndex = Number(index);
+    return Number.isInteger(oldIndex) && oldIndex >= 0 && oldIndex < previousSlideOrder.length
+      ? previousSlideOrder[oldIndex]
+      : null;
+  };
+  const oldSeen = store.get("seen", []);
+  const migratedSeen = Array.isArray(oldSeen)
+    ? oldSeen.map(mapPreviousIndex).filter(index => index !== null)
+    : [];
+  seen.clear();
+  migratedSeen.forEach(index => seen.add(index));
+  store.set("seen", migratedSeen);
+  const oldCur = mapPreviousIndex(store.get("cur", 0));
+  store.set("cur", oldCur === null ? 0 : oldCur);
+  const hash = /^#s(\d+)$/.exec(location.hash);
+  if (hash) {
+    const mappedHash = mapPreviousIndex(hash[1]);
+    if (mappedHash !== null) history.replaceState(null, "", "#s" + mappedHash);
+  }
+  store.set("orderVersion", 2);
+}
 
 // ========== SHARED STATE ==========
 // vows already saved in pledge section

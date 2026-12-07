@@ -146,3 +146,76 @@
   .constellation .node circle{r:68px}
   .constellation .node.active circle{r:70px}
 }
+
+.review-quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.raad-question h3{margin:0 0 12px;font-size:1.02rem;line-height:1.7}
+.raad-options{display:grid;gap:8px}
+.raad-options button{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;text-align:right;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.raad-options button:hover{border-color:var(--plum2);transform:translateY(-1px)}
+.raad-options button:focus-visible,.impact-values button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.raad-options button .opt-n{flex:none;color:var(--plum2);font-weight:700}
+.raad-options button.correct{border-color:var(--sea);background:var(--seasoft);color:var(--ink)}
+.raad-options button.incorrect{border-color:var(--rose);background:var(--rosesoft);color:var(--ink)}
+.raad-options button:disabled{cursor:default}
+.raad-answer{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--seasoft);color:var(--ink);line-height:1.8}
+.raad-answer[hidden]{display:none}
+.review-quiz>.fb{grid-column:1/-1}
+
+.sura-intro{align-items:start}
+.sura-fill h3,.topics-card h3{margin-top:0}
+.fill-sentences{display:grid;gap:12px}
+.fill-sentences label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:2}
+.fill-sentences select{max-width:100%;min-height:42px;padding:6px 26px 6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font:inherit}
+.fill-sentences select.is-correct{border-color:var(--sea);background:var(--seasoft)}
+.fill-sentences select.is-incorrect{border-color:var(--rose);background:var(--rosesoft)}
+.fill-sentences .fill-answer{flex:1 0 100%;color:var(--rose);font-size:.88rem;line-height:1.6}
+.fill-sentences .fill-answer[hidden]{display:none}
+#suraFeedback{min-height:1.6em}
+.sura-side{display:grid;gap:14px}
+.topics-card ul{margin:8px 0 0;padding-inline-start:1.3rem;line-height:2}
+.topics-card li+li{margin-top:4px}
+.parent-ideas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.parent-ideas-grid label,.impact-form label{display:grid;gap:6px;font-weight:700}
+.parent-ideas-grid .ta{min-width:0}
+.prompt-button{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--rose);font:inherit;font-weight:700;text-align:right;line-height:1.8}
+button.prompt-button{cursor:pointer}
+.prompt-button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.quranic-dalala .q{line-height:2.1}
+.homeland-initiatives{align-items:stretch}
+.initiative{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.initiative h3,.initiative p{margin:0}
+.initiative .btn{margin-top:auto}
+.impact-layout{align-items:stretch}
+.impact-form{display:grid;align-content:start;gap:12px}
+.impact-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.impact-values button{min-width:0;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.impact-values button[aria-pressed="true"]{border-color:var(--plum2);background:var(--lilac);color:var(--plum)}
+.impact-values button:hover{border-color:var(--plum2)}
+.impact-values button:active{transform:translateY(1px)}
+.impact-card{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:24px;border-radius:22px;background:linear-gradient(145deg,var(--plum2),var(--plum));color:#fff;text-align:right}
+.impact-card .tag{align-self:flex-start;background:#ffffff24;color:#fff}
+.impact-card h3,.impact-card p{margin:8px 0;color:#fff}
+.impact-card h3{font-family:"Display";font-size:1.5rem}
+.impact-card #impactStudentName{font-weight:700}
+.impact-verse{font-family:"Mushaf";font-size:1.25rem;line-height:2}
+.impact-card footer{margin-top:18px;color:#fff;font-size:.86rem;line-height:1.8}
+.impact-prompts .card{min-width:0}
+.close-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.close-note{display:grid;align-content:start;gap:10px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--sunsoft);box-shadow:var(--sh);transform:rotate(-.4deg)}
+.close-note:nth-child(2){background:var(--rosesoft);transform:rotate(.35deg)}
+.close-note:nth-child(3){background:var(--seasoft);transform:rotate(-.2deg)}
+.close-note b{line-height:1.7}
+.close-note textarea{min-height:90px;background:var(--card)}
+
+@media(max-width:760px){
+  .review-quiz{grid-template-columns:1fr}
+  .parent-ideas-grid,.close-notes{grid-template-columns:1fr}
+  .close-note{transform:none}
+}
+@media(max-width:420px){
+  .impact-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fill-sentences label{align-items:stretch}
+  .fill-sentences select{flex:1 1 100%}
+}
+#vscale .kr button{width:auto;height:auto;min-width:0;min-height:38px;flex:1 1 0;padding:6px 5px;font-size:.78rem;line-height:1.4;white-space:normal}
+#vscale .kr button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
