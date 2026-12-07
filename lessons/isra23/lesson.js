@@ -432,8 +432,22 @@ mcqInit();
 // Handled by HTML onclick
 
 // ========== 34 STARS ==========
-const vows = store.get("vows", [false, false, false, false]);
-$$(".star-final").forEach((star, i) => star.classList.toggle("lit", vows[i]));
+const finalStars = $("#finalStars");
+const finalStarButtons = $$("#finalStars .star-final");
+finalStars.onclick = e => {
+  const star = e.target.closest(".star-final");
+  if (!star) return;
+  const lit = star.classList.toggle("lit");
+  star.setAttribute("aria-pressed", String(lit));
+  const count = $$("#finalStars .star-final.lit").length;
+  const total = finalStarButtons.length;
+  $("#finalStarsStatus").textContent = count === total
+    ? "أضاءت النجوم الأربع. واصلي هذه السلوكيات."
+    : count === 0
+      ? "لم تختاري أي التزام بعد."
+      : `أضاءت ${ar(count)} من ${ar(total)} نجوم.`;
+  lit ? sfx.ok() : sfx.tap();
+};
 
 // ========== 35 CLOSE ==========
 keepFields("#kwlIn2", "kwl2");

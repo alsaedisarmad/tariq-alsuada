@@ -904,6 +904,13 @@ a.ib{color:inherit;text-decoration:none}
 .mcq.done .mo button:not(.ok){opacity:.5}
 .vows.three{grid-template-columns:repeat(3,1fr)}
 .vows.three .vow{padding:20px 14px}
+#finalStars{grid-template-columns:repeat(4,minmax(0,1fr))}
+#finalStars .vow{display:flex;flex-direction:column;justify-content:center;min-height:145px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#finalStars .vow:hover{border-color:var(--sun);transform:translateY(-2px)}
+#finalStars .vow:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}
+#finalStars .vow .star path{fill:var(--bg2);stroke:var(--ink2)}
+#finalStars .vow.lit{background:var(--sunsoft);border-color:var(--sun)}
+#finalStars .vow.lit .star path{fill:var(--sun);stroke:var(--plum)}
 .sura-card .facts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .sura-card .facts li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line)}
 .sura-card .facts li b{color:var(--plum)}
@@ -1068,6 +1075,7 @@ a.ib{color:inherit;text-decoration:none}
 @media (max-width:980px){
   .rights-scale{grid-template-columns:1fr;gap:16px}
   .scale-pool{grid-template-columns:1fr}
+  #finalStars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .constellation{aspect-ratio:1/1}
   .chain-link{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto auto}
   .chain-link .step{grid-row:1/3}
@@ -1083,6 +1091,9 @@ a.ib{color:inherit;text-decoration:none}
   .rizq-stage{flex-direction:row;gap:12px;width:100%;justify-content:flex-start}
   .rizq-stage .desc{left:auto;right:100%;transform:none;margin-bottom:0;margin-right:10px}
   .rizq-stage:hover .desc,.rizq-stage.active .desc{transform:translateY(0)}
+}
+@media (max-width:420px){
+  #finalStars{grid-template-columns:1fr}
 }
 
 .rights-cover .cover{
@@ -1897,14 +1908,15 @@ a.ib{color:inherit;text-decoration:none}
 <!-- ============ 34 STARS ============ -->
 <section class="st" data-title="نجوم الختام" data-chap="الختام">
 <div class="wrap">
-  <div class="head"><span class="kick"><i>٣٣</i>نجوم الختام</span><h2>نجمات <mark>الميثاق</mark> — هل أضيئت كلها؟</h2>
-  <div class="vows three" id="finalStars">
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>حلّ الأنشطة</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>المشاركة الفعّالة</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الاحترام والإنصات</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الالتزام بالوقت</b></button>
+  <div class="head"><span class="kick"><i>٣٣</i>نجوم الختام</span><h2>اختاري <mark>ما حققتِه</mark> اليوم</h2>
+  <p class="lead">أضيئي نجمة عن كل سلوك طبّقتِه. هذا تقييم ذاتي؛ لا ترصد الصفحة السلوك تلقائيًا.</p></div>
+  <div class="vows" id="finalStars" role="group" aria-label="تقييم ذاتي لالتزامات الحصة">
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>أنجزت الأنشطة</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>شاركت بفاعلية</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>استمعت لزميلاتي باحترام</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>التزمت بوقت الحصة</b></button>
   </div>
-  <p class="note mt">النجمات المضيئة = الالتزامات التي التزمتِ بها في هذه الحصة.</p>
+  <p class="note mt" id="finalStarsStatus" role="status" aria-live="polite">لم تختاري أي التزام بعد.</p>
 </div>
 </section>
 
@@ -3327,8 +3339,22 @@ mcqInit();
 // Handled by HTML onclick
 
 // ========== 34 STARS ==========
-const vows = store.get("vows", [false, false, false, false]);
-$$(".star-final").forEach((star, i) => star.classList.toggle("lit", vows[i]));
+const finalStars = $("#finalStars");
+const finalStarButtons = $$("#finalStars .star-final");
+finalStars.onclick = e => {
+  const star = e.target.closest(".star-final");
+  if (!star) return;
+  const lit = star.classList.toggle("lit");
+  star.setAttribute("aria-pressed", String(lit));
+  const count = $$("#finalStars .star-final.lit").length;
+  const total = finalStarButtons.length;
+  $("#finalStarsStatus").textContent = count === total
+    ? "أضاءت النجوم الأربع. واصلي هذه السلوكيات."
+    : count === 0
+      ? "لم تختاري أي التزام بعد."
+      : `أضاءت ${ar(count)} من ${ar(total)} نجوم.`;
+  lit ? sfx.ok() : sfx.tap();
+};
 
 // ========== 35 CLOSE ==========
 keepFields("#kwlIn2", "kwl2");

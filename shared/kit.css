@@ -205,6 +205,13 @@
 .mcq.done .mo button:not(.ok){opacity:.5}
 .vows.three{grid-template-columns:repeat(3,1fr)}
 .vows.three .vow{padding:20px 14px}
+#finalStars{grid-template-columns:repeat(4,minmax(0,1fr))}
+#finalStars .vow{display:flex;flex-direction:column;justify-content:center;min-height:145px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#finalStars .vow:hover{border-color:var(--sun);transform:translateY(-2px)}
+#finalStars .vow:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}
+#finalStars .vow .star path{fill:var(--bg2);stroke:var(--ink2)}
+#finalStars .vow.lit{background:var(--sunsoft);border-color:var(--sun)}
+#finalStars .vow.lit .star path{fill:var(--sun);stroke:var(--plum)}
 .sura-card .facts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .sura-card .facts li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line)}
 .sura-card .facts li b{color:var(--plum)}
@@ -369,6 +376,7 @@
 @media (max-width:980px){
   .rights-scale{grid-template-columns:1fr;gap:16px}
   .scale-pool{grid-template-columns:1fr}
+  #finalStars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .constellation{aspect-ratio:1/1}
   .chain-link{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto auto}
   .chain-link .step{grid-row:1/3}
@@ -384,4 +392,7 @@
   .rizq-stage{flex-direction:row;gap:12px;width:100%;justify-content:flex-start}
   .rizq-stage .desc{left:auto;right:100%;transform:none;margin-bottom:0;margin-right:10px}
   .rizq-stage:hover .desc,.rizq-stage.active .desc{transform:translateY(0)}
+}
+@media (max-width:420px){
+  #finalStars{grid-template-columns:1fr}
 }

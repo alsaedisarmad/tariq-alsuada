@@ -596,14 +596,15 @@
 <!-- ============ 34 STARS ============ -->
 <section class="st" data-title="نجوم الختام" data-chap="الختام">
 <div class="wrap">
-  <div class="head"><span class="kick"><i>٣٣</i>نجوم الختام</span><h2>نجمات <mark>الميثاق</mark> — هل أضيئت كلها؟</h2>
-  <div class="vows three" id="finalStars">
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>حلّ الأنشطة</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>المشاركة الفعّالة</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الاحترام والإنصات</b></button>
-    <button class="vow star-final" disabled><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الالتزام بالوقت</b></button>
+  <div class="head"><span class="kick"><i>٣٣</i>نجوم الختام</span><h2>اختاري <mark>ما حققتِه</mark> اليوم</h2>
+  <p class="lead">أضيئي نجمة عن كل سلوك طبّقتِه. هذا تقييم ذاتي؛ لا ترصد الصفحة السلوك تلقائيًا.</p></div>
+  <div class="vows" id="finalStars" role="group" aria-label="تقييم ذاتي لالتزامات الحصة">
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>أنجزت الأنشطة</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>شاركت بفاعلية</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>استمعت لزميلاتي باحترام</b></button>
+    <button type="button" class="vow star-final" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>التزمت بوقت الحصة</b></button>
   </div>
-  <p class="note mt">النجمات المضيئة = الالتزامات التي التزمتِ بها في هذه الحصة.</p>
+  <p class="note mt" id="finalStarsStatus" role="status" aria-live="polite">لم تختاري أي التزام بعد.</p>
 </div>
 </section>
 
