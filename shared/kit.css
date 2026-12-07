@@ -357,8 +357,8 @@
 .spectrum-zone .desc{font-size:.75rem;color:var(--ink2);margin-top:4px;line-height:1.6}
 .spectrum-verdict{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center}
 .spectrum-verdict.qawam{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
-.spectrum-verdict.israf{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
-.spectrum-verdict.iqtar{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.israf{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.iqtar{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
 
 /* 7. سلسلة العواقب - Consequence Chain */
 .consequence-chain{display:grid;gap:12px}

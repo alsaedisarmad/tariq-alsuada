@@ -1056,8 +1056,8 @@ a.ib{color:inherit;text-decoration:none}
 .spectrum-zone .desc{font-size:.75rem;color:var(--ink2);margin-top:4px;line-height:1.6}
 .spectrum-verdict{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center}
 .spectrum-verdict.qawam{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
-.spectrum-verdict.israf{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
-.spectrum-verdict.iqtar{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.israf{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.iqtar{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
 
 /* 7. سلسلة العواقب - Consequence Chain */
 .consequence-chain{display:grid;gap:12px}
@@ -1205,6 +1205,46 @@ a.ib{color:inherit;text-decoration:none}
   .rights-cover .cover-meta .tag{white-space:normal}
 }
 
+@media(max-width:640px){
+  .constellation{
+    display:flex;
+    flex-direction:column;
+    aspect-ratio:auto;
+    overflow:visible;
+  }
+  .constellation svg{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+    flex:none;
+  }
+  .constellation .legend{
+    position:static;
+    transform:none;
+    width:auto;
+    margin:0 12px 12px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    border-radius:16px;
+  }
+  .constellation .legend-item{
+    min-width:0;
+    min-height:44px;
+    font-size:.84rem;
+  }
+  .constellation .legend-dot{flex:none}
+  .constellation .node circle{r:52px}
+  .constellation .node.active circle{r:54px}
+  .constellation .node text{display:none}
+}
+
+@media(max-width:360px){
+  .constellation .node circle{r:68px}
+  .constellation .node.active circle{r:70px}
+}
+
 </style>
 </head>
 <body data-key="isra22" data-chaps="البداية:sun,الآيات:sea,الحقوق:plum2,التدبر:rose,التطبيق:plum,الختام:ash" data-teams="البارّات,الوصلات,المنفقات,القوّمات,الذاكرات,الشاكرات" data-lesson="بيان الحقوق والواجبات">
@@ -1260,7 +1300,7 @@ a.ib{color:inherit;text-decoration:none}
 
 <main id="stage">
 <!-- ============ 0 COVER ============ -->
-<section class="st cover rights-cover" dir="rtl" data-title="الدرس الثاني والعشرون" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st cover rights-cover" dir="rtl" data-title="الدرس الثاني والعشرون" data-chap="البداية">
 <div class="wrap">
   <div class="cover">
     <div class="rights-art" aria-hidden="true">
@@ -1379,7 +1419,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 5 VERSES ============ -->
-<section class="st" dir="rtl" data-title="الآيات: عرض وشرح" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" dir="rtl" data-title="الآيات: عرض وشرح" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٤</i>الآيات</span><h2>آيات <mark>الحقوق والواجبات</mark> — عرض وشرح</h2></div>
   <div class="grid2">
@@ -1416,7 +1456,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 6 MEANING (Touch-Reveal) ============ -->
-<section class="st" data-title="معاني الآيات" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="معاني الآيات" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٥</i>معاني الآيات</span><h2>تدبر <mark>المعاني</mark> — المسّي للكشف</h2>
   <p class="lead">كل صف يحتوي عبارة من الآية ومعناها. المسّي الصف ليظهر المعنى.</p></div>
@@ -1448,7 +1488,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 7 VOCAB ============ -->
-<section class="st" data-title="مفردات" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="مفردات" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٦</i>مفردات</span><h2>مقياس <mark>المعرفة</mark> بالكلمات + اختبار المعاني</h2>
   <p class="lead">قيّمي معرفتك بكل كلمة (أ: لا أعرفها، ب: سمعتها، ج: أعرف معناها، د: أستطيع شرحها). ثم اختاري المعنى الصحيح.</p></div>
@@ -1465,7 +1505,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 8 GOALS ============ -->
-<section class="st" data-title="أهداف الدرس" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="أهداف الدرس" data-chap="البداية">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٧</i>أهداف</span><h2>أهدافي من <mark>هذا الدرس</mark></h2></div>
   <div class="goals g7" id="goals">
@@ -1486,7 +1526,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 9 RIGHTS BALANCE SCALE (NEW COMPONENT) ============ -->
-<section class="st" data-title="تصنيف الحقوق" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="تصنيف الحقوق" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٨</i>تصنيف الحقوق</span><h2>صنّفي <mark>الحقوق والواجبات</mark> حسب جهتها</h2>
   <p class="lead">اختاري بطاقة ثم اضغطي الجهة المناسبة، أو اسحبيها إليها. المطلوب تمييز الجهات، لا مقارنة مقدار الحقوق.</p></div>
@@ -1516,7 +1556,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 10 CONSTELLATION MAP (NEW COMPONENT) ============ -->
-<section class="st" data-title="خريطة الحقوق" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="خريطة الحقوق" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٩</i>خريطة الحقوق</span><h2>العقد <mark>المتصلة</mark> — خريطة تفاعلية</h2>
   <p class="lead">اضغطي على كل عقدة لاستكشاف الحق ودليله، وتنقلي بين العقد لقراءة التفاصيل.</p></div>
@@ -1529,7 +1569,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 11 INTENTION MIRROR (NEW COMPONENT) ============ -->
-<section class="st" data-title="مرآة النية" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="مرآة النية" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٠</i>تأمل النية</span><h2>راجعي <mark>نيتك</mark> — تأمل ذاتي</h2>
   <p class="lead">اكتبي نيتك في فعل البر. المؤشرات ترصد كلمات في النص للتأمل فقط؛ لا تستطيع أداة معرفة ما في القلب أو الحكم على الإخلاص وقبول العمل.</p></div>
@@ -1552,7 +1592,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 12 DUA BUILDER (NEW COMPONENT) ============ -->
-<section class="st" data-title="بناء الدعاء" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="بناء الدعاء" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١١</i>بناء الدعاء</span><h2>ركّبي <mark>دعاء الوالدين</mark> — بناءً تفاعليًا</h2>
   <p class="lead">الآية ٢٤ علمتنا دعاء الوالدين. رتّبي كلماته كما وردت في الآية، من غير إظهار النص قبل اكتمال الإجابة.</p></div>
@@ -1570,7 +1610,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 13 SPENDING SPECTRUM (NEW COMPONENT) ============ -->
-<section class="st" data-title="طيف الإنفاق" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="طيف الإنفاق" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٢</i>طيف الإنفاق</span><h2>الوسطية <mark>بين الإقتار والإسراف</mark> — طيف تفاعلي</h2>
   <p class="lead">حرّكي المؤشر بين الإقتار في الطرف الأيسر، والإنفاق المعتدل في الوسط، والإسراف في الطرف الأيمن. تأملي توجيه الآية ٢٩ إلى تجنب الإمساك والإسراف.</p></div>
@@ -1593,7 +1633,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 14 RIZQ JOURNEY (NEW COMPONENT) ============ -->
-<section class="st" data-title="رحلة الرزق" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="رحلة الرزق" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٣</i>رحلة الرزق</span><h2>بسط <mark>وقَدْر</mark> — رحلة الرزق</h2>
   <p class="lead">الآية ٣٠: ﴿إِنَّ رَبَّكَ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾. سافري في مراحل الرزق واكتشفي حكمة البسط والقدر.</p></div>
@@ -1609,7 +1649,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 15 CONSEQUENCE CHAIN (NEW COMPONENT) ============ -->
-<section class="st" data-title="روابط الآيات" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="روابط الآيات" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٤</i>روابط الآيات</span><h2>من العبارة إلى <mark>دلالتها</mark></h2>
   <p class="lead">تأملي العبارة أولًا، ثم اضغطي لكشف الدلالة والشاهد من الآيات.</p></div>
@@ -1621,7 +1661,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 16 PARENT RIGHTS (Sort) ============ -->
-<section class="st" data-title="حقوق الوالدين" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="حقوق الوالدين" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٥</i>حقوق الوالدين</span><h2>رتبّي <mark>مراتب الإحسان</mark> للوالدين</h2>
   <p class="lead">اختاري العبارة ثم اضغطي على العمود المناسب: الإحسان بالقول أو بالفعل أو بالدعاء.</p></div>
@@ -1637,7 +1677,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 17 RELATIVES & POOR (VS2 + Flip2) ============ -->
-<section class="st" data-title="ذوو القربى والمساكين" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="ذوو القربى والمساكين" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٦</i>ذوو القربى والمساكين وابن السبيل</span><h2>مقارنة <mark>الحقوق</mark> + بطاقات <mark>الحديث</mark></h2>
   <div class="vs2">
@@ -1652,7 +1692,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 18 SPENDING ETIQUETTE (Sort 3 Lanes) ============ -->
-<section class="st" data-title="آداب الإنفاق" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="آداب الإنفاق" data-chap="الحقوق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٧</i>آداب الإنفاق</span><h2>صنّفي <mark>أنواع الإنفاق</mark> — ثلاثة مسارات</h2>
   <p class="lead">اختاري العبارة ثم اضغطي على المسار المناسب: واجب، مستحب، أو منهي عنه.</p></div>
@@ -1668,7 +1708,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 19 IDEAS (Consequences) ============ -->
-<section class="st" data-title="عاقبة المبذرين" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="عاقبة المبذرين" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٨</i>عاقبة المبذرين</span><h2>أفكار <mark>متنوعة</mark> حول العاقبة</h2>
   <div class="ideas">
@@ -1681,7 +1721,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 20 BASIRA (Touch-Reveal) ============ -->
-<section class="st" data-title="بصيرة" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="بصيرة" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>١٩</i>بصيرة</span><h2>تدبر <mark>البصائر</mark> — المسّي للكشف</h2>
   <div class="just">
@@ -1695,7 +1735,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 21 KHASHYA (Situations) ============ -->
-<section class="st" data-title="خوف ورجاء" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="خوف ورجاء" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٠</i>خوف ورجاء</span><h2>مواقف <mark>الخوف والرجاء</mark> في الإنفاق</h2>
   <p class="lead">لكل موقف خياران: خوف أم رجاء؟ اختاري الصحيح.</p></div>
@@ -1705,7 +1745,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 22 DALALA (Flip2) ============ -->
-<section class="st" data-title="دلالات" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="دلالات" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢١</i>دلالات</span><h2>دلالات <mark>الآيات</mark> — بطاقات قلب</h2>
   <div class="flip2">
@@ -1720,7 +1760,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 23 DOORS (Key-Lock) ============ -->
-<section class="st" data-title="أبواب البر" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="أبواب البر" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٢</i>أبواب البر</span><h2>مفاتيح <mark>أبواب البر</mark> السبعة — مطابقة</h2>
   <p class="lead">كل مفتاح يفتح بابًا من أبواب البر المذكورة في الآيات. طابقي المفتاح بباب.</p></div>
@@ -1731,7 +1771,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 24 RAHIM (Values Card) ============ -->
-<section class="st" data-title="القيمة والمبادرة" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="القيمة والمبادرة" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٣</i>القيمة والمبادرة</span><h2>بطاقة <mark>قيمتي ومبادرتي</mark> — ربط بالوطن</h2>
   <div id="athar"></div>
@@ -1752,7 +1792,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 25 KEYS (Key-Lock) ============ -->
-<section class="st" data-title="مفاتيح التدبر" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="مفاتيح التدبر" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٤</i>مفاتيح التدبر</span><h2>ثلاثة <mark>مفاتيح</mark> لفهم الدرس</h2>
   <p class="lead">طابقي كل مفتاح بقفله.</p></div>
@@ -1763,7 +1803,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 26 DHIKR (Flip2) ============ -->
-<section class="st" data-title="أذكار" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="أذكار" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٥</i>أدعية وتأملات</span><h2>أدعية <mark>البر والوالدين</mark> — بطاقات قلب</h2>
   <div class="flip2">
@@ -1775,7 +1815,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 27 IMAN (Gears + Flist) ============ -->
-<section class="st" data-title="إيمان وعمل" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="إيمان وعمل" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٦</i>إيمان وعمل</span><h2>تروس <mark>الإيمان</mark> + قائمة <mark>أعمالي</mark></h2>
   <p class="lead">دوري كل ترس بتفعيله. ثم سجلي أعمالك العملية للأسبوع.</p></div>
@@ -1796,7 +1836,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 28 CONNECT (Key-Lock) ============ -->
-<section class="st" data-title="ربط الحقوق بالآيات" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="ربط الحقوق بالآيات" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٧</i>ربط الحقوق بالآيات</span><h2>وصّلي <mark>كل حق</mark> بآيته</h2>
   <p class="lead">طابقي كل حق/واجب بالآية التي ورد فيها.</p></div>
@@ -1807,7 +1847,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 29 QALQALA (Hunt) ============ -->
-<section class="st" data-title="القلقلة" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="القلقلة" data-chap="الآيات">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٨</i>القلقلة</span><h2>اصطياد <mark>حروف القلقلة</mark> في آيات الدرس</h2>
   <p class="lead">المسي كل كلمة فيها حرف قلقلة (قطب جد) ساكن. احذري الفخاخ!</p></div>
@@ -1818,7 +1858,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 30 RESEARCH ============ -->
-<section class="st" data-title="بحث وتوسع" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="بحث وتوسع" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٢٩</i>بحث وتوسع</span><h2>للبحث <mark>والتوسع</mark></h2>
   <div class="grid2">
@@ -1831,7 +1871,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 31 ATHAR ============ -->
-<section class="st" data-title="أثر" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="أثر" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٣٠</i>أثر</span><h2>أثر <mark>الدرس</mark> في حياتي</h2>
   <div class="grid2">
@@ -1844,7 +1884,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 32 QUIZ ============ -->
-<section class="st" data-title="اختبار" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="اختبار" data-chap="التطبيق">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٣١</i>اختبار</span><h2>اختبار <mark>الدرس الثاني والعشرون</mark></h2>
   <p class="lead">من تجيب بنسبة ٧٠٪ فأكثر تحصل على شهادة باسمها.</p></div>
@@ -1853,7 +1893,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ CERTIFICATE (shared, inserted after the quiz) ============ -->
-<section class="st" data-title="الشهادة" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="الشهادة" data-chap="التطبيق">
 <div class="wrap" style="max-width:900px">
   <div class="head"><span class="kick"><i><svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-award"/></svg></i>الشهادة</span><h2>شهادة <mark>تميّز</mark></h2>
   <p class="lead">تحصل على الشهادة من تجيب في التقويم بنسبة ٧٠٪ فأكثر.</p></div>
@@ -1863,7 +1903,7 @@ a.ib{color:inherit;text-decoration:none}
 
 
 <!-- ============ 33 TAAMMUL ============ -->
-<section class="st" data-title="تأمل" data-chap="سورة الإسراء ٢٣–٣٠">
+<section class="st" data-title="تأمل" data-chap="التدبر">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٣٢</i>تأمل</span><h2>أسئلة <mark>تأملية</mark> — اكشفي الإجابة</h2>
   <div class="card"><p><b>س:</b> لماذا قرن الله حق الوالدين بحقه سبحانه في آية واحدة؟</p><button class="btn ghost sm" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">إظهار الجواب</button><div class="ans" style="display:none;margin-top:8px;padding:10px;background:var(--seasoft);border-radius:8px"><b>ج:</b> تعظيمًا لشأن بر الوالدين وأداء حقوقهما.</div></div>
@@ -1889,7 +1929,7 @@ a.ib{color:inherit;text-decoration:none}
 </section>
 
 <!-- ============ 35 CLOSE ============ -->
-<section class="st" data-title="الختام" data-chap="الدرس الثاني والعشرون">
+<section class="st" data-title="الختام" data-chap="الختام">
 <div class="wrap">
   <div class="head"><span class="kick"><i>٣٤</i>الختام</span><h2>ماذا <mark>تعلمتِ</mark> اليوم؟</h2></div>
   <div class="card lil">
@@ -2012,7 +2052,13 @@ function go(i){
 }
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 function buildMap(){
-  $("#chaps").innerHTML=CHAPS.map(([c,col])=>`<div class="chap" style="--c:${col}"><h4><i></i>${c}</h4>${ST.map((s,k)=>s.dataset.chap===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("")}</div>`).join("");
+  const chapterOf=s=>s.dataset.chap||"محطات الدرس";
+  const groups=CHAPS.slice(),known=new Set(groups.map(([name])=>name));
+  ST.forEach(s=>{const name=chapterOf(s);if(!known.has(name)){groups.push([name,"var(--plum2)"]);known.add(name)}});
+  $("#chaps").innerHTML=groups.map(([c,col])=>{
+    const items=ST.map((s,k)=>chapterOf(s)===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("");
+    return items?`<div class="chap" style="--c:${col}"><h4><i></i>${esc(c)}</h4>${items}</div>`:"";
+  }).join("");
 }
 function openMap(){buildMap();$("#map").hidden=false}
 $("#where").onclick=openMap;$("#mapClose").onclick=()=>$("#map").hidden=true;
@@ -3091,12 +3137,12 @@ rightsScaleInit("#rightsScale",
 // ========== 10 CONSTELLATION MAP (NEW) ==========
 const constellationNodes = [
   {id:"allah", label:"حق الله", x:400, y:80, color:"var(--plum2)", detail:"العبادة وحدها لا شريك له", ayah:"﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾"},
-  {id:"parents", label:"حق الوالدين", x:400, y:200, color:"var(--sea)", detail:"الإحسان بالقول والفعل والدعاء", ayah:"﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾"},
-  {id:"relatives", label:"ذوو القربى", x:200, y:320, color:"var(--sun)", detail:"صلة الرحم وأداء ما يلزم من حق بحسب الحال", ayah:"﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾"},
-  {id:"poor", label:"المساكين", x:400, y:320, color:"var(--rose)", detail:"الكفاية والإطعام", ayah:"﴿وَالْمِسْكِينَ﴾"},
-  {id:"traveler", label:"ابن السبيل", x:600, y:320, color:"var(--emerald)", detail:"الإيواء والنفقة في السفر", ayah:"﴿وَابْنَ السَّبِيلِ﴾"},
-  {id:"moderation", label:"الوسطية", x:400, y:440, color:"var(--teal)", detail:"تجنب الإمساك عن الإنفاق والإسراف فيه", ayah:"﴿وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً ... وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ﴾"},
-  {id:"rizq", label:"الرزق بيد الله", x:400, y:520, color:"var(--indigo)", detail:"بسط وقدر بحكمة إلهية", ayah:"﴿يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾"}
+  {id:"parents", label:"حق الوالدين", x:400, y:220, color:"var(--sea)", detail:"الإحسان بالقول والفعل والدعاء", ayah:"﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾"},
+  {id:"relatives", label:"ذوو القربى", x:200, y:360, color:"var(--sun)", detail:"صلة الرحم وأداء ما يلزم من حق بحسب الحال", ayah:"﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾"},
+  {id:"poor", label:"المساكين", x:400, y:360, color:"var(--rose)", detail:"الكفاية والإطعام", ayah:"﴿وَالْمِسْكِينَ﴾"},
+  {id:"traveler", label:"ابن السبيل", x:600, y:360, color:"var(--plum)", detail:"الإيواء والنفقة في السفر", ayah:"﴿وَابْنَ السَّبِيلِ﴾"},
+  {id:"moderation", label:"الوسطية", x:400, y:500, color:"var(--sea)", detail:"تجنب الإمساك عن الإنفاق والإسراف فيه", ayah:"﴿وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً ... وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ﴾"},
+  {id:"rizq", label:"الرزق بيد الله", x:600, y:500, color:"var(--plum2)", detail:"بسط وقدر بحكمة إلهية", ayah:"﴿يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ وَيَقْدِرُ﴾"}
 ];
 
 const constellationEdges = [
@@ -3146,7 +3192,7 @@ duaBuilderInit("#duaBuilder", duaTarget, duaWords, () => {});
 // ========== 13 SPENDING SPECTRUM (NEW) ==========
 const spendingZones = [
   {title:"إقتار / بخل", desc:"الإمساك عن أداء الحقوق الواجبة", color:"var(--rose)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>', range:[0,30], verdict:"iqtar", verdictText:"إقتار: الإمساك عن أداء الحقوق الواجبة."},
-  {title:"قوام / وسطية", desc:"أداء الحقوق، ثم الإنفاق المستحب بحسب الاستطاعة", color:"var(--sea)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/>', range:[31,69], verdict:"qawam", verdictText:"قوام: أداء الحقوق من غير إمساك ولا إسراف."},
+  {title:"قوام / وسطية", desc:"أداء الحقوق، ثم الإنفاق المستحب بحسب الاستطاعة", color:"var(--sea)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/>', range:[30,70], verdict:"qawam", verdictText:"قوام: أداء الحقوق من غير إمساك ولا إسراف."},
   {title:"إسراف / تبذير", desc:"تجاوز الحد في الإنفاق أو صرف المال في غير حقه", color:"var(--sun)", icon:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 17h-2v-2h2zm0-4h-2V7h2z"/>', range:[70,100], verdict:"israf", verdictText:"إسراف أو تبذير: احذري تجاوز الحد وصرف المال في غير حقه."}
 ];
 
@@ -3160,7 +3206,7 @@ const rizqStages = [
   {label:"التوكل", desc:"الثقة بالله بعد الأخذ بالأسباب — ﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾", ayah:"الطلاق ٣", color:"var(--sun)"},
   {label:"البسط", desc:"الله يبسط الرزق لمن يشاء ابتلاء بالشكر — ﴿إِنَّ رَبَّكَ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ﴾", ayah:"الإسراء ٣٠", color:"var(--plum2)"},
   {label:"القدر", desc:"الله يقدر الرزق على من يشاء ابتلاء بالصبر — ﴿وَيَقْدِرُ﴾", ayah:"الإسراء ٣٠", color:"var(--rose)"},
-  {label:"الحكمة", desc:"﴿وَلَوْ بَسَطَ اللَّهُ الرِّزْقَ لِعِبَادِهِ لَبَغَوْا فِي الْأَرْضِ﴾ — الشورى ٢٧", ayah:"الشورى ٢٧", color:"var(--teal)"}
+  {label:"الحكمة", desc:"﴿وَلَوْ بَسَطَ اللَّهُ الرِّزْقَ لِعِبَادِهِ لَبَغَوْا فِي الْأَرْضِ﴾ — الشورى ٢٧", ayah:"الشورى ٢٧", color:"var(--sea)"}
 ];
 
 rizqJourneyInit("#rizqJourney", rizqStages, () => {});
@@ -3301,7 +3347,24 @@ huntInit("#qHunt", "#qCount", "#qBar", "#qFb", [
 // Static content
 
 // ========== 32 QUIZ ==========
-mcqInit();
+const isra23Quiz = [
+  ["ما العبادة التي بدأ بها التوجيه في الآية ٢٣؟", ["إفراد الله بالعبادة", "عبادة الوالدين", "الإنفاق في كل حال", "ترك السعي للرزق"], 0, "افتتحت الآية بالنهي عن عبادة غير الله: ﴿أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾."],
+  ["أي عمل يعبّر عن بر الوالدين كما في الآيتين ٢٣–٢٤؟", ["الإحسان إليهما والدعاء لهما بالرحمة", "رفع الصوت عند الاختلاف", "تأخير حاجتهما بلا سبب", "ترك الدعاء لهما"], 0, "تأمر الآيتان بالقول الكريم والتواضع للوالدين والدعاء لهما."],
+  ["ما المقصود بإيتاء ذي القربى حقه؟", ["صلة الأقارب وأداء ما يلزم من حقوقهم", "إعطاء المال للأغنياء فقط", "ترك زيارة الأقارب", "تقديم الهدايا على الحقوق الواجبة"], 0, "تذكر الآية ٢٦ حق ذي القربى والمسكين وابن السبيل."],
+  ["إذا تعذّر العطاء، فبم توجّه الآية ٢٨ المسلم؟", ["أن يردّ بقول لين ميسور", "أن يزجر المحتاج", "أن يعده بما لا يستطيع", "أن يتجاهل حاجته"], 0, "تأمر الآية بقول ميسور عند تعذّر العطاء."],
+  ["بم وصف القرآن المبذرين في الآية ٢٧؟", ["إخوان الشياطين", "أهل الصبر", "أهل التوكل", "أصحاب القناعة"], 0, "قال تعالى: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾."],
+  ["ما التوجيه الذي ترشد إليه الآية ٢٩ في الإنفاق؟", ["الاعتدال بين الإمساك والإسراف", "إنفاق المال كله فورًا", "منع كل نفقة", "الإنفاق للتفاخر"], 0, "نهت الآية عن جعل اليد مغلولة وعن بسطها كل البسط."],
+  ["ماذا تعلّمنا الآية ٣٠ عن الرزق؟", ["أن الله يبسطه ويقدّره بحكمة", "أن المال يزداد بلا سعي", "أن الرزق متساوٍ في كل حال", "أن الإنفاق يضمن الغنى"], 0, "تختم الآيات بأن الله خبير بصير بعباده، يبسط الرزق ويقدره."],
+  ["ما الترتيب الأنسب للإنفاق وفق معاني الدرس؟", ["أداء الحقوق الواجبة ثم المستحب بحسب الاستطاعة", "البدء بالكماليات وتأجيل الحقوق", "الإنفاق بلا مراعاة للحاجة", "الامتناع عن كل صدقة"], 0, "أداء الحقوق أولًا يحفظ حق أصحابها، ثم يكون التطوع بحسب الاستطاعة."]
+];
+quizInit(shuffle(isra23Quiz).map(([question, options, answer, why]) => {
+  const shuffledOptions = shuffle(options.map((text, index) => ({text, index})));
+  return [question, shuffledOptions.map(option => option.text), shuffledOptions.findIndex(option => option.index === answer), why];
+}), {
+  full: "إتقان رائع لآيات الحقوق والإنفاق.",
+  good: "أحسنتِ! راجعي ما فاتك.",
+  low: "راجعي الآيات ومعانيها ثم أعيدي الاختبار."
+});
 
 // ========== 33 TAAMMUL ==========
 // Handled by HTML onclick

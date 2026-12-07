@@ -106,3 +106,43 @@
   .rights-cover .cover>.ayat-ref{margin:4px auto;font-size:1.15rem}
   .rights-cover .cover-meta .tag{white-space:normal}
 }
+
+@media(max-width:640px){
+  .constellation{
+    display:flex;
+    flex-direction:column;
+    aspect-ratio:auto;
+    overflow:visible;
+  }
+  .constellation svg{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+    flex:none;
+  }
+  .constellation .legend{
+    position:static;
+    transform:none;
+    width:auto;
+    margin:0 12px 12px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    border-radius:16px;
+  }
+  .constellation .legend-item{
+    min-width:0;
+    min-height:44px;
+    font-size:.84rem;
+  }
+  .constellation .legend-dot{flex:none}
+  .constellation .node circle{r:52px}
+  .constellation .node.active circle{r:54px}
+  .constellation .node text{display:none}
+}
+
+@media(max-width:360px){
+  .constellation .node circle{r:68px}
+  .constellation .node.active circle{r:70px}
+}

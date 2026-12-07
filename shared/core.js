@@ -43,7 +43,13 @@ function go(i){
 }
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 function buildMap(){
-  $("#chaps").innerHTML=CHAPS.map(([c,col])=>`<div class="chap" style="--c:${col}"><h4><i></i>${c}</h4>${ST.map((s,k)=>s.dataset.chap===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("")}</div>`).join("");
+  const chapterOf=s=>s.dataset.chap||"محطات الدرس";
+  const groups=CHAPS.slice(),known=new Set(groups.map(([name])=>name));
+  ST.forEach(s=>{const name=chapterOf(s);if(!known.has(name)){groups.push([name,"var(--plum2)"]);known.add(name)}});
+  $("#chaps").innerHTML=groups.map(([c,col])=>{
+    const items=ST.map((s,k)=>chapterOf(s)===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("");
+    return items?`<div class="chap" style="--c:${col}"><h4><i></i>${esc(c)}</h4>${items}</div>`:"";
+  }).join("");
 }
 function openMap(){buildMap();$("#map").hidden=false}
 $("#where").onclick=openMap;$("#mapClose").onclick=()=>$("#map").hidden=true;
