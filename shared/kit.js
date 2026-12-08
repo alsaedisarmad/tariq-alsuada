@@ -112,7 +112,7 @@ function valuesCard(O){
     x.fillStyle="#fff";x.font="400 42px Body";wrapLines(x,"مبادرتي: "+($("#pStep").value.trim()||a[1]),W-180).forEach((l,i)=>x.fillText(l,W-90,y+350+i*72));
     x.font="600 34px Body";x.fillStyle="#F6C66B";x.fillText("وطن طموح • اقتصاد مزدهر • مجتمع حيوي",W-90,H-210);
     x.font="400 30px Body";x.fillStyle="#ffffffcc";x.fillText("أستاذة المادة: "+TEACHER,W-90,H-130);x.fillText("مديرة المدرسة: "+PRINCIPAL,W-90,H-84);
-    if(logo)x.drawImage(tinted(logo,200,200*logo.naturalHeight/logo.naturalWidth,"#fff"),80,H-230);
+    if(logo){const lw=270,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#fff"),70,H-250)}
     vURL=c.toDataURL("image/png");
     const preview=$("#pPreview");
     if(preview&&job===vJob){preview.src=vURL;preview.hidden=false;$("#pStatus").textContent="معاينة البطاقة جاهزة للطباعة أو الحفظ.";$("#pPrint").disabled=false;$("#pSave").disabled=false}

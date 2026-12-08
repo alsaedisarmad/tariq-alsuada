@@ -223,7 +223,7 @@ async function certCanvas(nm,pct,date){
   x.fillStyle=g;x.fillRect(0,0,W,22);x.fillRect(0,H-22,W,22);x.fillRect(0,0,22,H);x.fillRect(W-22,0,22,H);
   x.strokeStyle="#D98A1C";x.lineWidth=3;x.strokeRect(48,48,W-96,H-96);x.lineWidth=1.5;x.strokeRect(60,60,W-120,H-120);
   x.fillStyle="#F6C66B33";x.beginPath();x.arc(W-60,60,200,0,7);x.fill();x.beginPath();x.arc(60,H-60,170,0,7);x.fill();
-  if(logo){const lw=170,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,96)}
+  if(logo){const lw=260,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,82)}
   x.direction="rtl";x.textAlign="center";
   x.fillStyle="#33246E";x.font="700 104px Display";x.fillText("شهادة تميّز",W/2,350);
   x.fillStyle="#5E5A75";x.font="400 38px Body";x.fillText("تُمنح الطالبة",W/2,440);
