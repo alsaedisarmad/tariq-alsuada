@@ -1,111 +1,22 @@
-.rights-cover .cover{
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);
-  grid-auto-rows:max-content;
-  gap:8px clamp(24px,5vw,64px);
-  align-content:center;
-  min-height:calc(100vh - 220px);
-  padding:20px 0;
-}
-.rights-cover .cover::before{
-  content:none;
-}
-.rights-cover .cover>h1,
-.rights-cover .cover>.subtitle,
-.rights-cover .cover>.ayat-ref,
-.rights-cover .cover>.cover-meta,
-.rights-cover .cover>.people,
-.rights-cover .cover>.namebox,
-.rights-cover .cover>.btn{
-  grid-column:1;
-  position:relative;
-  z-index:2;
-  direction:rtl;
-  text-align:right;
-}
-.rights-cover .cover>.title{margin:0 0 6px;font-size:clamp(2.2rem,4.3vw,3.5rem);line-height:1.2}
-.rights-cover .cover>.subtitle{margin:0;color:var(--plum2);font-family:"Display";font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.5}
-.rights-cover .cover>.ayat-ref{max-width:38ch;margin:4px 0;color:var(--sea);font-family:"Mushaf";font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.8}
-.rights-cover .cover-meta{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
-.rights-cover .cover-meta .tag{white-space:nowrap}
-.rights-cover .cover>.people{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  margin:2px 0 4px;
-}
-.rights-cover .person{min-width:0;padding:6px 10px 6px 8px;gap:8px;border-radius:14px}
-.rights-cover .person .av{width:34px;height:34px;flex:none}
-.rights-cover .person b{font-size:.92rem}
-.rights-cover .cover>.namebox{max-width:440px;margin:0 0 4px}
-.rights-cover .cover>.btn{justify-self:start;margin:0}
-.rights-cover .rights-art{
-  position:absolute;
-  inset-inline-end:2%;
-  top:5%;
-  width:43%;
-  height:90%;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:32px;
-  background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--sea) 14%,var(--card)),var(--card) 72%);
-  box-shadow:var(--sh);
-  pointer-events:none;
-  z-index:1;
-}
-.rights-cover .rights-art svg{width:min(90%,420px);height:auto;max-height:88%}
-.rights-cover .book-glow{fill:var(--seasoft);opacity:.64}
-.rights-cover .book-halo{fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:3 10;stroke-linecap:round;opacity:.72}
-.rights-cover .book-cover{fill:var(--plum2);stroke:var(--plum);stroke-width:5;stroke-linejoin:round}
-.rights-cover .book-page{stroke-width:3;stroke-linejoin:round}
-.rights-cover .left-page{fill:var(--card);stroke:var(--sea)}
-.rights-cover .right-page{fill:var(--card);stroke:var(--plum2)}
-.rights-cover .page-rule{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
-.rights-cover .book-fold{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round}
-.rights-cover .stand-top,.rights-cover .stand-leg{fill:none;stroke:var(--sun);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-.rights-cover .stand-leg{stroke-width:9;opacity:.9}
-.rights-cover .book-dot{fill:var(--rose);opacity:.8}
+.cover h1.n10-h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.15;margin:8px 0 4px}
+.cover h1.n10-h1 em{font-size:.5em}
+.cover .q.big{font-size:clamp(1.15rem,2.1vw,1.4rem);line-height:1.65}
+.cover .lead{margin:4px 0;line-height:1.7}
+.cover .people{margin:12px 0}
+.cover .namebox{margin:12px 0}
+.n9sun{animation:n9pulse 5s ease-in-out infinite;transform-origin:322px 110px}
+@keyframes n9pulse{50%{transform:scale(1.06)}}
+.n9cloud{animation:n9drift 9s ease-in-out infinite}
+@keyframes n9drift{50%{transform:translateX(-14px)}}
+.n9rain path{animation:n9drop 1.4s linear infinite}
+.n9rain path:nth-child(2){animation-delay:-.5s}
+.n9rain path:nth-child(3){animation-delay:-.9s}
+@keyframes n9drop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.n9ship{animation:n9sail 6s ease-in-out infinite}
+@keyframes n9sail{50%{transform:translate(-10px,2px) rotate(-1.5deg)}}
 .card-status{min-height:1.8em;margin:14px 0 6px;color:var(--ink2);font-size:.9rem}
 .card-preview{display:block;width:min(100%,360px);height:auto;max-height:450px;object-fit:contain;margin:14px auto;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
 .card-preview[hidden]{display:none}
-
-@media(max-width:980px){
-  .rights-cover .cover{
-    grid-template-columns:minmax(0,1fr);
-    gap:6px;
-    min-height:auto;
-    padding:224px 0 24px;
-  }
-  .rights-cover .rights-art{
-    inset-inline-end:auto;
-    left:50%;
-    top:0;
-    width:min(100%,290px);
-    height:208px;
-    transform:translateX(-50%);
-  }
-  .rights-cover .rights-art svg{width:min(84%,260px);max-height:94%}
-  .rights-cover .cover>.title,
-  .rights-cover .cover>.subtitle,
-  .rights-cover .cover>.ayat-ref,
-  .rights-cover .cover>.cover-meta,
-  .rights-cover .cover>.namebox,
-  .rights-cover .cover>.btn{text-align:center}
-  .rights-cover .cover>.people{text-align:start}
-  .rights-cover .cover>.namebox{justify-self:center}
-  .rights-cover .cover-meta{justify-content:center}
-  .rights-cover .cover>.btn{justify-self:center}
-}
-
-@media(max-width:640px){
-  .rights-cover .cover{padding-top:224px}
-  .rights-cover .cover>.title{font-size:clamp(2.1rem,9vw,3rem)}
-  .rights-cover .cover>.ayat-ref{margin:4px auto;font-size:1.15rem}
-  .rights-cover .cover-meta .tag{white-space:normal}
-}
 
 @media(max-width:640px){
   .constellation{
@@ -177,6 +88,15 @@
 .parent-ideas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .parent-ideas-grid label,.impact-form label{display:grid;gap:6px;font-weight:700}
 .parent-ideas-grid .ta{min-width:0}
+.qalqala-layout{align-items:stretch;margin-bottom:14px}
+.qalqala-explainer,.qalqala-progress{display:grid;align-content:center;gap:8px}
+.qalqala-explainer h3,.qalqala-progress h3{margin:0}
+.qalqala-letters{display:flex;justify-content:center;gap:8px}
+.qalqala-letters span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--rose);color:#fff;font-family:"Mushaf";font-size:1.8rem}
+.qalqala-progress{background:var(--rosesoft)}
+.qalqala-progress .cnt{justify-self:end}
+.qalqala-progress .bar{width:100%}
+.qalqala-progress .note{margin:0}
 .prompt-button{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--rose);font:inherit;font-weight:700;text-align:right;line-height:1.8}
 button.prompt-button{cursor:pointer}
 .prompt-button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}

@@ -33,7 +33,7 @@ function dawnPlay() {
   dawnT.push(setTimeout(() => d.classList.add("up"), 120));
   $$(".ln", d).forEach((l, i) => dawnT.push(setTimeout(() => l.classList.add("on"), 800 + i * 1000)));
 }
-ENTER[4] = dawnPlay;
+ENTER[2] = dawnPlay;
 $("#dawnAgain").onclick = dawnPlay;
 
 // ========== 3 REVIEW (film strip) ==========
@@ -47,8 +47,8 @@ filmInit([
   ["الدرس ١٥ | إبراهيم ٢٤–٣١", "بيّني معاني: كلمة طيبة، كلمة خبيثة، اجتُثّت، دار البوار، خِلال. فضل كلمة التوحيد.", "كلمة طيبة: لا إله إلا الله. كلمة خبيثة: كلمة الكفر. اجتُثّت: اقتُلعت. دار البوار: جهنم. خِلال: صداقة. كلمة التوحيد مفتاح الجنة، وموجبة الشفاعة."]
 ]);
 mcqInit();
-const raadQuiz = $("#raadQuiz");
-raadQuiz.onclick = e => {
+const nahlQuiz = $("#nahlQuiz");
+nahlQuiz.onclick = e => {
   const choice = e.target.closest(".raad-options button");
   if (!choice) return;
   const question = choice.closest(".raad-question");
@@ -61,10 +61,10 @@ raadQuiz.onclick = e => {
   });
   if (!correct) choice.classList.add("incorrect");
   question.querySelector(".raad-answer").hidden = false;
-  const done = $$(".raad-question[data-answered]", raadQuiz).length;
-  $("#raadQuizFb").textContent = done === $$(".raad-question", raadQuiz).length
-    ? "أحسنتِ! اكتملت مراجعة سورة الرعد."
-    : `أجبتِ عن ${ar(done)} من ${ar($$(".raad-question", raadQuiz).length)} أسئلة.`;
+  const done = $$(".raad-question[data-answered]", nahlQuiz).length;
+  $("#nahlQuizFb").textContent = done === $$(".raad-question", nahlQuiz).length
+    ? "أحسنتِ! اكتملت مراجعة سورة النحل."
+    : `أجبتِ عن ${ar(done)} من ${ar($$(".raad-question", nahlQuiz).length)} أسئلة.`;
   correct ? sfx.ok() : sfx.no();
 };
 
@@ -489,8 +489,8 @@ huntInit("#qHunt", "#qCount", "#qBar", "#qFb", [
   ["ابْنَ", 26, "الباء ساكنة، وهي من حروف القلقلة", true],
   ["ابْتِغَاءَ", 28, "الباء ساكنة، وهي من حروف القلقلة", true],
   ["تَبْسُطْهَا", 29, "الطاء ساكنة في الفعل المجزوم", true],
-  ["تَقْعُدَ", 29, "القاف ساكنة", true],
-  ["يَقْدِرُ", 30, "القاف ساكنة", true],
+  ["تَقْعُدَ", 29, "القاف ساكنة، وهي من حروف القلقلة", true],
+  ["يَقْدِرُ", 30, "الدال ساكنة، وهي من حروف القلقلة", true],
   ["قَضَىٰ", 23, "القاف متحركة، فلا قلقلة فيها", false],
   ["تَعْبُدُوا", 23, "الباء متحركة بالضم، فلا قلقلة فيها", false],
   ["الرَّحْمَةِ", 24, "لا يوجد فيها حرف من قطب جد ساكن", false],
@@ -613,30 +613,43 @@ ST.forEach((section, index) => {
   if (number) number.textContent = ar(index + 1);
 });
 
-// Preserve slide progress saved against the lesson's previous section order.
-const previousSlideOrder = [0,3,4,1,2,5,8,13,6,16,17,24,25,21,23,26,18,19,20,22,27,28,29,30,32,33,34,35,36,37,38,39,40,41,42,43,44];
-if (store.get("orderVersion", 0) !== 2) {
-  const mapPreviousIndex = index => {
+// Migrate saved progress through the prior lesson order to this final order.
+const legacyToV2 = [0,3,4,1,2,5,8,13,6,16,17,24,25,21,23,26,18,19,20,22,27,28,29,30,32,33,34,35,36,37,38,39,40,41,42,43,44];
+const v2ToV3 = [0,3,4,1,2,5,6,7,10,11,12,13,8,9,14,15,17,16,18,22,23,24,26,29,21,20,27,30,25,31,32,33,34,35,36,40,28,41,37,42,43,38,45,46,44];
+let orderVersion = store.get("orderVersion", 0);
+let savedSeen = store.get("seen", []);
+let savedCur = store.get("cur", 0);
+let savedHash = /^#s(\d+)$/.exec(location.hash);
+const migrateIndices = mapping => {
+  const mapIndex = index => {
     const oldIndex = Number(index);
-    return Number.isInteger(oldIndex) && oldIndex >= 0 && oldIndex < previousSlideOrder.length
-      ? previousSlideOrder[oldIndex]
+    return Number.isInteger(oldIndex) && oldIndex >= 0 && oldIndex < mapping.length
+      ? mapping[oldIndex]
       : null;
   };
-  const oldSeen = store.get("seen", []);
-  const migratedSeen = Array.isArray(oldSeen)
-    ? oldSeen.map(mapPreviousIndex).filter(index => index !== null)
-    : [];
-  seen.clear();
-  migratedSeen.forEach(index => seen.add(index));
-  store.set("seen", migratedSeen);
-  const oldCur = mapPreviousIndex(store.get("cur", 0));
-  store.set("cur", oldCur === null ? 0 : oldCur);
-  const hash = /^#s(\d+)$/.exec(location.hash);
-  if (hash) {
-    const mappedHash = mapPreviousIndex(hash[1]);
-    if (mappedHash !== null) history.replaceState(null, "", "#s" + mappedHash);
+  savedSeen = Array.isArray(savedSeen) ? savedSeen.map(mapIndex).filter(index => index !== null) : [];
+  const mappedCur = mapIndex(savedCur);
+  savedCur = mappedCur === null ? 0 : mappedCur;
+  if (savedHash) {
+    const mappedHash = mapIndex(savedHash[1]);
+    savedHash = mappedHash === null ? null : ["#s" + mappedHash, String(mappedHash)];
   }
-  store.set("orderVersion", 2);
+};
+if (orderVersion < 2) {
+  migrateIndices(legacyToV2);
+  orderVersion = 2;
+}
+if (orderVersion < 3) {
+  migrateIndices(v2ToV3);
+  orderVersion = 3;
+}
+if (orderVersion !== store.get("orderVersion", 0)) {
+  seen.clear();
+  savedSeen.forEach(index => seen.add(index));
+  store.set("seen", savedSeen);
+  store.set("cur", savedCur);
+  if (savedHash && history.replaceState) history.replaceState(null, "", savedHash[0]);
+  store.set("orderVersion", orderVersion);
 }
 
 // ========== SHARED STATE ==========
