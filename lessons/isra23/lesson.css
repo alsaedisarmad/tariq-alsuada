@@ -4,16 +4,18 @@
 .cover .lead{margin:4px 0;line-height:1.7}
 .cover .people{margin:12px 0}
 .cover .namebox{margin:12px 0}
-.n9sun{animation:n9pulse 5s ease-in-out infinite;transform-origin:322px 110px}
-@keyframes n9pulse{50%{transform:scale(1.06)}}
-.n9cloud{animation:n9drift 9s ease-in-out infinite}
-@keyframes n9drift{50%{transform:translateX(-14px)}}
-.n9rain path{animation:n9drop 1.4s linear infinite}
-.n9rain path:nth-child(2){animation-delay:-.5s}
-.n9rain path:nth-child(3){animation-delay:-.9s}
-@keyframes n9drop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
-.n9ship{animation:n9sail 6s ease-in-out infinite}
-@keyframes n9sail{50%{transform:translate(-10px,2px) rotate(-1.5deg)}}
+.cover .cv-art svg{max-height:430px}
+.book-glow{fill:var(--seasoft);opacity:.64}
+.book-halo{fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:3 10;stroke-linecap:round;opacity:.72}
+.book-cover{fill:var(--plum2);stroke:var(--plum);stroke-width:5;stroke-linejoin:round}
+.book-page{stroke-width:3;stroke-linejoin:round}
+.left-page{fill:var(--card);stroke:var(--sea)}
+.right-page{fill:var(--card);stroke:var(--plum2)}
+.page-rule{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.book-fold{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round}
+.stand-top,.stand-leg{fill:none;stroke:var(--sun);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.stand-leg{stroke-width:9;opacity:.9}
+.book-dot{fill:var(--rose);opacity:.8}
 .card-status{min-height:1.8em;margin:14px 0 6px;color:var(--ink2);font-size:.9rem}
 .card-preview{display:block;width:min(100%,360px);height:auto;max-height:450px;object-fit:contain;margin:14px auto;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
 .card-preview[hidden]{display:none}
