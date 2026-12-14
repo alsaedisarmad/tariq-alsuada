@@ -1,9 +1,178 @@
-
 <!-- ============ CERTIFICATE (shared, inserted after the quiz) ============ -->
 <section class="st" data-title="الشهادة" data-chap="{{CHAP}}">
 <div class="wrap" style="max-width:900px">
   <div class="head"><span class="kick"><i><svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-award"/></svg></i>الشهادة</span><h2>شهادة <mark>تميّز</mark></h2>
   <p class="lead">تحصل على الشهادة من تجيب في التقويم بنسبة ٧٠٪ فأكثر.</p></div>
+  
   <div id="certArea"></div>
+  
+  <!-- Print-only area for high-quality certificate printing -->
+  <div class="cert-print-area" id="certPrintArea" aria-hidden="true"></div>
 </div>
 </section>
+
+<script>
+// Certificate rendering and printing functions (runs after core.js loads)
+(function() {
+  'use strict';
+  
+  // Wait for core.js to be loaded
+  function waitForCore() {
+    return typeof certCanvas === 'function' && typeof printImage === 'function';
+  }
+  
+  function initCert() {
+    if (!waitForCore()) {
+      setTimeout(initCert, 50);
+      return;
+    }
+    
+    const certArea = document.getElementById('certArea');
+    const certPrintArea = document.getElementById('certPrintArea');
+    if (!certArea) return;
+    
+    const CERT_MIN = 70;
+    let certURL = '', certFile = null, certJob = 0, certT = null, certPct = 0;
+    const AWARD = `<svg width="28" height="28" style="vertical-align:-6px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-award"/></svg>`;
+    
+    // Re-render certificate when station becomes active
+    const observer = new MutationObserver(() => {
+      if (certArea.closest('.st')?.classList.contains('active')) {
+        certRender();
+      }
+    });
+    observer.observe(certArea.closest('.st') || certArea, { attributes: true, attributeFilter: ['class'] });
+    
+    // Also check on page load
+    if (certArea.closest('.st')?.classList.contains('active')) {
+      certRender();
+    }
+    
+    async function certRender() {
+      const pct = store.get('certPct', 0);
+      certURL = '';
+      
+      if (pct < CERT_MIN) {
+        certArea.innerHTML = `<div class="cert-box locked">
+          <h3>${AWARD} الشهادة مقفلة</h3>
+          <p class="note">أجيبي عن أسئلة التقويم بنسبة ${ar(CERT_MIN)}٪ فأكثر لتظهر شهادتك هنا.</p>
+          <button class="btn sun sm mt" data-go="${ST.findIndex(s => s.querySelector('#quiz'))}">إلى التقويم</button>
+        </div>`;
+        return;
+      }
+      
+      certPct = pct;
+      const studentName = store.get('certName', '');
+      
+      certArea.innerHTML = `<div class="cert-box">
+        <h3>${AWARD} استحققتِ شهادة</h3>
+        <p class="note">نتيجتك في التقويم ${ar(pct)}٪. اكتبي اسمك الثلاثي كما تريدين أن يظهر في الشهادة.</p>
+        <input class="field" id="certName" maxlength="40" placeholder="اسم الطالبة" value="${esc(studentName)}">
+        <div id="certPreviewWrapper" class="cert-preview-wrapper" style="margin: 16px auto; max-width: 800px;">
+          <img id="certImg" alt="معاينة الشهادة" hidden>
+        </div>
+        <div class="cert-actions">
+          <button class="btn sun" id="certPrint"><svg><use href="#i-printer"/></svg> طباعة الشهادة</button>
+          <button class="btn sea" id="certSave"><svg><use href="#i-download"/></svg> حفظ صورة / مشاركة</button>
+        </div>
+        <p class="print-notice no-print"><strong>ملاحظة للطباعة:</strong> اضغطي «طباعة الشهادة» ثم اختاري الطابعة أو «حفظ كملف PDF». على الآيفون/آيباد: اضغطي مطولًا على المعاينة واختاري «مشاركة» → «طباعة».</p>
+      </div>`;
+      
+      const certNameInput = document.getElementById('certName');
+      certNameInput.oninput = (e) => {
+        store.set('certName', e.target.value.trim());
+        drawCert();
+      };
+      
+      document.getElementById('certPrint').onclick = () => {
+        if (certReady()) printCertificateHighQuality();
+      };
+      document.getElementById('certSave').onclick = () => {
+        if (certReady()) { sfx.win(); shareImage(certURL, certFile, 'شهادة.png', 'شهادة تميّز'); }
+      };
+      
+      await drawCert();
+    }
+    
+    async function drawCert() {
+      const job = ++certJob;
+      const name = (document.getElementById('certName') || {}).value?.trim() || store.get('certName', '');
+      
+      try {
+        const canvas = await certCanvas(name, certPct, store.get('certDate', Date.now()));
+        if (job !== certJob) return;
+        
+        certURL = canvas.toDataURL('image/png', 1.0);
+        const previewImg = document.getElementById('certImg');
+        if (previewImg) {
+          previewImg.src = certURL;
+          previewImg.hidden = false;
+        }
+        
+        canvas.toBlob(blob => {
+          if (job === certJob && blob) {
+            try { certFile = new File([blob], 'شهادة-' + (name || 'الطالبة') + '.png', { type: 'image/png' }); } catch(e) { certFile = null; }
+          }
+        }, 'image/png');
+        
+        // Also prepare print area
+        const printArea = document.getElementById('certPrintArea');
+        if (printArea) {
+          printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        }
+      } catch (e) {
+        console.error('Certificate draw error:', e);
+      }
+    }
+    
+    function certReady() {
+      const nameInput = document.getElementById('certName');
+      if (!nameInput?.value.trim()) {
+        toast('اكتبي اسمك أولًا');
+        nameInput?.focus();
+        return false;
+      }
+      if (!certURL) {
+        toast('لحظة… يتم تجهيز الشهادة');
+        drawCert();
+        return false;
+      }
+      return true;
+    }
+    
+    // High-quality print function
+    window.printCertificateHighQuality = async function() {
+      if (!certReady()) return;
+      
+      const printArea = document.getElementById('certPrintArea');
+      if (printArea) {
+        printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        
+        // Wait for image to load
+        await new Promise(resolve => {
+          const img = printArea.querySelector('img');
+          if (img.complete) resolve();
+          else img.onload = resolve;
+        });
+        
+        window.print();
+        printArea.innerHTML = '';
+      }
+    };
+    
+    // Expose for external use
+    window.certRender = certRender;
+  }
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCert);
+  } else {
+    initCert();
+  }
+})();
+
+// Escape helper (from core.js)
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+</script>

@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F5245">
+<meta name="description" content="الدرس الثالث والعشرون: تابع آيات الحقوق والواجبات ومكارم الأخلاق - سورة الإسراء ٣١–٣٩. تفاعلي مع حركات وتأثيرات محسّنة.">
+<title>الدرس ٢٣ · تابع آيات الحقوق والواجبات ومكارم الأخلاق</title>
+
+<!-- Fonts preload -->
+<link rel="preload" href="../fonts/Kufi-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Tajweed-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/AmiriQuran-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Shared Styles -->
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/hub.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/cert-print.css">
+<link rel="stylesheet" href="lesson.css">
+
+<style>
+/* ===== Enhanced Animations & Effects ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px color-mix(in srgb, var(--emerald) 30%, transparent); }
+  50% { box-shadow: 0 0 40px color-mix(in srgb, var(--saffron) 50%, transparent); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.station.active .animate-fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.station.active .animate-fade-in-scale { animation: fadeInScale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.station.active .animate-slide-in-right { animation: slideInRight 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+
+/* Enhanced Card Styles */
+.card.enhanced {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.4s, border-color 0.4s;
+}
+.card.enhanced::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--emerald) 8%, transparent) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.card.enhanced:hover::before { opacity: 1; }
+.card.enhanced:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--emerald) 30%, transparent); }
+
+/* Interactive Button Enhancements */
+.btn.enhanced {
+  position: relative;
+  overflow: hidden;
+}
+.btn.enhanced::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 30%, transparent), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.btn.enhanced:hover::after { transform: translateX(100%); }
+
+/* Progress Ring */
+.progress-ring { transform: rotate(-90deg); }
+.progress-ring .bg { stroke: var(--paper2); }
+.progress-ring .fg { stroke: var(--emerald); stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Floating Particles */
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--saffron); opacity: 0.6; animation: floatParticle 8s infinite ease-in-out; }
+@keyframes floatParticle {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  25% { transform: translate(30px, -40px) scale(1.2); opacity: 0.8; }
+  50% { transform: translate(-20px, -80px) scale(0.8); opacity: 0.5; }
+  75% { transform: translate(40px, -120px) scale(1.1); opacity: 0.7; }
+}
+
+/* Enhanced Verse Highlight */
+.aya.highlight-pulse {
+  animation: highlightPulse 1.5s ease-out;
+}
+@keyframes highlightPulse {
+  0% { background: color-mix(in srgb, var(--saffron) 60%, transparent); transform: scale(1.02); }
+  100% { background: transparent; transform: scale(1); }
+}
+
+/* Staggered List Animation */
+.stagger-list > * { opacity: 0; transform: translateX(20px); animation: staggerIn 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.stagger-list > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-list > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger-list > *:nth-child(3) { animation-delay: 0.2s; }
+.stagger-list > *:nth-child(4) { animation-delay: 0.25s; }
+.stagger-list > *:nth-child(5) { animation-delay: 0.3s; }
+.stagger-list > *:nth-child(6) { animation-delay: 0.35s; }
+@keyframes staggerIn { to { opacity: 1; transform: translateX(0); } }
+
+/* Enhanced Constellation */
+.constellation-node { cursor: pointer; transition: transform 0.3s, filter 0.3s; }
+.constellation-node:hover { transform: scale(1.2); filter: drop-shadow(0 0 10px var(--c)); }
+.constellation-node.active { animation: nodePulse 1.5s infinite; }
+@keyframes nodePulse { 50% { transform: scale(1.3); filter: drop-shadow(0 0 15px var(--c)); } }
+
+/* Certificate Preview Enhancement */
+.cert-preview-wrapper { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.4s; }
+.cert-preview-wrapper:hover { transform: scale(1.01); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.4); }
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles for Certificate */
+@media print {
+  .cert-print-area { display: block !important; }
+  .cert-print-area canvas { width: 100% !important; max-width: 100% !important; height: auto !important; }
+  body > *:not(.cert-print-area) { display: none !important; }
+  html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+}
+
+/* Dark Mode Adjustments */
+:root[data-theme="night"] .card.enhanced::before {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 10%, transparent) 0%, transparent 50%);
+}
+:root[data-theme="night"] .card.enhanced:hover {
+  box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="pattern" aria-hidden="true"></div>
+
+<!-- Icon Sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 010 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 19L8.5 5h1L15 19M5 14.5h7M16.5 19l3-8 3 8M17.4 16.5h4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M14 4.5l1 2.2 2.3 1-2.3 1L14 11l-1-2.3-2.2-1 2.2-1zM19 12l.6 1.4 1.4.6-1.4.6L19 16l-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M20.4 15.4A7.8 7.8 0 0012 20a7.8 7.8 0 00-8.4-4.6"/><path d="M8 15h8"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M6 10v-4a2 2 0 012-2h8a2 2 0 012 2v4M10 6v-2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7M5 12h14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.6-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6-.1-8 1.5z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v6M6 9l6 6 6-6"/><path d="M5 21h14"/><circle cx="12" cy="21" r="1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.2a1.5 1.5 0 012.4 0l7.1 12.3a1.5 1.5 0 01-1.2 2.5H4.4a1.5 1.5 0 01-1.2-2.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c-7 0-11 5-11 7s4 7 11 7 11-5 11-7-4-7-11-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v-4"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 4v2a8 8 0 008 8M12 4l-3 3 3 3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5"/><path d="M12 12l4-4 4 4-4 4-4-4z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M6 10v-4a2 2 0 012-2h8a2 2 0 012 2v4M10 6v-2"/></symbol>
+</svg>
+
+<!-- ============ 0 COVER ============ -->
+<section class="st cover" data-title="تابع آيات الحقوق والواجبات ومكارم الأخلاق" data-chap="البداية">
+<div class="wrap cover-grid">
+  <div>
+    <div class="row stagger-list">
+      <span class="tag animate-fade-in-up">الوحدة العاشرة | سورة الإسراء</span>
+      <span class="tag sun animate-fade-in-up delay-1">الدرس الثالث والعشرون</span>
+      <span class="tag ghost animate-fade-in-up delay-2">الآيات ٣١–٣٩</span>
+    </div>
+    <h1 class="n10-h1 animate-fade-in-up delay-3"><span class="s">تابعُ آيات</span><em>…</em><span class="h">الحقوق ومكارم الأخلاق</span></h1>
+    <p class="q big animate-fade-in-up delay-4">﴿ذَٰلِكَ مِمَّا أَوْحَىٰ إِلَيْكَ رَبُّكَ مِنَ الْحِكْمَةِ﴾</p>
+    <p class="lead animate-fade-in-up delay-5">تدبّري حفظ النفس والعرض والمال، ووفاء العهد والميزان، ومسؤولية السمع والبصر والفؤاد، والتواضع لله.</p>
+    <div class="people stagger-list">
+      <div class="person animate-fade-in-up delay-6"><div class="av"><svg><use href="#i-user"/></svg></div><div><small>إعداد أستاذة المادة</small><b>فاطمة الطلحي</b></div></div>
+      <div class="person animate-fade-in-up" style="animation-delay: 0.7s"><div class="av" style="background:var(--sunsoft)"><svg style="stroke:var(--sun)"><use href="#i-school"/></svg></div><div><small>مديرة المدرسة</small><b>آمال باربود</b></div></div>
+    </div>
+    <div class="namebox animate-fade-in-scale delay-6"><label for="stName">اكتبي اسمك الثلاثي ليظهر في شهادتك</label><input class="field" id="stName" maxlength="40" placeholder="اسم الطالبة" autocomplete="name"></div>
+    <div class="row animate-fade-in-up" style="animation-delay: 0.8s">
+      <button class="btn sun enhanced" data-go="1">ابدئي الرحلة <svg><use href="#i-next"/></svg></button>
+      <button class="btn ghost enhanced" data-go="5">إلى الآيات مباشرة</button>
+    </div>
+  </div>
+  <div class="cv-art" aria-hidden="true">
+    <div class="particles" id="coverParticles"></div>
+    <svg viewBox="0 0 480 440" class="animate-fade-in-scale" style="animation-delay: 0.5s">
+      <circle class="scale-glow" cx="240" cy="220" r="170"/>
+      <circle class="scale-halo" cx="240" cy="220" r="154"/>
+      <circle class="scale-halo2" cx="240" cy="220" r="126"/>
+      <rect class="scale-base" x="155" y="346" width="170" height="24" rx="12"/>
+      <rect class="scale-base" x="190" y="328" width="100" height="20" rx="8"/>
+      <path class="scale-pillar" d="M240 118v210"/>
+      <g class="scale-beam">
+        <path class="scale-bar draw" d="M108 132h264" style="--len:264; --d:0.8s"/>
+        <path class="scale-chain draw" d="M122 132l-30 98" style="--len:104; --d:1s"/>
+        <path class="scale-chain draw" d="M122 132l30 98" style="--len:104; --d:1s"/>
+        <path class="scale-pan draw" d="M84 230h76c-6 26-22 38-38 38s-32-12-38-38z" style="--len:200; --d:1.2s"/>
+        <path class="scale-chain draw" d="M358 132l-30 98" style="--len:104; --d:1s"/>
+        <path class="scale-chain draw" d="M358 132l30 98" style="--len:104; --d:1s"/>
+        <path class="scale-pan r draw" d="M320 230h76c-6 26-22 38-38 38s-32-12-38-38z" style="--len:200; --d:1.2s"/>
+      </g>
+      <circle class="scale-jewel floaty" cx="240" cy="132" r="13"/>
+      <polygon class="scale-star swing" points="240,56 245,70 260,70 248,79 253,93 240,84 227,93 232,79 220,70 235,70"/>
+      <circle class="scale-star s2 floaty" cx="102" cy="108" r="6" style="animation-delay: -1s"/>
+      <circle class="scale-star s3 floaty" cx="382" cy="112" r="6" style="animation-delay: -2s"/>
+      <circle class="scale-star s2 floaty" cx="92" cy="306" r="5" style="animation-delay: -1.5s"/>
+      <circle class="scale-star s3 floaty" cx="388" cy="302" r="5" style="animation-delay: -2.5s"/>
+    </svg>
+  </div>
+</div>
+</section>
+
+<!-- ============ 1 PLEDGE ============ -->
+<section class="st" data-title="القوانين الصفية" data-chap="البداية">
+<div class="wrap" style="max-width:960px">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١</i>قوانين الصف</span><h2>أربع نجمات <mark>نضيئها</mark> معًا</h2><p class="lead">اضغطي على كل نجمة لتعلني التزامك بها طوال الحصة.</p></div>
+  <div class="sky" id="sky">
+    <div class="particles" id="pledgeParticles"></div>
+    <svg class="stars" viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="#fff"><circle class="tw" cx="20" cy="30" r="1.2"/><circle class="tw" cx="90" cy="170" r="1" style="animation-delay:-1s"/><circle class="tw" cx="200" cy="12" r="1.3" style="animation-delay:-2s"/><circle class="tw" cx="320" cy="185" r="1" style="animation-delay:-.7s"/><circle class="tw" cx="385" cy="40" r="1.2" style="animation-delay:-1.4s"/></g></svg>
+    <div class="vows stagger-list" id="vows">
+      <button class="vow animate-fade-in-scale"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الالتزام بالوقت والهدوء</b><span>أبدأ في الموعد وأحافظ على هدوء الصف.</span></button>
+      <button class="vow animate-fade-in-scale delay-1"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>الإنصات والتركيز</b><span>أنصت لآيات الله وأستأذن عند المشاركة.</span></button>
+      <button class="vow animate-fade-in-scale delay-2"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>التعاون والمشاركة</b><span>أشارك مع مجموعتي برأي مستند للدليل.</span></button>
+      <button class="vow animate-fade-in-scale delay-3"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg><b>احترام الجميع</b><span>أحترم معلمتي وزميلاتي وآراءهن.</span></button>
+    </div>
+    <div class="pledge-msg animate-fade-in-up" id="pledgeMsg"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 2 DAWN ============ -->
+<section class="st" data-title="إشراقة صباحية" data-chap="البداية">
+<div class="wrap" style="max-width:860px">
+  <div class="dawnbox animate-fade-in-scale" id="dawn"><span class="tag sun">إشراقة صباحية</span><p class="ln">اللهم اهدنا لأحسن الأخلاق، لا يهدي لأحسنها إلا أنت.</p><p class="ln">واصرف عنّا سيّئها، لا يصرف عنّا سيّئها إلا أنت، واجعل القرآن ربيع قلوبنا.</p></div>
+  <div class="card tabari animate-fade-in-up delay-1"><div><blockquote>﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</blockquote><cite>سورة الإسراء، الآية ٩</cite></div></div>
+  <div class="row center mt animate-fade-in-up delay-2"><button class="btn ghost sm" id="dawnAgain"><svg><use href="#i-replay"/></svg> أعيدي الإشراقة</button></div>
+</div>
+</section>
+
+<!-- ============ 3 REVIEW ============ -->
+<section class="st" data-title="مراجعة الدروس السابقة" data-chap="البداية">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢</i>مراجعة الدروس السابقة</span><h2>أفتحي الصناديق <mark>واسترجعي</mark> ما سبق</h2><p class="lead">اقلبي بطاقات شريط الذكريات، ثم أجيبي عن أسئلة الدرس الثاني والعشرين.</p></div>
+  <div class="pick-row" id="filmPick"></div>
+  <div class="film nosw animate-fade-in-up" id="film"><div class="frames" id="frames"></div></div>
+  <h3 class="mt animate-fade-in-up">صناديق مراجعة الدرس السابق (الإسراء ٢٣–٣٠)</h3>
+  <div class="review-quiz stagger-list" id="prevQuiz">
+    <article class="card raad-question enhanced animate-fade-in-up"><h3>١. قدّمي تعريفًا مختصرًا عن سورة الإسراء وموضوعاتها.</h3><div class="raad-options"><button data-correct="true"><span class="opt-n">أ</span>سورة مكية تُعنى بالعقيدة والنبوة والآداب والحقوق ومكارم الأخلاق</button><button><span class="opt-n">ب</span>سورة مدنية تقتصر على أحكام المواريث فقط</button><button><span class="opt-n">ج</span>سورة مدنية تختص بأحكام الجهاد فقط</button></div><p class="raad-answer" hidden>سورة الإسراء مكية (١١١ آية)، وتناولت التوحيد، والنبوة، والقرآن، والحقوق والواجبات ومكارم الأخلاق.</p></article>
+    <article class="card raad-question enhanced animate-fade-in-up delay-1"><h3>٢. قرن الله الأمر بوحدانيته بالإحسان إلى الوالدين وبرّهما؛ ما الحكمة؟</h3><div class="raad-options"><button data-correct="true"><span class="opt-n">أ</span>لبيان عِظم حق الوالدين بعد حق الله مباشرةً لما قدّماه من رعاية وتربية</button><button><span class="opt-n">ب</span>لأن برّهما يغني عن عبادة الله</button><button><span class="opt-n">ج</span>لأنهما مسؤولان عن الرزق دون الله</button></div><p class="raad-answer" hidden>قرن الله حق الوالدين بتوحيده تنبيهًا على عظم منزلتهما ووجوب شكرهما بالقول والفعل والدعاء.</p></article>
+    <article class="card raad-question enhanced animate-fade-in-up delay-2"><h3>٣. جعل الله الشريعة وسطًا في الإنفاق؛ كيف بيّنت آية ٢٩ ذلك؟</h3><div class="raad-options"><button><span class="opt-n">أ</span>بالأمر بإنفاق كل المال دون إبقاء شيء</button><button data-correct="true"><span class="opt-n">ب</span>بالنهي عن البخل (غلّ اليد) والإسراف (بسطها كل البسط)</button><button><span class="opt-n">ج</span>بمنع الصدقة على المساكين</button></div><p class="raad-answer" hidden>الاعتدال والقوام: لا تقتير يضرّ المستحقين، ولا تبذير يورث الندم والحسرة.</p></article>
+    <p class="fb animate-fade-in-up delay-3" id="prevQuizFb"></p>
+  </div>
+</div>
+</section>
+
+<!-- ============ 4 HOOK ============ -->
+<section class="st" data-title="تمهيد وموضوعات الدرس" data-chap="البداية">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٣</i>تمهيد</span><h2>حدود الله <mark>ومكارم الأخلاق</mark></h2><p class="lead">اكتشفي موضوعات الدرس الأربعة بالنقر عليها، ثم أكملي بطاقة الاستهلال.</p></div>
+  <div class="clues stagger-list" id="topics">
+    <button class="clue animate-fade-in-scale">١. حرمة قتل الأولاد والزنا ومقدماته</button>
+    <button class="clue animate-fade-in-scale delay-1">٢. حفظ النفس وحق ولي المقتول</button>
+    <button class="clue animate-fade-in-scale delay-2">٣. مال اليتيم والعهد والميزان</button>
+    <button class="clue animate-fade-in-scale delay-3">٤. التثبت ومسؤولية الجوارح والتواضع</button>
+  </div>
+  <div class="todaybox animate-fade-in-up delay-4" id="todayBox"><b>الربط بالدرس السابق:</b> لمّا حذّر الله من التبذير والبخل، بيّن في هذه الآيات تكفّله بالرزق ورحمته بالأبناء واليتامى وضمان حقوقهم.</div>
+  <div class="grid2 sura-intro mt">
+    <div class="card sura-fill enhanced animate-fade-in-up delay-5">
+      <h3>استهلّي الدرس وركّبي المعنى</h3>
+      <div class="fill-sentences stagger-list" id="suraFill">
+        <label class="animate-fade-in-up">١. حرّم الله قتل الأولاد خشية الفقر لأنه سبحانه هو <select data-answer="الرزاق"><option value="">اختاري…</option><option>الرزاق</option><option>الغني عن الناس فقط</option></select>.</label>
+        <label class="animate-fade-in-up delay-1">٢. نهى الله عن مجرد <select data-answer="الاقتراب"><option value="">اختاري…</option><option>الاقتراب</option><option>الحديث فقط</option></select> من الزنا ومال اليتيم سدًّا للذرائع.</label>
+        <label class="animate-fade-in-up delay-2">٣. سُمّيت هذه الأوامر والنواهي في ختام الآيات بـ<select data-answer="الحكمة"><option value="">اختاري…</option><option>الحكمة</option><option>العادة</option></select>.</label>
+      </div>
+      <button class="btn sun sm mt enhanced" id="suraCheck">تحققي من الإجابات</button>
+      <p class="fb" id="suraFeedback"></p>
+    </div>
+    <div class="card lil enhanced animate-fade-in-up delay-6">
+      <h3>صياغة عنوان للآيات</h3>
+      <p class="note">استمعي للقارئ بتدبر، ثم صوغي عنوانًا معبرًا عن الآيات ٣١–٣٩:</p>
+      <input class="field keep-hook mt" placeholder="عنواني للآيات: ... حدود الله">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 5 VERSES ============ -->
+<section class="st" dir="rtl" data-title="الآيات ٣١–٣٩: عرض وشرح" data-chap="الآيات">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٤</i>الآيات</span><h2>آيات <mark>الحقوق والمكارم</mark> بالعدسات التفاعلية</h2><p class="lead">استمعي للتلاوة بصوت الشيخ ماهر المعيقلي، واضغطي على أي آية لعرض شرحها ومعاني مفرداتها.</p></div>
+  <div class="vwrap">
+    <div>
+      <div class="player enhanced animate-fade-in-up" data-audio="aud">
+        <button class="pp" aria-label="تشغيل"><svg><use href="#i-play"/></svg></button>
+        <div class="meta"><b>الاستماع إلى آيات الدرس</b><small>سورة الإسراء ٣١–٣٩ | القارئ ماهر المعيقلي</small><div class="seek"><i></i></div></div>
+        <span class="t">٠:٠٠ / ٠:٠٠</span>
+        <button class="spd" title="السرعة">١×</button>
+        <audio id="aud" preload="metadata" src="__AUDIO__"></audio>
+      </div>
+      <div class="lenses stagger-list" role="group" aria-label="عدسات التدبر">
+        <button class="chip lens enhanced" data-lens="g" aria-pressed="false"><span class="sw" style="background:var(--sun)"></span>حق النفس والتوحيد</button>
+        <button class="chip lens enhanced" data-lens="j" aria-pressed="false"><span class="sw" style="background:var(--rose)"></span>النهي عن الفواحش</button>
+        <button class="chip lens enhanced" data-lens="s" aria-pressed="false"><span class="sw" style="background:var(--sea)"></span>الأمانة والعدل</button>
+        <button class="chip lens enhanced" data-lens="q" aria-pressed="false"><span class="sw" style="background:var(--plum2)"></span>التثبت والتواضع</button>
+      </div>
+      <div class="mushaf enhanced animate-fade-in-scale delay-1">
+        <div class="bism">قال تعالى:</div>
+        <div class="ayat" id="ayat"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <aside class="card lil tafsir enhanced animate-fade-in-up delay-2" aria-live="polite">
+      <span class="tag">المعنى الإجمالي</span>
+      <div class="row" style="margin-top:10px;gap:14px"><span class="refn" id="tfRef">٣١</span><span class="tag sun" id="tfTheme"></span></div>
+      <p class="txt" id="tfTxt"></p>
+      <div class="wlist" id="tfWords"></div>
+      <div class="row mt"><button class="btn sm ghost enhanced" id="tfPrev"><svg><use href="#i-prev"/></svg> السابقة</button><button class="btn sm ghost enhanced" id="tfNext">التالية <svg><use href="#i-next"/></svg></button></div>
+    </aside>
+  </div>
+</div>
+</section>
+
+<!-- ============ 6 TOUCH-REVEAL MEANING ============ -->
+<section class="st" data-title="المعنى الإجمالي للآيات" data-chap="الآيات">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٥</i>فهم إجمالي</span><h2>المسي كل آية <mark>لتكشفي معناها</mark></h2></div>
+  <div class="jlist stagger-list">
+    <div class="jrow enhanced" role="button" tabindex="0"><b>﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ﴾ (٣١)</b><span>الله أرحم بالأبناء من آبائهم، وقد تكفّل برزق الأبناء والآباء؛ فقتلهم خوف الفقر من أعظم الكبائر.</span></div>
+    <div class="jrow enhanced" role="button" tabindex="0"><b>﴿وَلَا تَقْرَبُوا الزِّنَا﴾ (٣٢)</b><span>النهي عن الفاحشة وعن كل طريق ومقدمة تقود إليها، فهي فاحشة تهدم الأعراض والأنساب.</span></div>
+    <div class="jrow enhanced" role="button" tabindex="0"><b>﴿وَلَا تَقْتُلُوا النَّفْسَ ... إِلَّا بِالْحَقِّ﴾ (٣٣)</b><span>حفظ الدماء المعصومة، وجعل القصاص أو الدية أو العفو لولي المقتول عبر القضاء دون إسراف.</span></div>
+    <div class="jrow enhanced" role="button" tabindex="0"><b>﴿وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ ... وَأَوْفُوا بِالْعَهْدِ﴾ (٣٤–٣٥)</b><span>رعاية مال اليتيم وتنميته، والوفاء بالعهود، وإيفاء الكيل والميزان بالقسطاس المستقيم.</span></div>
+    <div class="jrow enhanced" role="button" tabindex="0"><b>﴿وَلَا تَقْفُ ... وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا﴾ (٣٦–٣٩)</b><span>التثبت قبل القول لأن الجوارح مسؤولة، والتواضع لله، وختم الحكمة بالتوحيد.</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 7 GOALS + KWL ============ -->
+<section class="st" data-title="أهداف الدرس" data-chap="الآيات">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٦</i>الأهداف وجدول التعلم</span><h2>أهدافي من <mark>هذا الدرس</mark></h2></div>
+  <div class="grid2 even">
+    <div class="goals stagger-list" id="goals">
+      <button class="goal enhanced" data-go="1"><p>شرح المعنى الإجمالي لآيات الدرس.</p></button>
+      <button class="goal enhanced" data-go="2"><p>بيان معاني المفردات: إملاق، القسطاس المستقيم، تقفُ، مرحًا، مدحورًا.</p></button>
+      <button class="goal enhanced" data-go="3"><p>استخلاص المحرمات التي ورد النهي عنها في الآيات.</p></button>
+      <button class="goal enhanced" data-go="4"><p>اقتراح أفكار عملية للوقاية من فاحشة الزنا أو الاقتراب منها.</p></button>
+      <button class="goal enhanced" data-go="5"><p>تأكيد أهمية الحقوق التي قررت الآيات حماية الإسلام لها.</p></button>
+    </div>
+    <div class="kwl enhanced animate-fade-in-up" id="kwl"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 8 VOCAB SCALE & QUIZ ============ -->
+<section class="st" data-title="مقياس المعرفة بالكلمات" data-chap="الآيات">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٧</i>المفردات</span><h2>مقياس <mark>معرفتي بالكلمات</mark></h2></div>
+  <div class="vgrid enhanced animate-fade-in-up" id="vscale"></div>
+  <p class="fb" id="vscaleFb"></p>
+  <h3 class="mt animate-fade-in-up">اختاري المعنى الصحيح لكل مفردة</h3>
+  <div class="vgrid enhanced animate-fade-in-up delay-1" id="vgrid"></div>
+  <p class="fb" id="vgridFb"></p>
+</div>
+</section>
+
+<!-- ============ 9 MATCH VOCAB & MCQ ============ -->
+<section class="st" data-title="اختبار المعاني" data-chap="الآيات">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٨</i>اختبار المعاني</span><h2>طابقي كل <mark>لفظ بمعناه</mark></h2></div>
+  <div class="enhanced animate-fade-in-up" id="vocabMatch"></div>
+  <div class="grid2 mt">
+    <article class="card mcq enhanced animate-fade-in-up" data-a="0"><h3>ما المقصود بـ﴿وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا﴾؟</h3><div class="mo"><button>سؤال العباد عن وفائهم بعهودهم مع الله ومع الخلق</button><button>الاقتصار على العقود المكتوبة فقط</button><button>التهاون في الوعود غير الموثقة</button></div><p class="fb"></p></article>
+    <article class="card mcq enhanced animate-fade-in-up delay-1" data-a="1"><h3>ما معنى ﴿ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا﴾ في إيفاء الكيل والميزان؟</h3><div class="mo"><button>أسرع ربحًا ولو مع الغش</button><button>أحسن عاقبةً؛ به يسلم العبد من التبعات وتنزل البركة</button><button>خاص بتجارة الحبوب فقط</button></div><p class="fb"></p></article>
+  </div>
+</div>
+</section>
+
+<!-- ============ 10 CONSTELLATION (Enhanced) ============ -->
+<section class="st" data-title="كوكبة الحقوق والمكارم" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٩</i>خريطة المكارم</span><h2>كوكبة <mark>الحقوق والواجبات</mark></h2><p class="lead">اضغطي على أي كوكب في الخريطة التفاعلية لاكتشاف تفاصيله وآيته. تأثيرات بصرية محسّنة.</p></div>
+  <div class="card enhanced animate-fade-in-scale" id="constellation"></div>
+  <p class="fb animate-fade-in-up" id="constellationFb"></p>
+</div>
+</section>
+
+<!-- ============ 11 KILLING CHILDREN + SADI GAP ============ -->
+<section class="st" data-title="حرمة قتل الأولاد وسوء الظن" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٠</i>رحمة الله بالأبناء</span><h2>لا تقتلوا أولادكم <mark>خشية إملاق</mark></h2></div>
+  <div class="card enhanced animate-fade-in-up">
+    <h3>فجوة المعلومات — أكملي تفسير العلامة السعدي رحمه الله</h3>
+    <p id="sadiGapText"></p>
+    <div id="sadiGapPool" class="row mt stagger-list"></div>
+    <p class="fb" id="sadiGapFb"></p>
+  </div>
+  <div class="grid2 even mt">
+    <article class="card mcq enhanced animate-fade-in-up" data-a="0"><h3>لماذا قُدّم ضمير الأولاد في الإسراء ﴿نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾، وقُدّم ضمير الآباء في الأنعام؟</h3><div class="mo"><button>لأن «خشية إملاق» فقر متوقع بسبب الأولاد، و«من إملاق» فقر واقع بالآباء الآن (ابن عاشور)</button><button>للتنويع اللفظي فقط دون فرق في المعنى</button><button>لأن آية الإسراء نزلت في المدينة</button></div><p class="fb"></p></article>
+    <article class="card lil enhanced animate-fade-in-up delay-1"><h3>ذنبان عظيمان في قتل الأولاد</h3><p><b>١. إزهاق النفس المحرّمة:</b> الاعتداء على أطفال لم يجرِ منهم ذنب ولا معصية.</p><p><b>٢. سوء الظن بالله:</b> لأن الله ما خلق نفسًا إلا ومعها رزقها الذي كتبه لها.</p></article>
+  </div>
+</div>
+</section>
+
+<!-- ============ 12 ZINA & HEARTS PREVENTION (Enhanced) ============ -->
+<section class="st" data-title="حرمة الزنا ووسائل الوقاية" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١١</i>صيانة الأعراض</span><h2>ولا تقربوا <mark>الزنا</mark></h2></div>
+  <div class="grid2 even">
+    <article class="card mcq enhanced animate-fade-in-up" data-a="1"><h3>ما الفائدة البلاغية من قوله ﴿وَلَا تَقْرَبُوا الزِّنَا﴾ بدل «لا تفعلوا الزنا»؟</h3><div class="mo"><button>أنه أخف في التحريم</button><button>النهي عن القربان أبلغ؛ لأنه يشمل النهي عن جميع مقدماته ودواعيه</button><button>أنه خاص بالقول فقط</button></div><p class="fb"></p></article>
+    <article class="card enhanced animate-fade-in-up delay-1">
+      <h3>أضيئي وسائل الوقاية الخمس من الفاحشة</h3>
+      <div class="hearts-grid stagger-list" id="preventionHearts">
+        <button class="heart-btn enhanced" style="--c:var(--rose)"><svg class="heart-icon" viewBox="0 0 24 24"><use href="#i-heart"/></svg>قوة الإيمان وتذكر الآخرة</button>
+        <button class="heart-btn enhanced" style="--c:var(--sun)"><svg class="heart-icon" viewBox="0 0 24 24"><use href="#i-eye"/></svg>غض البصر</button>
+        <button class="heart-btn enhanced" style="--c:var(--sea)"><svg class="heart-icon" viewBox="0 0 24 24"><use href="#i-users"/></svg>عدم الخلوة بغير محرم</button>
+        <button class="heart-btn enhanced" style="--c:var(--plum2)"><svg class="heart-icon" viewBox="0 0 24 24"><use href="#i-gift"/></svg>تيسير سبل الزواج</button>
+        <button class="heart-btn enhanced" style="--c:var(--emerald)"><svg class="heart-icon" viewBox="0 0 24 24"><use href="#i-shield"/></svg>تجنب أصدقاء السوء</button>
+      </div>
+      <p class="fb" id="preventionFb"></p>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ============ 13 SANCTITY OF LIFE & SITUATIONS ============ -->
+<section class="st" data-title="حرمة النفس وحق ولي المقتول" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٢</i>حفظ النفس والنظام</span><h2>مواقف في <mark>القتل بالحق والقضاء</mark></h2></div>
+  <div class="card enhanced animate-fade-in-up" id="justiceSits"></div>
+  <p class="fb animate-fade-in-up" id="justiceSitsFb"></p>
+  <article class="card lil enhanced animate-fade-in-up delay-1 mt">
+    <h3>استراتيجية «ماذا لو؟» والنظام القضائي</h3>
+    <p>إصدار الأحكام القضائية وتنفيذها راجع إلى الجهات القضائية المختصة في المملكة العربية السعودية، وليس للأفراد أخذ الحق بأنفسهم.</p>
+    <textarea class="ta mt keep-justice stagger-list" rows="2" placeholder="ماذا لو أخذ كل شخص حقه بيده؟ اكتبي أثر ذلك..."></textarea>
+  </article>
+</div>
+</section>
+
+<!-- ============ 14 ORPHAN, COVENANT & CONSEQUENCE CHAIN (Enhanced) ============ -->
+<section class="st" data-title="مال اليتيم والعهد وعواقب الغش" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٣</i>أمانة وعدل</span><h2>سلسلة <mark>عواقب الغش</mark> وأداء الحقوق</h2><p class="lead">اضغطي على حلقات السلسلة لتكتشفي أثر الغش في الدنيا والآخرة. تأثيرات بصرية متسلسلة.</p></div>
+  <div class="card enhanced animate-fade-in-scale" id="consequenceChain"></div>
+  <div class="grid3 mt stagger-list">
+    <article class="card enhanced animate-fade-in-up"><h3>مال اليتيم</h3><p>الإنفاق عليه وتنميته بالتجارة وعدم تعريضه للأخطار حتى يبلغ أشده.</p></article>
+    <article class="card enhanced animate-fade-in-up delay-1"><h3>الوفاء بالعهد</h3><p>يشمل العهد مع الله ومع الخلق، والعباد مسؤولون عنه يوم القيامة.</p></article>
+    <article class="card enhanced animate-fade-in-up delay-2"><h3>القسطاس المستقيم</h3><p>الميزان السوي الذي لا غش فيه؛ به تنزل البركة ويسلم العبد.</p></article>
+  </div>
+</div>
+</section>
+
+<!-- ============ 15 SENSES, MIRROR & DUA BUILDER (Enhanced) ============ -->
+<section class="st" data-title="مسؤولية الجوارح" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٤</i>أدب التثبت</span><h2>مرآة التثبت <mark>ودعاء حفظ الجوارح</mark></h2></div>
+  <div class="grid2 even">
+    <div class="card enhanced animate-fade-in-up">
+      <h3>مرآة التثبت — اختبري عبارتك قبل نشرها</h3>
+      <div class="enhanced" id="intentionMirror"></div>
+    </div>
+    <div class="card enhanced animate-fade-in-up delay-1">
+      <h3>ركّبي دعاء النبي ﷺ في حفظ الجوارح</h3>
+      <div class="enhanced" id="duaBuilder"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 16 ARROGANCE & SORT PROHIBITIONS (Enhanced) ============ -->
+<section class="st" data-title="التكبر وتصنيف النواهي" data-chap="المكارم">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٥</i>التواضع والحكمة</span><h2>صنّفي <mark>النواهي الواردة</mark> في الآيات</h2><p class="lead">اضغطي على كل نهي ثم اضغطي على المسار المناسب لتصنيفه. ثلاثة مسارات تفاعلية.</p></div>
+  <div class="card enhanced animate-fade-in-up" id="prohibPool" class="row"></div>
+  <div class="grid3 mt stagger-list" id="prohibLanes">
+    <div class="card lil enhanced animate-fade-in-up"><h4>حقوق الله والنفس والأسرة</h4><div class="lane" data-lane="0"></div></div>
+    <div class="card lil enhanced animate-fade-in-up delay-1"><h4>حقوق المال والمجتمع</h4><div class="lane" data-lane="1"></div></div>
+    <div class="card lil enhanced animate-fade-in-up delay-2"><h4>أخلاق القلب والجوارح</h4><div class="lane" data-lane="2"></div></div>
+  </div>
+  <div class="row mt animate-fade-in-up delay-3"><button class="btn ghost sm enhanced" id="prohibReset">إعادة التصنيف</button></div>
+  <p class="fb" id="prohibFb"></p>
+</div>
+</section>
+
+<!-- ============ 17 GEARS: WISDOM & ARROGANCE (Enhanced) ============ -->
+<section class="st" data-title="عواقب المتكبر والحكمة" data-chap="التدبر">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٦</i>عواقب التكبر</span><h2>دوران <mark>الحكمة والتواضع</mark></h2></div>
+  <div class="card gears-wrap enhanced animate-fade-in-scale">
+    <svg viewBox="0 0 120 120" width="130" height="130" aria-hidden="true" class="gear-main">
+      <g class="gear-spin" fill="none" stroke="var(--plum2)" stroke-width="5">
+        <circle cx="60" cy="60" r="34"/>
+        <path d="M60 14v12M60 94v12M14 60h12M94 60h12M28 28l9 9M83 83l9 9M92 28l-9 9M37 83l-9 9"/>
+      </g>
+      <circle cx="60" cy="60" r="14" fill="var(--sun)"/>
+    </svg>
+    <div class="flist stagger-list">
+      <div class="enhanced">١. الحرمان من الاعتبار بآيات الله في الآفاق والأنفس ﴿سَأَصْرِفُ عَنْ آيَاتِيَ...﴾.</div>
+      <div class="enhanced">٢. الختم على القلب فلا يهتدي إلى صواب ﴿كَذَٰلِكَ يَطْبَعُ اللَّهُ عَلَىٰ كُلِّ قَلْبِ مُتَكَبِّرٍ جَبَّارٍ﴾.</div>
+      <div class="enhanced">٣. الحرمان من الجنة لمن في قلبه مثقال ذرة من كبر.</div>
+      <div class="enhanced">٤. الحشر يوم القيامة أمثال الذر يغشاهم الذل والصغار.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 18 INTEGRATION & QURAN-BY-QURAN ============ -->
+<section class="st" data-title="التكامل والربط بالقرآن والسنة" data-chap="التدبر">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٧</i>أستدعي معلوماتي</span><h2>علامات النفاق العملي <mark>وتفسير الآيات</mark></h2></div>
+  <div class="card enhanced animate-fade-in-up">
+    <h3>تفسير القرآن بالقرآن وبالسنة — طابقي كل دليل بموضعه من الدرس</h3>
+    <div class="enhanced" id="quranSunnahMatch"></div>
+  </div>
+  <div class="grid3 mt stagger-list">
+    <article class="card lil enhanced animate-fade-in-up"><b>إذا حدّث كذب</b><p>﴿وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ﴾</p></article>
+    <article class="card lil enhanced animate-fade-in-up delay-1"><b>إذا وعد أخلف</b><p>﴿وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا﴾</p></article>
+    <article class="card lil enhanced animate-fade-in-up delay-2"><b>إذا اؤتمن خان</b><p>﴿وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ﴾ و﴿أَوْفُوا الْكَيْلَ﴾</p></article>
+  </div>
+</div>
+</section>
+
+<!-- ============ 19 KEYS (Enhanced) ============ -->
+<section class="st" data-title="مفاتيح التدبر" data-chap="التدبر">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٨</i>مفاتيح التدبر</span><h2>ثلاثة <mark>مفاتيح</mark> لفهم الدرس</h2></div>
+  <div class="grid2">
+    <div class="keys enhanced animate-fade-in-up" id="keysBox"></div>
+    <div class="locks enhanced animate-fade-in-up delay-1" id="locksBox"></div>
+  </div>
+  <p class="fb" id="keysFb"></p>
+</div>
+</section>
+
+<!-- ============ 20 TAJWEED (Enhanced) ============ -->
+<section class="st" data-title="أجوّد تلاوتي" data-chap="التطبيق">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>١٩</i>أجوّد تلاوتي</span><h2>استخرجي مواضع <mark>التجويد</mark> في الآيات</h2></div>
+  <div class="grid2 tajweed-layout">
+    <article class="card tajweed-explainer enhanced animate-fade-in-up"><h3>التطبيق العملي للتلاوة</h3><p>طبّقي أحكام الإظهار والمد المتصل ومد الصلة ومد العوض أثناء تلاوة الآيات ٣١–٣٩.</p></article>
+    <article class="card tajweed-progress enhanced animate-fade-in-up delay-1"><h3>تقدّمك</h3><span class="cnt" id="tajCount">٠ / ٦</span><div class="bar"><i id="tajBar"></i></div></article>
+  </div>
+  <div class="hunt enhanced animate-fade-in-up delay-2" id="tajHunt"></div>
+  <p class="fb" id="tajFb"></p>
+</div>
+</section>
+
+<!-- ============ 21 HOMELAND & VALUE CARD ============ -->
+<section class="st" data-title="أربط بوطني" data-chap="التطبيق">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢٠</i>الربط بالوطن</span><h2>مكافحة الغش <mark>وحماية الحقوق</mark></h2></div>
+  <div class="grid2 even homeland-initiatives stagger-list">
+    <article class="card initiative enhanced animate-fade-in-up"><span class="tag sun">الأمانة والنزاهة</span><h3>نظام مكافحة الغش التجاري (١٤٢٩هـ)</h3><p>مرسوم ملكي في ٣٠ مادة يمنح مكافأة تشجيعية تصل إلى ٢٥٪ من الغرامة لمن يسهم في كشف حالات الغش.</p></article>
+    <article class="card initiative enhanced animate-fade-in-up delay-1"><span class="tag sea">خدمة وطنية</span><h3>تطبيق «بلاغ تجاري» والرقم ١٩٠٠</h3><p>خدمة وطنية من وزارة التجارة للإبلاغ الفوري عن الغش التجاري وحماية المستهلك.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="st" data-title="القيمة والمبادرة" data-chap="التطبيق">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢١</i>القيمة والمبادرة</span><h2>بطاقة <mark>قيمتي ومبادرتي</mark> — رؤية ٢٠٣٠</h2></div>
+  <div class="enhanced animate-fade-in-up" id="athar"></div>
+  <div id="pcard" class="card enhanced" dir="rtl" style="margin-top:16px;padding:16px;text-align:center">
+    <div id="pN" style="font-family:'Display';font-size:1.5rem;color:var(--plum2)"></div>
+    <div id="pQ" class="q" style="margin:12px 0;font-size:1.1rem"></div>
+    <div id="pD" style="font-size:.95rem;line-height:2;color:var(--ink2)"></div>
+    <input type="text" id="pName" class="ta enhanced" aria-label="اسمك على البطاقة" placeholder="اسمك" style="max-width:260px;margin:8px auto 0">
+    <textarea id="pStep" class="ta enhanced" aria-label="المبادرة العملية" placeholder="مبادرتي العملية..." style="max-width:260px;margin:8px auto 0;min-height:70px"></textarea>
+    <p id="pStatus" class="card-status" role="status">اختاري قيمة لعرض معاينة البطاقة.</p>
+    <img id="pPreview" class="card-preview" alt="معاينة بطاقة القيمة والمبادرة" hidden>
+    <div class="cert-actions">
+      <button class="btn sun enhanced" id="pPrint" disabled><svg><use href="#i-printer"/></svg> طباعة البطاقة</button>
+      <button class="btn sea enhanced" id="pSave" disabled><svg><use href="#i-download"/></svg> حفظ صورة</button>
+    </div>
+    <p class="print-notice no-print"><strong>ملاحظة:</strong> للطباعة بجودة عالية، اضغطي «طباعة البطاقة» ثم اختاري «حفظ كملف PDF» أو الطابعة. على الآيفون/آيباد: اضغطي مطولًا على المعاينة واختاري «مشاركة» ثم «طباعة».</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ 22 PROJECT ============ -->
+<section class="st" data-title="أُقدّم مشروعًا" data-chap="التطبيق">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢٢</i>أطبق ما تعلمت</span><h2>مشروعي <mark>لحماية الحقوق والمكارم</mark></h2></div>
+  <div class="card enhanced animate-fade-in-up">
+    <label for="projectText">اختاري ظاهرة اجتماعية تتعلق بآيات الدرس، واكتبي أسبابها وأبرز وسائل معالجتها والوقاية منها:</label>
+    <textarea class="ta mt keep-proj enhanced" id="projectText" rows="4" placeholder="اكتبي ملخص مقالك أو مشروعك هنا..."></textarea>
+  </div>
+</div>
+</section>
+
+<!-- ============ 23 QUIZ ============ -->
+<section class="st" data-title="التقويم" data-chap="التطبيق">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢٣</i>التقويم الختامي</span><h2>اختبار <mark>الدرس الثالث والعشرون</mark></h2><p class="lead">من تجيب بنسبة ٧٠٪ فأكثر تُفتح لها شهادة الإنجاز باسمها.</p></div>
+  <div class="card quiz enhanced animate-fade-in-up" id="quiz"></div>
+</div>
+</section>
+
+<!-- ============ 24 FINAL STARS (Enhanced) ============ -->
+<section class="st" data-title="نجوم الختام" data-chap="الختام">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢٤</i>نجوم الختام</span><h2>اختاري <mark>ما حققتِه</mark> اليوم</h2></div>
+  <div class="vows stagger-list" id="finalStars" role="group" aria-label="تقييم ذاتي لالتزامات الحصة">
+    <button class="vow star-final enhanced" aria-pressed="false"><svg><use href="#i-award"/></svg><b>عرفتُ المحرمات والحقوق في الآيات</b></button>
+    <button class="vow star-final enhanced" aria-pressed="false"><svg><use href="#i-heart"/></svg><b>تثبّتُّ في القول وحفظتُ الأمانة</b></button>
+    <button class="vow star-final enhanced" aria-pressed="false"><svg><use href="#i-users"/></svg><b>التزمتُ بالإنصات والتعاون</b></button>
+    <button class="vow star-final enhanced" aria-pressed="false"><svg><use href="#i-gift"/></svg><b>اقترحتُ مبادرة وطنية عملية</b></button>
+  </div>
+  <p class="note mt animate-fade-in-up" id="finalStarsStatus">لم تختاري أي التزام بعد.</p>
+</div>
+</section>
+
+<!-- ============ 25 CLOSE ============ -->
+<section class="st" data-title="الختام" data-chap="الختام">
+<div class="wrap">
+  <div class="head animate-fade-in-up"><span class="kick"><i>٢٥</i>الختام</span><h2>ماذا <mark>تعلمتِ</mark> اليوم؟</h2></div>
+  <div class="close-notes stagger-list" id="closeNotes">
+    <label class="close-note enhanced animate-fade-in-up"><b>معلومة جديدة تعلمتها اليوم</b><textarea class="ta" rows="3" placeholder="أكتب ما تعلمته..."></textarea></label>
+    <label class="close-note enhanced animate-fade-in-up delay-1"><b>سأطبق ما تعلمته من خلال</b><textarea class="ta" rows="3" placeholder="خطوة أبدأ بها..."></textarea></label>
+    <label class="close-note enhanced animate-fade-in-up delay-2"><b>معلومة أعجبتني</b><textarea class="ta" rows="3" placeholder="أكثر ما لفت انتباهي..."></textarea></label>
+  </div>
+  <h3 class="mt animate-fade-in-up">املئي خانة «ماذا تعلمتِ؟» في جدول التعلم</h3>
+  <div class="kwl enhanced animate-fade-in-up" id="kwl2"></div>
+  <div class="row center mt animate-fade-in-up">
+    <input type="text" id="kwlIn2" class="ta enhanced" style="width:auto;min-width:220px" placeholder="أضيفي ما تعلمتِ...">
+    <button class="btn sun sm enhanced" id="kwlAdd2"><svg><use href="#i-plus"/></svg> أضف</button>
+  </div>
+  <div class="grid2 mt stagger-list">
+    <article class="card enhanced animate-fade-in-up"><h3>الواجب</h3><p>حلّي واجب الدرس الثالث والعشرون على منصة مدرستي، وراجعي آيات الحقوق والواجبات.</p></article>
+    <article class="card lil enhanced animate-fade-in-up delay-1"><h3>كفارة المجلس</h3><p>«سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك».</p></article>
+  </div>
+  <p class="q big center mt animate-fade-in-up">﴿ذَٰلِكَ مِمَّا أَوْحَىٰ إِلَيْكَ رَبُّكَ مِنَ الْحِكْمَةِ ۗ وَلَا تَجْعَلْ مَعَ اللَّهِ إِلَٰهًا آخَرَ فَتُلْقَىٰ فِي جَهَنَّمَ مَلُومًا مَّدْحُورًا﴾</p>
+  <p class="note center">سورة الإسراء، الآية ٣٩</p>
+</div>
+</section>
+
+<!-- Print Area for Certificate -->
+<div class="cert-print-area" id="printArea"></div>
+
+<!-- Toast, Drawer, Spot, etc. (from core.js) -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="scrim" class="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="لوحة التحكم">
+  <header><b>لوحة الأستاذة</b><button id="drClose" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></header>
+  <div class="tabs" role="tablist"><button class="enhanced" data-tab="teams" aria-selected="true" role="tab">المجموعات</button><button class="enhanced" data-tab="timer" role="tab">المؤقت</button><button class="enhanced" data-tab="names" role="tab">الطالبات</button><button class="enhanced" data-tab="cert" role="tab">الشهادات</button></div>
+  <div class="pane" data-pane="teams" role="tabpanel"><div id="teams"></div><div class="row center mt"><button class="btn ghost sm" id="teamAdd"><svg><use href="#i-plus"/></svg> مجموعة</button><button class="btn ghost sm" id="teamDel"><svg><use href="#i-x"/></svg> حذف</button><button class="btn ghost sm" id="teamsReset">تصفير النقاط</button></div></div>
+  <div class="pane" data-pane="timer" hidden role="tabpanel"><div id="tpresets"></div><div id="timer" class="big-timer" hidden role="timer"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="num" id="tTxt">١:٠٠</div><button class="x" id="tClose">×</button></div></div>
+  <div class="pane" data-pane="names" hidden role="tabpanel"><textarea id="names" class="names" aria-label="أسماء الطالبات" placeholder="اكتب كل اسم في سطر"></textarea><div class="row mt"><button class="btn sun sm" id="saveNames"><svg><use href="#i-save"/></svg> حفظ الأسماء</button></div><div id="tcListWrap" class="mt"><label>المعاينة: <input id="tcName" class="ta" list="tcList" placeholder="اختاري طالبة"><datalist id="tcList"></datalist></label><label>النسبة: <input id="tcPct" class="ta" type="number" min="0" max="100" value="85" style="width:80px"></label></div><div class="row mt"><button class="btn sun" id="tcPrint"><svg><use href="#i-printer"/></svg> طباعة الشهادة</button><button class="btn sea" id="tcSave"><svg><use href="#i-download"/></svg> حفظ</button></div><button class="btn ghost" id="tcAll" style="width:100%" disabled><svg><use href="#i-award"/></svg> شهادات جميع الطالبات</button></div>
+  <div class="pane" data-pane="cert" hidden role="tabpanel"><p class="note">شهادات الطالبات اللواتي اجتزن التقويم تظهر هنا تلقائيًا.</p></div>
+</div>
+
+<div class="spot" id="spot"><div class="box"><small>استحققتِ نجمة!</small><div class="nm" id="spotNm"></div><button class="btn sun mt" id="spotClose">رائع!</button></div></div>
+<div id="fx"></div>
+<div class="imgsheet" id="imgSheet"><div class="box"><img id="imgSheetImg" alt=""><p id="imgSheetMsg"></p><a id="imgSheetDl" download>حفظ</a><button class="btn ghost mt" id="imgSheetClose">إغلاق</button></div></div>
+
+<!-- Scripts -->
+<script src="../shared/core.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="lesson.js"></script>
+<script>
+// Enhanced Particle Generation
+function createParticles(containerId, count = 15) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (6 + Math.random() * 4) + 's';
+    container.appendChild(p);
+  }
+}
+
+// Initialize particles on cover and pledge
+document.addEventListener('DOMContentLoaded', () => {
+  createParticles('coverParticles', 20);
+  createParticles('pledgeParticles', 15);
+  
+  // Enhanced interactions
+  document.querySelectorAll('.enhanced').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (!el.classList.contains('btn')) el.style.transform = 'translateY(-4px)';
+    });
+    el.addEventListener('mouseleave', () => {
+      if (!el.classList.contains('btn')) el.style.transform = '';
+    });
+  });
+});
+
+// Enhanced Certificate Print Function
+async function printCertificateHighQuality(canvasOrImg) {
+  const url = canvasOrImg.toDataURL ? canvasOrImg.toDataURL('image/png', 1.0) : canvasOrImg.src;
+  const printArea = document.getElementById('printArea');
+  printArea.innerHTML = `<img class="cert-canvas" src="${url}" alt="الشهادة">`;
+  
+  // Wait for image to load
+  await new Promise(resolve => {
+    const img = printArea.querySelector('img');
+    if (img.complete) resolve();
+    else img.onload = resolve;
+  });
+  
+  window.print();
+  printArea.innerHTML = '';
+}
+</script>
+</body>
+</html>

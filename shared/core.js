@@ -196,12 +196,30 @@ function showSheet(url,name,msg){$("#imgSheetImg").src=url;$("#imgSheetDl").href
 $("#imgSheetClose").onclick=()=>$("#imgSheet").classList.remove("on");
 $("#imgSheet").addEventListener("click",e=>{if(e.target.id==="imgSheet")$("#imgSheet").classList.remove("on")});
 /* يجب أن تكون الصورة جاهزة مسبقًا لتعمل الطباعة والمشاركة داخل اللمسة نفسها (متطلب سفاري الآيفون) */
-function printImage(url,name){
+function printImage(url,name, options = {}){
+  const { useCertArea = false, waitForLoad = true } = options;
   if(inApp||typeof window.print!=="function"){showSheet(url,name,"هذا المتصفح لا يدعم الطباعة. اضغطي مطولًا على الصورة واختاري «طباعة» أو «حفظ في الصور»، أو افتحي الرابط في Safari.");return}
-  $("#printArea").innerHTML=`<img src="${url}" alt="">`;tcReset();document.body.classList.add("pimg");
-  try{window.print()}catch(e){showSheet(url,name)}
+  
+  const targetArea = useCertArea ? $("#certPrintArea") : $("#printArea");
+  if (!targetArea) { showSheet(url, name); return; }
+  
+  targetArea.innerHTML = `<img class="cert-canvas" src="${url}" alt="${name}">`;
+  tcReset();
+  document.body.classList.add("pimg");
+  
+  if (waitForLoad) {
+    const img = targetArea.querySelector('img');
+    if (img) {
+      img.onload = () => { try{window.print()}catch(e){showSheet(url,name)} };
+      img.onerror = () => { try{window.print()}catch(e){showSheet(url,name)} };
+    } else {
+      try{window.print()}catch(e){showSheet(url,name)}
+    }
+  } else {
+    try{window.print()}catch(e){showSheet(url,name)}
+  }
 }
-addEventListener("afterprint",()=>document.body.classList.remove("pimg"));
+addEventListener("afterprint",()=>{document.body.classList.remove("pimg"); document.querySelectorAll("#printArea, #certPrintArea").forEach(el=>el.innerHTML="")});
 function shareImage(url,file,name,title){
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title}).catch(err=>{if(err&&err.name!=="AbortError")showSheet(url,name)});return}
   showSheet(url,name);
@@ -266,7 +284,7 @@ function certRender(){
     <img id="certImg" alt="الشهادة" hidden>
     <div class="row center mt"><button class="btn sun sm" id="certPrint"><svg><use href="#i-print"/></svg> طباعة الشهادة</button><button class="btn sm" id="certSave"><svg><use href="#i-save"/></svg> حفظ صورة / مشاركة</button></div></div>`;
   $("#certName").oninput=e=>setName(e.target.value,e.target);
-  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png")};
+  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png",{useCertArea:true})};
   $("#certSave").onclick=()=>{if(certReady()){sfx.win();shareImage(certURL,certFile,"شهادة.png","شهادة تميّز")}};
   drawCert();
 }
@@ -286,7 +304,7 @@ async function tcDraw(){
 }
 $("#tcName").oninput=$("#tcPct").oninput=()=>{clearTimeout(tcT);tcT=setTimeout(tcDraw,300)};
 function tcOk(){if(!$("#tcName").value.trim()){toast("اكتبي اسم الطالبة أولًا");$("#tcName").focus();return false}if(!tcURL){toast("لحظة… يتم تجهيز الشهادة");tcDraw();return false}return true}
-$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png")};
+$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png",{useCertArea:true})};
 $("#tcSave").onclick=()=>{if(tcOk())shareImage(tcURL,tcFile,"شهادة.png","شهادة تميّز")};
 function tcReset(){tcReady=0;$("#tcAll").innerHTML=`<svg><use href="#i-award"/></svg> شهادات جميع الطالبات`}
 /* الضغطة الأولى تجهّز الشهادات، والثانية تطبعها (سفاري الآيفون يطبع داخل اللمسة فقط) */

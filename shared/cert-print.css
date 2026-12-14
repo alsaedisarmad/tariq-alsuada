@@ -1,0 +1,143 @@
+/* ============================================================
+   شهادة قابلة للطباعة - Printable Certificate Styles
+   يضاف إلى cert.html أو يستخدم مستقلاً
+   ============================================================ */
+
+@page {
+  size: A4 landscape;
+  margin: 15mm;
+}
+
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  body > *:not(.cert-print-area) {
+    display: none !important;
+  }
+  
+  .cert-print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+  
+  .cert-print-area .cert-canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+  }
+  
+  .cert-print-area .print-only {
+    display: block !important;
+  }
+  
+  .cert-print-area .no-print {
+    display: none !important;
+  }
+  
+  /* إخفاء عناصر التحكم في الطباعة */
+  .btn, .field, .row, .swatches, input, button, select, textarea {
+    display: none !important;
+  }
+}
+
+/* منطقة الطباعة */
+.cert-print-area {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+/* معاينة الشهادة على الشاشة */
+.cert-preview-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px -15px rgba(0,0,0,0.3);
+  background: #fff;
+}
+
+.cert-preview-wrapper canvas,
+.cert-preview-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* أزرار الطباعة المحسنة */
+.cert-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.cert-actions .btn {
+  min-width: 160px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cert-actions .btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* تنبيه للطباعة على الآيفون/آيباد */
+.print-notice {
+  background: color-mix(in srgb, var(--saffron) 15%, transparent);
+  border: 1px solid var(--saffron);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: right;
+  direction: rtl;
+}
+
+.print-notice strong {
+  color: var(--coral);
+}
+
+/* جودة عالية للطباعة */
+@media print and (-webkit-min-device-pixel-ratio: 2) {
+  .cert-print-area .cert-canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* اتجاه RTL للطباعة */
+@media print {
+  .cert-print-area {
+    direction: rtl;
+  }
+}
+
+/* حجم ورقة A4 أفقي: 297mm × 210mm */
+/* هامش 15mm = منطقة قابلة للطباعة 267mm × 180mm */
+/* النسبة: 1.483 */
+/* الشهادة المولدة: 1600×1130 = نسبة 1.416 - مقبولة */
+
+.cert-print-area canvas {
+  max-width: 100%;
+  height: auto;
+}

@@ -384,6 +384,7 @@ h3{font-size:1.15rem;margin:0 0 8px;font-weight:700;color:var(--plum)}
 .road.s header b{color:var(--sun)}
 .road.h header b{color:var(--ash)}
 .road .lane{display:flex;flex-direction:column;gap:8px;flex:1}
+.road .lane .trait:disabled{pointer-events:none}
 .road .end{margin-top:12px;border-radius:18px;padding:12px 14px;font-weight:600;display:none;animation:pop .5s}
 .road.s .end{background:var(--seasoft);color:var(--sea)}
 .road.h .end{background:var(--rosesoft);color:var(--rose)}
@@ -903,6 +904,13 @@ a.ib{color:inherit;text-decoration:none}
 .mcq.done .mo button:not(.ok){opacity:.5}
 .vows.three{grid-template-columns:repeat(3,1fr)}
 .vows.three .vow{padding:20px 14px}
+#finalStars{grid-template-columns:repeat(4,minmax(0,1fr))}
+#finalStars .vow{display:flex;flex-direction:column;justify-content:center;min-height:145px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#finalStars .vow:hover{border-color:var(--sun);transform:translateY(-2px)}
+#finalStars .vow:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}
+#finalStars .vow .star path{fill:var(--bg2);stroke:var(--ink2)}
+#finalStars .vow.lit{background:var(--sunsoft);border-color:var(--sun)}
+#finalStars .vow.lit .star path{fill:var(--sun);stroke:var(--plum)}
 .sura-card .facts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .sura-card .facts li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line)}
 .sura-card .facts li b{color:var(--plum)}
@@ -938,36 +946,33 @@ a.ib{color:inherit;text-decoration:none}
    ============================================================ */
 
 /* 1. ميزان الحقوق التفاعلي - Rights Balance Scale */
-.rights-scale{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;margin:20px 0}
+.rights-scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin:20px 0}
+.scale-pool{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px}
 .scale-pan{display:flex;flex-direction:column;align-items:center;gap:8px}
 .scale-pan .label{font-weight:700;font-size:.9rem;color:var(--ink2);text-align:center}
-.scale-pan .weight{width:100%;min-height:120px;display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding:10px;background:var(--card);border:2px dashed var(--line);border-radius:16px;transition:all .3s}
-.scale-pan .weight.has-items{border-style:solid;border-color:var(--c)}
-.scale-pan .weight-item{width:90%;padding:8px 12px;background:var(--c);color:#fff;border-radius:10px;font-weight:600;font-size:.85rem;text-align:center;animation:popIn .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
-.scale-pan .weight-item small{display:block;font-weight:400;font-size:.7rem;opacity:.9;margin-top:2px}
-.scale-beam{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
-.scale-beam .fulcrum{width:8px;height:8px;border-radius:50%;background:var(--ink);z-index:2}
-.scale-beam .beam{width:120px;height:6px;background:linear-gradient(90deg,var(--ash),var(--ink2),var(--ash));border-radius:3px;position:relative;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.scale-beam .beam::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--sun);border-radius:50%;box-shadow:0 0 8px var(--sun);animation:balance 2s ease-in-out infinite}
-@keyframes balance{0%,100%{transform:translateX(-8px) rotate(-3deg)}50%{transform:translateX(8px) rotate(3deg)}}
-.scale-beam.tipped-left .beam{transform:rotate(-8deg)}
-.scale-beam.tipped-right .beam{transform:rotate(8deg)}
-.scale-beam.balanced .beam{transform:rotate(0deg);animation:none}
-.scale-beam.balanced .beam::before{background:var(--sea);box-shadow:0 0 8px var(--sea)}
+.scale-pan .weight{width:100%;min-height:180px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;background:var(--card);border:2px dashed var(--line);border-radius:16px;transition:all .3s}
+.scale-pan .weight:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}
+.scale-pan .weight.drag-over{border-style:solid;border-color:var(--sea);background:var(--seasoft)}
+.weight-item{--c:var(--plum2);width:100%;padding:8px 12px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:10px;font:inherit;font-weight:600;font-size:.85rem;text-align:center;cursor:pointer}
+.weight-item[data-side="right"]{--c:var(--sea)}
+.weight-item small{display:block;font-weight:400;font-size:.7rem;color:var(--ink2);margin-top:2px}
+.weight-item.selected{outline:3px solid var(--c);outline-offset:2px}
+.weight-item.placed{cursor:default}
 .scale-result{grid-column:1/-1;text-align:center;padding:12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-weight:700;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.scale-result.balanced{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
-.scale-result.imbalanced{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
+.scale-result.complete{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
+.scale-result.wrong{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
 @keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
 
 /* 2. خريطة الحقوق المتصلة - Rights Constellation Map */
 .constellation{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(ellipse at center,var(--bg2) 0%,var(--bg) 70%);border-radius:24px;overflow:hidden}
 .constellation svg{width:100%;height:100%}
-.constellation .node{cursor:pointer;transition:all .3s}
-.constellation .node circle{transition:r .3s,fill .3s,stroke .3s}
-.constellation .node text{font-family:"Body";font-size:.75rem;fill:var(--ink);pointer-events:none;opacity:0;transition:opacity .3s}
-.constellation .node.active circle{r:28;fill:var(--c);stroke:#fff;stroke-width:3}
-.constellation .node.active text{opacity:1;font-weight:700;fill:#fff;paint-order:stroke fill;stroke:#000;stroke-width:3px}
-.constellation .node:hover circle{r:24}
+.constellation .node{cursor:pointer;transform:none;transition:opacity .3s}
+.constellation .node circle{r:34;fill:var(--card);stroke:var(--c);stroke-width:2;transition:r .3s,fill .3s,stroke .3s}
+.constellation .node text{font-family:"Body";font-size:12px;fill:var(--ink);pointer-events:none;opacity:1;transition:fill .3s}
+.constellation .node.active circle{r:36;fill:var(--c);stroke:#fff;stroke-width:3}
+.constellation .node.active text{font-weight:700;fill:#fff;paint-order:stroke fill;stroke:#000;stroke-width:2px}
+.constellation .node:hover circle{r:36}
+.constellation .node:focus-visible circle{stroke:var(--sun);stroke-width:4}
 .constellation .edge{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;transition:stroke .3s,stroke-width .3s}
 .constellation .edge.active{stroke:var(--c);stroke-width:2.5;stroke-dasharray:none;animation:flow 1.5s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-8}}
@@ -989,9 +994,6 @@ a.ib{color:inherit;text-decoration:none}
 .mirror-metric .value{font-family:"Display";font-size:2rem;font-weight:700;color:var(--c);line-height:1}
 .mirror-metric .label{font-size:.8rem;color:var(--ink2);margin-top:4px;font-weight:600}
 .mirror-feedback{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center}
-.mirror-feedback.pure{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
-.mirror-feedback.mixed{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
-.mirror-feedback.showoff{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
 
 /* 4. بناء الدعاء - Dua Builder */
 .dua-builder{display:grid;gap:16px}
@@ -999,10 +1001,11 @@ a.ib{color:inherit;text-decoration:none}
 .dua-target .arabic{font-family:"Mushaf";font-size:1.6rem;line-height:2.2;color:var(--sea);font-weight:700;margin-bottom:8px}
 .dua-target .meaning{font-size:.95rem;color:var(--ink2);line-height:1.8}
 .dua-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.dua-word{padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:grab;transition:all .2s;user-select:none}
+.dua-word{padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;transition:all .2s;user-select:none}
 .dua-word:hover{border-color:var(--plum2);transform:translateY(-2px);box-shadow:var(--sh)}
 .dua-word:active{cursor:grabbing}
 .dua-word.used{opacity:.4;pointer-events:none}
+.dua-word.no{border-color:var(--rose);background:var(--rosesoft)}
 .dua-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;padding:16px;background:var(--card);border:2px dashed var(--line);border-radius:16px;transition:border-color .3s}
 .dua-slots.ready{border-color:var(--sea);border-style:solid;background:var(--seasoft)}
 .dua-slot{min-width:80px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border-radius:10px;border:1.5px solid var(--line);font-weight:700;color:var(--ink2);transition:all .2s}
@@ -1010,12 +1013,13 @@ a.ib{color:inherit;text-decoration:none}
 .dua-feedback{text-align:center;font-weight:700;min-height:40px;display:flex;align-items:center;justify-content:center;gap:10px}
 .dua-feedback.complete{color:var(--sea)}
 .dua-feedback.incomplete{color:var(--rose)}
+.dua-reset{justify-self:center}
 
 /* 5. رحلة الرزق - Rizq Journey */
 .rizq-journey{position:relative;overflow:hidden}
 .rizq-path{position:relative;height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px}
 .rizq-path::before{content:"";position:absolute;top:50%;left:20px;right:20px;height:4px;background:linear-gradient(90deg,var(--rose),var(--sun),var(--sea));border-radius:2px;transform:translateY(-50%)}
-.rizq-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.rizq-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;cursor:pointer}
 .rizq-stage .marker{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--line);z-index:2;transition:all .4s}
 .rizq-stage.active .marker{background:var(--c);border-color:var(--c);transform:scale(1.3);box-shadow:0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
 .rizq-stage.completed .marker{background:var(--sea);border-color:var(--sea)}
@@ -1032,14 +1036,16 @@ a.ib{color:inherit;text-decoration:none}
 
 /* 6. طيف الإنفاق - Spending Spectrum */
 .spending-spectrum{display:grid;gap:16px}
-.spectrum-track{position:relative;height:60px;background:linear-gradient(90deg,var(--rose) 0%,var(--sun) 50%,var(--sea) 100%);border-radius:30px;overflow:hidden}
+.spectrum-track{position:relative;direction:ltr;height:60px;background:linear-gradient(90deg,var(--rose) 0%,var(--sea) 50%,var(--sun) 100%);border-radius:30px;overflow:hidden}
 .spectrum-track::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#fff2 50%,transparent 100%)}
-.spectrum-labels{display:flex;justify-content:space-between;padding:0 10px;font-size:.75rem;font-weight:700;color:var(--ink2)}
+.spectrum-labels{direction:ltr;display:flex;justify-content:space-between;padding:0 10px;font-size:.75rem;font-weight:700;color:var(--ink2)}
+.spectrum-labels span{direction:rtl}
 .spectrum-labels .l1{color:var(--rose)}
-.spectrum-labels .l2{color:var(--sun)}
-.spectrum-labels .l3{color:var(--sea)}
-.spectrum-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 4px 16px #0003;cursor:grab;z-index:5;transition:transform .15s,box-shadow .15s}
+.spectrum-labels .l2{color:var(--sea)}
+.spectrum-labels .l3{color:var(--sun)}
+.spectrum-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 4px 16px #0003;cursor:grab;z-index:5;touch-action:none;transition:transform .15s,box-shadow .15s}
 .spectrum-handle:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.1)}
+.spectrum-handle:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .spectrum-handle::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--c)}
 .spectrum-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .spectrum-zone{padding:12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;transition:all .3s}
@@ -1050,8 +1056,8 @@ a.ib{color:inherit;text-decoration:none}
 .spectrum-zone .desc{font-size:.75rem;color:var(--ink2);margin-top:4px;line-height:1.6}
 .spectrum-verdict{padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;line-height:1.8;text-align:center;min-height:60px;display:flex;align-items:center;justify-content:center}
 .spectrum-verdict.qawam{border-color:var(--sea);background:var(--seasoft);color:var(--sea)}
-.spectrum-verdict.israf{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
-.spectrum-verdict.iqtar{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.israf{border-color:var(--sun);background:var(--sunsoft);color:var(--sun)}
+.spectrum-verdict.iqtar{border-color:var(--rose);background:var(--rosesoft);color:var(--rose)}
 
 /* 7. سلسلة العواقب - Consequence Chain */
 .consequence-chain{display:grid;gap:12px}
@@ -1068,8 +1074,8 @@ a.ib{color:inherit;text-decoration:none}
 /* Responsive for new components */
 @media (max-width:980px){
   .rights-scale{grid-template-columns:1fr;gap:16px}
-  .scale-beam{order:-1}
-  .scale-beam .beam{width:80%}
+  .scale-pool{grid-template-columns:1fr}
+  #finalStars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .constellation{aspect-ratio:1/1}
   .chain-link{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto auto}
   .chain-link .step{grid-row:1/3}
@@ -1085,6 +1091,9 @@ a.ib{color:inherit;text-decoration:none}
   .rizq-stage{flex-direction:row;gap:12px;width:100%;justify-content:flex-start}
   .rizq-stage .desc{left:auto;right:100%;transform:none;margin-bottom:0;margin-right:10px}
   .rizq-stage:hover .desc,.rizq-stage.active .desc{transform:translateY(0)}
+}
+@media (max-width:420px){
+  #finalStars{grid-template-columns:1fr}
 }
 
 /* درس الحجر ٨٥–٩٩: مكوّنات خاصة بالدرس */
@@ -2051,16 +2060,184 @@ a.ib{color:inherit;text-decoration:none}
   <div class="card quiz" id="quiz"></div>
 </div>
 </section>
-
 <!-- ============ CERTIFICATE (shared, inserted after the quiz) ============ -->
 <section class="st" data-title="الشهادة" data-chap="الختام">
 <div class="wrap" style="max-width:900px">
   <div class="head"><span class="kick"><i><svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-award"/></svg></i>الشهادة</span><h2>شهادة <mark>تميّز</mark></h2>
   <p class="lead">تحصل على الشهادة من تجيب في التقويم بنسبة ٧٠٪ فأكثر.</p></div>
+  
   <div id="certArea"></div>
+  
+  <!-- Print-only area for high-quality certificate printing -->
+  <div class="cert-print-area" id="certPrintArea" aria-hidden="true"></div>
 </div>
 </section>
 
+<script>
+// Certificate rendering and printing functions (runs after core.js loads)
+(function() {
+  'use strict';
+  
+  // Wait for core.js to be loaded
+  function waitForCore() {
+    return typeof certCanvas === 'function' && typeof printImage === 'function';
+  }
+  
+  function initCert() {
+    if (!waitForCore()) {
+      setTimeout(initCert, 50);
+      return;
+    }
+    
+    const certArea = document.getElementById('certArea');
+    const certPrintArea = document.getElementById('certPrintArea');
+    if (!certArea) return;
+    
+    const CERT_MIN = 70;
+    let certURL = '', certFile = null, certJob = 0, certT = null, certPct = 0;
+    const AWARD = `<svg width="28" height="28" style="vertical-align:-6px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-award"/></svg>`;
+    
+    // Re-render certificate when station becomes active
+    const observer = new MutationObserver(() => {
+      if (certArea.closest('.st')?.classList.contains('active')) {
+        certRender();
+      }
+    });
+    observer.observe(certArea.closest('.st') || certArea, { attributes: true, attributeFilter: ['class'] });
+    
+    // Also check on page load
+    if (certArea.closest('.st')?.classList.contains('active')) {
+      certRender();
+    }
+    
+    async function certRender() {
+      const pct = store.get('certPct', 0);
+      certURL = '';
+      
+      if (pct < CERT_MIN) {
+        certArea.innerHTML = `<div class="cert-box locked">
+          <h3>${AWARD} الشهادة مقفلة</h3>
+          <p class="note">أجيبي عن أسئلة التقويم بنسبة ${ar(CERT_MIN)}٪ فأكثر لتظهر شهادتك هنا.</p>
+          <button class="btn sun sm mt" data-go="${ST.findIndex(s => s.querySelector('#quiz'))}">إلى التقويم</button>
+        </div>`;
+        return;
+      }
+      
+      certPct = pct;
+      const studentName = store.get('certName', '');
+      
+      certArea.innerHTML = `<div class="cert-box">
+        <h3>${AWARD} استحققتِ شهادة</h3>
+        <p class="note">نتيجتك في التقويم ${ar(pct)}٪. اكتبي اسمك الثلاثي كما تريدين أن يظهر في الشهادة.</p>
+        <input class="field" id="certName" maxlength="40" placeholder="اسم الطالبة" value="${esc(studentName)}">
+        <div id="certPreviewWrapper" class="cert-preview-wrapper" style="margin: 16px auto; max-width: 800px;">
+          <img id="certImg" alt="معاينة الشهادة" hidden>
+        </div>
+        <div class="cert-actions">
+          <button class="btn sun" id="certPrint"><svg><use href="#i-printer"/></svg> طباعة الشهادة</button>
+          <button class="btn sea" id="certSave"><svg><use href="#i-download"/></svg> حفظ صورة / مشاركة</button>
+        </div>
+        <p class="print-notice no-print"><strong>ملاحظة للطباعة:</strong> اضغطي «طباعة الشهادة» ثم اختاري الطابعة أو «حفظ كملف PDF». على الآيفون/آيباد: اضغطي مطولًا على المعاينة واختاري «مشاركة» → «طباعة».</p>
+      </div>`;
+      
+      const certNameInput = document.getElementById('certName');
+      certNameInput.oninput = (e) => {
+        store.set('certName', e.target.value.trim());
+        drawCert();
+      };
+      
+      document.getElementById('certPrint').onclick = () => {
+        if (certReady()) printCertificateHighQuality();
+      };
+      document.getElementById('certSave').onclick = () => {
+        if (certReady()) { sfx.win(); shareImage(certURL, certFile, 'شهادة.png', 'شهادة تميّز'); }
+      };
+      
+      await drawCert();
+    }
+    
+    async function drawCert() {
+      const job = ++certJob;
+      const name = (document.getElementById('certName') || {}).value?.trim() || store.get('certName', '');
+      
+      try {
+        const canvas = await certCanvas(name, certPct, store.get('certDate', Date.now()));
+        if (job !== certJob) return;
+        
+        certURL = canvas.toDataURL('image/png', 1.0);
+        const previewImg = document.getElementById('certImg');
+        if (previewImg) {
+          previewImg.src = certURL;
+          previewImg.hidden = false;
+        }
+        
+        canvas.toBlob(blob => {
+          if (job === certJob && blob) {
+            try { certFile = new File([blob], 'شهادة-' + (name || 'الطالبة') + '.png', { type: 'image/png' }); } catch(e) { certFile = null; }
+          }
+        }, 'image/png');
+        
+        // Also prepare print area
+        const printArea = document.getElementById('certPrintArea');
+        if (printArea) {
+          printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        }
+      } catch (e) {
+        console.error('Certificate draw error:', e);
+      }
+    }
+    
+    function certReady() {
+      const nameInput = document.getElementById('certName');
+      if (!nameInput?.value.trim()) {
+        toast('اكتبي اسمك أولًا');
+        nameInput?.focus();
+        return false;
+      }
+      if (!certURL) {
+        toast('لحظة… يتم تجهيز الشهادة');
+        drawCert();
+        return false;
+      }
+      return true;
+    }
+    
+    // High-quality print function
+    window.printCertificateHighQuality = async function() {
+      if (!certReady()) return;
+      
+      const printArea = document.getElementById('certPrintArea');
+      if (printArea) {
+        printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        
+        // Wait for image to load
+        await new Promise(resolve => {
+          const img = printArea.querySelector('img');
+          if (img.complete) resolve();
+          else img.onload = resolve;
+        });
+        
+        window.print();
+        printArea.innerHTML = '';
+      }
+    };
+    
+    // Expose for external use
+    window.certRender = certRender;
+  }
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCert);
+  } else {
+    initCert();
+  }
+})();
+
+// Escape helper (from core.js)
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+</script>
 
 <!-- ============ 26 TA'AMMUL + ISTAKHLIS ============ -->
 <section class="st" data-title="أتأمل وأستخلص" data-chap="الختام">
@@ -2258,7 +2435,13 @@ function go(i){
 }
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 function buildMap(){
-  $("#chaps").innerHTML=CHAPS.map(([c,col])=>`<div class="chap" style="--c:${col}"><h4><i></i>${c}</h4>${ST.map((s,k)=>s.dataset.chap===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("")}</div>`).join("");
+  const chapterOf=s=>s.dataset.chap||"محطات الدرس";
+  const groups=CHAPS.slice(),known=new Set(groups.map(([name])=>name));
+  ST.forEach(s=>{const name=chapterOf(s);if(!known.has(name)){groups.push([name,"var(--plum2)"]);known.add(name)}});
+  $("#chaps").innerHTML=groups.map(([c,col])=>{
+    const items=ST.map((s,k)=>chapterOf(s)===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("");
+    return items?`<div class="chap" style="--c:${col}"><h4><i></i>${esc(c)}</h4>${items}</div>`:"";
+  }).join("");
 }
 function openMap(){buildMap();$("#map").hidden=false}
 $("#where").onclick=openMap;$("#mapClose").onclick=()=>$("#map").hidden=true;
@@ -2405,12 +2588,30 @@ function showSheet(url,name,msg){$("#imgSheetImg").src=url;$("#imgSheetDl").href
 $("#imgSheetClose").onclick=()=>$("#imgSheet").classList.remove("on");
 $("#imgSheet").addEventListener("click",e=>{if(e.target.id==="imgSheet")$("#imgSheet").classList.remove("on")});
 /* يجب أن تكون الصورة جاهزة مسبقًا لتعمل الطباعة والمشاركة داخل اللمسة نفسها (متطلب سفاري الآيفون) */
-function printImage(url,name){
+function printImage(url,name, options = {}){
+  const { useCertArea = false, waitForLoad = true } = options;
   if(inApp||typeof window.print!=="function"){showSheet(url,name,"هذا المتصفح لا يدعم الطباعة. اضغطي مطولًا على الصورة واختاري «طباعة» أو «حفظ في الصور»، أو افتحي الرابط في Safari.");return}
-  $("#printArea").innerHTML=`<img src="${url}" alt="">`;tcReset();document.body.classList.add("pimg");
-  try{window.print()}catch(e){showSheet(url,name)}
+  
+  const targetArea = useCertArea ? $("#certPrintArea") : $("#printArea");
+  if (!targetArea) { showSheet(url, name); return; }
+  
+  targetArea.innerHTML = `<img class="cert-canvas" src="${url}" alt="${name}">`;
+  tcReset();
+  document.body.classList.add("pimg");
+  
+  if (waitForLoad) {
+    const img = targetArea.querySelector('img');
+    if (img) {
+      img.onload = () => { try{window.print()}catch(e){showSheet(url,name)} };
+      img.onerror = () => { try{window.print()}catch(e){showSheet(url,name)} };
+    } else {
+      try{window.print()}catch(e){showSheet(url,name)}
+    }
+  } else {
+    try{window.print()}catch(e){showSheet(url,name)}
+  }
 }
-addEventListener("afterprint",()=>document.body.classList.remove("pimg"));
+addEventListener("afterprint",()=>{document.body.classList.remove("pimg"); document.querySelectorAll("#printArea, #certPrintArea").forEach(el=>el.innerHTML="")});
 function shareImage(url,file,name,title){
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title}).catch(err=>{if(err&&err.name!=="AbortError")showSheet(url,name)});return}
   showSheet(url,name);
@@ -2432,7 +2633,7 @@ async function certCanvas(nm,pct,date){
   x.fillStyle=g;x.fillRect(0,0,W,22);x.fillRect(0,H-22,W,22);x.fillRect(0,0,22,H);x.fillRect(W-22,0,22,H);
   x.strokeStyle="#D98A1C";x.lineWidth=3;x.strokeRect(48,48,W-96,H-96);x.lineWidth=1.5;x.strokeRect(60,60,W-120,H-120);
   x.fillStyle="#F6C66B33";x.beginPath();x.arc(W-60,60,200,0,7);x.fill();x.beginPath();x.arc(60,H-60,170,0,7);x.fill();
-  if(logo){const lw=170,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,96)}
+  if(logo){const lw=260,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,82)}
   x.direction="rtl";x.textAlign="center";
   x.fillStyle="#33246E";x.font="700 104px Display";x.fillText("شهادة تميّز",W/2,350);
   x.fillStyle="#5E5A75";x.font="400 38px Body";x.fillText("تُمنح الطالبة",W/2,440);
@@ -2475,7 +2676,7 @@ function certRender(){
     <img id="certImg" alt="الشهادة" hidden>
     <div class="row center mt"><button class="btn sun sm" id="certPrint"><svg><use href="#i-print"/></svg> طباعة الشهادة</button><button class="btn sm" id="certSave"><svg><use href="#i-save"/></svg> حفظ صورة / مشاركة</button></div></div>`;
   $("#certName").oninput=e=>setName(e.target.value,e.target);
-  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png")};
+  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png",{useCertArea:true})};
   $("#certSave").onclick=()=>{if(certReady()){sfx.win();shareImage(certURL,certFile,"شهادة.png","شهادة تميّز")}};
   drawCert();
 }
@@ -2495,7 +2696,7 @@ async function tcDraw(){
 }
 $("#tcName").oninput=$("#tcPct").oninput=()=>{clearTimeout(tcT);tcT=setTimeout(tcDraw,300)};
 function tcOk(){if(!$("#tcName").value.trim()){toast("اكتبي اسم الطالبة أولًا");$("#tcName").focus();return false}if(!tcURL){toast("لحظة… يتم تجهيز الشهادة");tcDraw();return false}return true}
-$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png")};
+$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png",{useCertArea:true})};
 $("#tcSave").onclick=()=>{if(tcOk())shareImage(tcURL,tcFile,"شهادة.png","شهادة تميّز")};
 function tcReset(){tcReady=0;$("#tcAll").innerHTML=`<svg><use href="#i-award"/></svg> شهادات جميع الطالبات`}
 /* الضغطة الأولى تجهّز الشهادات، والثانية تطبعها (سفاري الآيفون يطبع داخل اللمسة فقط) */
@@ -2627,12 +2828,16 @@ const ICO={drop:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><pa
   star:'<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>'};
 function valuesCard(O){
   const A=O.items;let athI=store.get("athI",-1),vURL="",vFile=null,vJob=0,vT=null;
+  if(!Number.isInteger(athI)||athI < -1||athI >= A.length)athI=-1;
   $("#athar").innerHTML=A.map(([t,s,c,,ic],i)=>`<button class="ath" style="--c:${c}" data-i="${i}"><svg viewBox="0 0 24 24">${ic}</svg><b>${t}</b><small>${s}</small></button>`).join("");
   $("#pName").value=store.get("pName","");$("#pStep").value=store.get("pStep","");
   function render(){$$("#athar .ath").forEach((b,i)=>b.classList.toggle("on",i===athI));const a=A[athI],nm=$("#pName").value.trim(),st=$("#pStep").value.trim();
     $("#pN").textContent=nm||"اسمك هنا";$("#pQ").textContent=a?a[3]:O.def;
     $("#pD").innerHTML=a?`قيمتي: <b>${a[0]}</b><br>مبادرتي: ${esc(st||a[1])}`:"اختاري قيمة من الأعلى";
-    store.set("pName",nm);store.set("pStep",st);store.set("athI",athI);clearTimeout(vT);vT=setTimeout(draw,250)}
+    store.set("pName",nm);store.set("pStep",st);store.set("athI",athI);
+    const preview=$("#pPreview");
+    if(preview){vURL="";preview.hidden=true;$("#pPrint").disabled=true;$("#pSave").disabled=true;$("#pStatus").textContent=a?"جارٍ تجهيز معاينة البطاقة…":"اختاري قيمة لعرض معاينة البطاقة."}
+    clearTimeout(vT);vT=setTimeout(draw,250)}
   $("#athar").onclick=e=>{const b=e.target.closest(".ath");if(!b)return;athI=+b.dataset.i;render();sfx.ok()};
   $("#pName").oninput=render;$("#pStep").oninput=render;
   async function draw(){
@@ -2650,8 +2855,11 @@ function valuesCard(O){
     x.fillStyle="#fff";x.font="400 42px Body";wrapLines(x,"مبادرتي: "+($("#pStep").value.trim()||a[1]),W-180).forEach((l,i)=>x.fillText(l,W-90,y+350+i*72));
     x.font="600 34px Body";x.fillStyle="#F6C66B";x.fillText("وطن طموح • اقتصاد مزدهر • مجتمع حيوي",W-90,H-210);
     x.font="400 30px Body";x.fillStyle="#ffffffcc";x.fillText("أستاذة المادة: "+TEACHER,W-90,H-130);x.fillText("مديرة المدرسة: "+PRINCIPAL,W-90,H-84);
-    if(logo)x.drawImage(tinted(logo,200,200*logo.naturalHeight/logo.naturalWidth,"#fff"),80,H-230);
-    vURL=c.toDataURL("image/png");c.toBlob(b=>{if(job===vJob&&b)try{vFile=new File([b],"بطاقة-قيمتي.png",{type:"image/png"})}catch(e){vFile=null}},"image/png");
+    if(logo){const lw=270,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#fff"),70,H-250)}
+    vURL=c.toDataURL("image/png");
+    const preview=$("#pPreview");
+    if(preview&&job===vJob){preview.src=vURL;preview.hidden=false;$("#pStatus").textContent="معاينة البطاقة جاهزة للطباعة أو الحفظ.";$("#pPrint").disabled=false;$("#pSave").disabled=false}
+    c.toBlob(b=>{if(job===vJob&&b)try{vFile=new File([b],"بطاقة-قيمتي.png",{type:"image/png"})}catch(e){vFile=null}},"image/png");
   }
   function ready(){if(athI<0){toast("اختاري قيمة أولًا");return false}if(!vURL){toast("لحظة… يتم تجهيز البطاقة");draw();return false}return true}
   $("#pPrint").onclick=()=>{if(ready())printImage(vURL,"بطاقة-قيمتي.png")};
@@ -2664,68 +2872,84 @@ function valuesCard(O){
    ============================================================ */
 
 /* 1. ميزان الحقوق التفاعلي */
-function rightsScaleInit(scaleSel, leftItems, rightItems, fbSel, onBalanced){
+function rightsScaleInit(scaleSel, leftItems, rightItems, fbSel, onComplete){
   const leftPan=$(scaleSel+" .left .weight");
   const rightPan=$(scaleSel+" .right .weight");
-  const beam=$(scaleSel+" .beam");
-  const result=$(scaleSel+" .scale-result");
+  const result=$(fbSel);
+  const items=$$(scaleSel+" .scale-pool .weight-item");
   let leftCount=0, rightCount=0;
+  let selectedItem=null;
   const totalLeft=leftItems.length, totalRight=rightItems.length;
-  
-  function updateBalance(){
-    const diff=leftCount-rightCount;
-    beam.classList.remove("tipped-left","tipped-right","balanced");
-    if(diff>1) beam.classList.add("tipped-left");
-    else if(diff<-1) beam.classList.add("tipped-right");
-    else beam.classList.add("balanced");
-    
-    if(leftCount===totalLeft && rightCount===totalRight){
-      result.className="scale-result balanced";
-      result.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24"><use href="#i-check"/></svg> الميزان مستقر — الحقوق متوازنة';
-      if(onBalanced){onBalanced(); confetti(); sfx.win()}
-    }else if(leftCount>0 || rightCount>0){
-      result.className="scale-result imbalanced";
-      result.textContent=`الجانب الأيمن: ${rightCount}/${totalRight} — الجانب الأيسر: ${leftCount}/${totalLeft} — أكملي الميزان`;
+
+  function placeItem(item,pan){
+    if(!item||item.disabled)return;
+    const targetSide=pan.dataset.side;
+    if(item.dataset.side!==targetSide){
+      result.className="scale-result wrong";
+      result.textContent="هذه البطاقة لا تنتمي إلى هذه الجهة؛ اختاري الجهة الأخرى.";
+      sfx.no();
+      return;
+    }
+    item.classList.remove("selected");
+    item.classList.add("placed");
+    item.setAttribute("aria-pressed","false");
+    item.disabled=true;
+    pan.appendChild(item);
+    selectedItem=null;
+    if(targetSide==="left")leftCount++;else rightCount++;
+    sfx.ok();
+    if(leftCount===totalLeft&&rightCount===totalRight){
+      result.className="scale-result complete";
+      result.textContent="اكتمل تصنيف الحقوق. أحسنتِ.";
+      if(onComplete)onComplete();
+      confetti();
+      sfx.win();
+    }else{
+      result.className="scale-result";
+      result.textContent=`أحسنتِ. بقي تصنيف ${ar(totalLeft+totalRight-leftCount-rightCount)} بطاقات.`;
     }
   }
-  
-  // Make items draggable
-  $$(scaleSel+" .weight-item").forEach(item=>{
+
+  items.forEach(item=>{
+    item.setAttribute("aria-pressed","false");
+    item.onclick=()=>{
+      if(item.disabled)return;
+      selectedItem=selectedItem===item?null:item;
+      items.forEach(option=>{
+        option.classList.toggle("selected",option===selectedItem);
+        option.setAttribute("aria-pressed",String(option===selectedItem));
+      });
+      result.className="scale-result";
+      result.textContent=selectedItem?"اختيرت البطاقة. اختاري الجهة المناسبة.":"اختاري بطاقة ثم جهة تصنيفها.";
+      sfx.tap();
+    };
     item.draggable=true;
-    item.ondragstart=e=>{e.dataTransfer.setData("text",item.dataset.side+","+item.dataset.id); item.classList.add("dragging"); sfx.tap()};
-    item.ondragend=e=>{item.classList.remove("dragging")};
+    item.ondragstart=e=>{e.dataTransfer.setData("text/plain",item.dataset.id);item.classList.add("dragging");sfx.tap()};
+    item.ondragend=()=>item.classList.remove("dragging");
   });
-  
+
   [leftPan, rightPan].forEach(pan=>{
+    pan.onclick=e=>{if(e.target.closest(".weight-item"))return;placeItem(selectedItem,pan)};
+    pan.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();placeItem(selectedItem,pan)}};
     pan.ondragover=e=>{e.preventDefault(); pan.classList.add("drag-over")};
     pan.ondragleave=e=>{pan.classList.remove("drag-over")};
     pan.ondrop=e=>{
       e.preventDefault(); pan.classList.remove("drag-over");
-      const [side,id]=e.dataTransfer.getData("text").split(",");
-      const targetSide=pan.closest(".scale-pan").classList.contains("left")?"left":"right";
-      if(side!==targetSide) return; // Can't move to same side
-      
-      const item=$$(scaleSel+` .weight-item[data-side="${side}"][data-id="${id}"]`)[0];
-      if(!item || item.classList.contains("placed")) return;
-      
-      item.classList.add("placed");
-      pan.appendChild(item);
-      if(targetSide==="left") leftCount++; else rightCount++;
-      updateBalance();
-      sfx.ok();
+      const id=e.dataTransfer.getData("text/plain");
+      const item=$(scaleSel+` .scale-pool .weight-item[data-id="${id}"]`);
+      placeItem(item,pan);
     };
   });
-  
-  updateBalance();
 }
 
 /* 2. خريطة الحقوق المتصلة */
-function constellationInit(sel, nodes, edges, onComplete){
+function constellationInit(sel, nodes, edges, fbSel, onComplete){
   const svg=$(sel+" svg");
   const legend=$(sel+" .legend");
+  const feedback=$(fbSel);
   let activeNode=null;
   let completed=0;
-  
+
   // Build SVG
   svg.innerHTML=`
     <defs>
@@ -2734,73 +2958,70 @@ function constellationInit(sel, nodes, edges, onComplete){
       </marker>
     </defs>
     ${edges.map(([from,to])=>`<line class="edge" data-from="${from}" data-to="${to}" marker-end="url(#arrowhead)"/>`).join("")}
-    ${nodes.map((n,i)=>`<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})">
-      <circle r="18" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-      <text text-anchor="middle" dominant-baseline="middle" dy="0.35em">${n.label}</text>
+    ${nodes.map(n=>`<g class="node" data-id="${n.id}" style="--c:${n.color}" role="button" tabindex="0" aria-pressed="false" aria-label="${n.label}: ${n.detail}">
+      <g transform="translate(${n.x},${n.y})">
+        <circle r="34" fill="var(--card)" stroke="var(--c)" stroke-width="2"/>
+        <text text-anchor="middle" dominant-baseline="middle" dy="0.35em">${n.label}</text>
+      </g>
     </g>`).join("")}
   `;
-  
-  // Position edges
-  function positionEdges(){
-    $$(sel+" .edge").forEach(line=>{
-      const fromNode=$(sel+` .node[data-id="${line.dataset.from}"]`);
-      const toNode=$(sel+` .node[data-id="${line.dataset.to}"]`);
-      if(fromNode && toNode){
-        const fromRect=fromNode.getBoundingClientRect();
-        const toRect=toNode.getBoundingClientRect();
-        const svgRect=svg.getBoundingClientRect();
-        line.setAttribute("x1",fromRect.left-svgRect.left);
-        line.setAttribute("y1",fromRect.top-svgRect.top);
-        line.setAttribute("x2",toRect.left-svgRect.left);
-        line.setAttribute("y2",toRect.top-svgRect.top);
-      }
-    });
-  }
-  
-  // Node click
-  $$(sel+" .node").forEach(node=>{
-    node.onclick=()=>{
+
+  $$(sel+" .edge").forEach(line=>{
+    const from=nodes.find(n=>n.id===line.dataset.from);
+    const to=nodes.find(n=>n.id===line.dataset.to);
+    if(from&&to){
+      line.setAttribute("x1",from.x);
+      line.setAttribute("y1",from.y);
+      line.setAttribute("x2",to.x);
+      line.setAttribute("y2",to.y);
+    }
+  });
+
+  function activateNode(node){
       const id=node.dataset.id;
       const nodeData=nodes.find(n=>n.id===id);
       if(!nodeData) return;
       
       if(activeNode===id){
         node.classList.remove("active");
+        node.setAttribute("aria-pressed","false");
         $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
         activeNode=null;
-        $(fbSel).textContent="اضغطي على عقدة لاستكشاف الحق";
+        feedback.className="fb";
+        feedback.textContent="اضغطي على عقدة لاستكشاف الحق";
         return;
       }
       
-      $$(sel+" .node").forEach(n=>n.classList.remove("active"));
+      $$(sel+" .node").forEach(n=>{n.classList.remove("active");n.setAttribute("aria-pressed","false")});
       $$(sel+" .edge").forEach(e=>e.classList.remove("active"));
       node.classList.add("active");
+      node.setAttribute("aria-pressed","true");
       activeNode=id;
       
       // Highlight connected edges
-      $$(sel+` .edge[data-from="${id}"]`).forEach(e=>e.classList.add("active"));
-      $$(sel+` .edge[data-to="${id}"]`).forEach(e=>e.classList.add("active"));
+      $$(sel+` .edge[data-from="${id}"],${sel} .edge[data-to="${id}"]`).forEach(e=>{e.classList.add("active");e.style.setProperty("--c",nodeData.color)});
       
-      $(fbSel).innerHTML=`<b>${nodeData.label}</b>: ${nodeData.detail}<br><small>${nodeData.ayah}</small>`;
+      feedback.className="fb";
+      feedback.innerHTML=`<b>${nodeData.label}</b>: ${nodeData.detail}<br><small>${nodeData.ayah}</small>`;
       sfx.ok();
       
       if(!node.classList.contains("visited")){
         node.classList.add("visited");
         completed++;
         if(completed===nodes.length){
-          $(fbSel).className="fb ok";
-          $(fbSel).innerHTML+="<br><b>أحسنتِ! اكتملت خريطة الحقوق</b>";
+          feedback.className="fb ok";
+          feedback.innerHTML+="<br><b>أحسنتِ! اكتملت خريطة الحقوق</b>";
           confetti(); sfx.win();
           if(onComplete) onComplete();
         }
       }
-    };
+  }
+
+  $$(sel+" .node").forEach(node=>{
+    node.onclick=()=>activateNode(node);
+    node.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activateNode(node)}};
   });
-  
-  // Resize handler
-  new ResizeObserver(positionEdges).observe(svg);
-  positionEdges();
-  
+
   // Legend
   legend.innerHTML=nodes.map(n=>`<span class="legend-item"><span class="legend-dot" style="background:${n.color}"></span>${n.label}</span>`).join("");
 }
@@ -2808,20 +3029,14 @@ function constellationInit(sel, nodes, edges, onComplete){
 /* 3. مرآة النية */
 function intentionMirrorInit(sel, keywords){
   const textarea=$(sel+" textarea");
-  const metrics=$(sel+" .mirror-metric");
+  const metrics=$$(sel+" .mirror-metric");
   const feedback=$(sel+" .mirror-feedback");
-  
-  const categories={
-    pure:["لله","وجه الله","إخلاص","نية صالحة","ابتغاء الأجر","رضا الرب"],
-    mixed:["الناس","السمعة","الرياء","المدح","الشكر","المصلحة"],
-    showoff:["تفاخر","تكبر","استعلاء","مباهاة","رياء محض"]
-  };
-  
+
   textarea.oninput=()=>{
     const text=textarea.value;
     let scores={pure:0,mixed:0,showoff:0};
-    
-    Object.entries(categories).forEach(([cat,words])=>{
+
+    Object.entries(keywords).forEach(([cat,words])=>{
       words.forEach(w=>{
         const regex=new RegExp(w,"gi");
         const matches=text.match(regex);
@@ -2835,21 +3050,14 @@ function intentionMirrorInit(sel, keywords){
       m.querySelector(".value").textContent=ar(val);
       m.classList.toggle("active",val>0);
     });
-    
+
     const total=scores.pure+scores.mixed+scores.showoff;
-    if(total===0){
-      feedback.className="mirror-feedback";
-      feedback.textContent="اكتبي نيتك لتحليلها";
-    }else if(scores.pure>scores.mixed+scores.showoff){
-      feedback.className="mirror-feedback pure";
-      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> نية خالصة — تقبل الله';
-    }else if(scores.showoff>0){
-      feedback.className="mirror-feedback showoff";
-      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-alert"/></svg> حذارِ الرياء — أصلحي النية';
-    }else{
-      feedback.className="mirror-feedback mixed";
-      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-help"/></svg> نية مختلطة — جردي قلبك';
-    }
+    const labels={pure:"الإخلاص",mixed:"نظر الناس أو الثناء",showoff:"التفاخر أو الرياء"};
+    const found=Object.entries(scores).filter(([,count])=>count>0).map(([category,count])=>`${labels[category]} (${ar(count)})`);
+    feedback.className="mirror-feedback";
+    feedback.textContent=total===0
+      ?"لم تظهر هذه المؤشرات في النص؛ وهذا لا يثبت شيئًا عن النية."
+      :`رُصدت في النص عبارات عن: ${found.join("، ")}. هذه قراءة للكلمات فقط، ولا تكشف ما في القلب أو تحكم على قبول العمل.`;
   };
 }
 
@@ -2858,116 +3066,143 @@ function duaBuilderInit(sel, targetDua, words, onComplete){
   const slots=$(sel+" .dua-slots");
   const wordPool=$(sel+" .dua-words");
   const feedback=$(sel+" .dua-feedback");
+  const reset=$(sel+" .dua-reset");
   let placed=0;
   const total=targetDua.length;
-  
-  // Render target
-  $(sel+" .dua-target .arabic").textContent=targetDua.join(" ");
-  $(sel+" .dua-target .meaning").textContent=targetDua.map(w=>w.meaning).join(" — ");
-  
+
+  $(sel+" .dua-target .arabic").textContent="رتّبي كلمات الدعاء";
+  $(sel+" .dua-target .meaning").textContent="سيظهر نص الدعاء ومعناه بعد اكتمال الترتيب الصحيح.";
+  slots.innerHTML=targetDua.map((_,i)=>`<span class="dua-slot" data-index="${i}" aria-label="الموضع ${ar(i+1)}">…</span>`).join("");
   // Render word pool (shuffled)
   wordPool.innerHTML=shuffle(words.map((w,i)=>({...w,id:i}))).map(w=>`<button class="dua-word" data-id="${w.id}" draggable="true">${w.text}</button>`).join("");
-  
-  // Drag and drop
-  $$(sel+" .dua-word").forEach(word=>{
-    word.ondragstart=e=>{e.dataTransfer.setData("text",word.dataset.id); word.classList.add("dragging"); sfx.tap()};
-    word.ondragend=e=>{word.classList.remove("dragging")};
-  });
-  
-  slots.ondragover=e=>{e.preventDefault(); slots.classList.add("drag-over")};
-  slots.ondragleave=e=>{slots.classList.remove("drag-over")};
-  slots.ondrop=e=>{
-    e.preventDefault(); slots.classList.remove("drag-over");
-    const id=e.dataTransfer.getData("text");
-    const word=$$(sel+`.dua-word[data-id="${id}"]`)[0];
-    if(!word || word.classList.contains("used")) return;
-    
-    // Create slot element
-    const slot=document.createElement("div");
-    slot.className="dua-slot filled";
+
+  function placeWord(word){
+    if(!word||word.disabled||placed>=total)return;
+    if(word.textContent!==targetDua[placed].text){
+      word.classList.add("no");
+      feedback.className="dua-feedback incomplete";
+      feedback.textContent="ليست هذه الكلمة في هذا الموضع؛ اختاري كلمة أخرى.";
+      setTimeout(()=>word.classList.remove("no"),600);
+      sfx.no();
+      return;
+    }
+    const slot=$(`${sel} .dua-slot[data-index="${placed}"]`);
     slot.textContent=word.textContent;
-    slot.dataset.id=id;
-    slots.appendChild(slot);
-    
+    slot.classList.add("filled");
     word.classList.add("used");
+    word.disabled=true;
     placed++;
-    
     if(placed===total){
       slots.classList.add("ready");
+      $(sel+" .dua-target .arabic").textContent=targetDua.map(w=>w.text).join(" ");
+      $(sel+" .dua-target .meaning").textContent=targetDua.map(w=>w.meaning).join(" — ");
       feedback.className="dua-feedback complete";
-      feedback.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-check"/></svg> الدعاء مكتمل — اللهم تقبل';
-      if(onComplete){onComplete(); confetti(); sfx.win()}
+      feedback.textContent="أحسنتِ! رتبتِ الدعاء كما ورد في الآية.";
+      reset.disabled=false;
+      if(onComplete){onComplete();confetti();sfx.win()}
     }else{
       feedback.className="dua-feedback incomplete";
-      feedback.textContent=`أكمل الدعاء: ${placed}/${total}`;
+      feedback.textContent=`صحيح. اختاري الكلمة التالية (${ar(placed+1)} من ${ar(total)}).`;
     }
     sfx.ok();
-  };
-  
-  // Click to add (alternative to drag)
+  }
+
   $$(sel+" .dua-word").forEach(word=>{
-    word.onclick=()=>{
-      if(word.classList.contains("used")) return;
-      const event=new DragEvent("drop",{dataTransfer:{getData:()=>word.dataset.id}});
-      slots.dispatchEvent(event);
-    };
+    word.ondragstart=e=>{e.dataTransfer.setData("text/plain",word.dataset.id);word.classList.add("dragging");sfx.tap()};
+    word.ondragend=()=>word.classList.remove("dragging");
+    word.onclick=()=>placeWord(word);
   });
+
+  slots.ondragover=e=>{e.preventDefault();slots.classList.add("drag-over")};
+  slots.ondragleave=()=>slots.classList.remove("drag-over");
+  slots.ondrop=e=>{
+    e.preventDefault();
+    slots.classList.remove("drag-over");
+    const id=e.dataTransfer.getData("text/plain");
+    placeWord($(sel+`.dua-word[data-id="${id}"]`));
+  };
+  reset.onclick=()=>{
+    placed=0;
+    slots.classList.remove("ready");
+    $$(sel+" .dua-slot").forEach(slot=>{slot.textContent="…";slot.classList.remove("filled")});
+    $$(sel+" .dua-word").forEach(word=>{word.disabled=false;word.classList.remove("used","no")});
+    $(sel+" .dua-target .arabic").textContent="رتّبي كلمات الدعاء";
+    $(sel+" .dua-target .meaning").textContent="سيظهر نص الدعاء ومعناه بعد اكتمال الترتيب الصحيح.";
+    feedback.className="dua-feedback";
+    feedback.textContent="اختاري الكلمة الأولى.";
+    reset.disabled=true;
+  };
 }
 
 /* 5. رحلة الرزق */
 function rizqJourneyInit(sel, stages, onComplete){
   const path=$(sel+" .rizq-path");
   let current=0;
-  let completed=0;
-  
+
   path.innerHTML=stages.map((s,i)=>`<div class="rizq-stage" data-i="${i}" style="--c:${s.color}">
     <div class="marker"></div>
     <div class="label">${s.label}</div>
     <div class="desc">${s.desc}</div>
   </div>`).join("");
-  
+
+  const result=$(sel+" .rizq-result");
+  const next=$(sel+" .rizq-next");
   const stageEls=$$(sel+" .rizq-stage");
+  function showStage(i){
+    const stage=stages[i];
+    const title=document.createElement("b");
+    const detail=document.createElement("span");
+    const source=document.createElement("small");
+    title.textContent=stage.label;
+    detail.textContent=stage.desc;
+    source.textContent=stage.ayah;
+    result.className="rizq-result expanded";
+    result.replaceChildren(title,detail,source);
+  }
+  function updateStageAccess(){
+    stageEls.forEach((el,i)=>{
+      el.setAttribute("role","button");
+      el.tabIndex=i>current?-1:0;
+      el.setAttribute("aria-pressed",String(i===current));
+      el.setAttribute("aria-disabled",String(i>current));
+    });
+  }
   stageEls.forEach((el,i)=>{
-    el.onclick=()=>{
-      if(i!==current && i!==current-1) return; // Can only go forward or revisit
-      if(i===current){
-        el.classList.add("active");
-        $(sel+" .rizq-result").className="rizq-result expanded";
-        $(sel+" .rizq-result").innerHTML=`<b>${stages[i].label}</b>: ${stages[i].detail}<br><small>${stages[i].ayah}</small>`;
-        sfx.ok();
-      }
-    };
+    el.onclick=()=>{if(i>current)return;showStage(i);sfx.ok()};
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}};
   });
-  
-  $(sel+" .rizq-next").onclick=()=>{
+
+  next.onclick=()=>{
     if(current>=stages.length) return;
     const el=stageEls[current];
     el.classList.remove("active");
     el.classList.add("completed");
-    completed++;
     current++;
     if(current<stages.length){
       stageEls[current].classList.add("active");
-      $(sel+" .rizq-result").className="rizq-result expanded";
-      $(sel+" .rizq-result").innerHTML=`<b>${stages[current].label}</b>: ${stages[current].detail}<br><small>${stages[current].ayah}</small>`;
+      showStage(current);
       sfx.ok();
     }else{
-      $(sel+" .rizq-result").className="rizq-result expanded";
-      $(sel+" .rizq-result").innerHTML="<b>انتهت الرحلة</b> — إن ربك يبسط الرزق لمن يشاء ويقدر، إنه كان بعباده خبيراً بصيراً";
+      result.className="rizq-result expanded";
+      result.textContent="انتهت الرحلة — إن ربك يبسط الرزق لمن يشاء ويقدر، إنه كان بعباده خبيرًا بصيرًا.";
+      next.disabled=true;
       if(onComplete){onComplete(); confetti(); sfx.win()}
     }
+    updateStageAccess();
   };
-  
+
   $(sel+" .rizq-reset").onclick=()=>{
     stageEls.forEach(el=>el.classList.remove("active","completed"));
-    current=0; completed=0;
+    current=0;
     stageEls[0].classList.add("active");
-    $(sel+" .rizq-result").className="rizq-result";
-    $(sel+" .rizq-result").innerHTML="اضغطي «التالي» لبدء الرحلة";
+    next.disabled=false;
+    showStage(0);
+    updateStageAccess();
   };
-  
-  // Init first stage
+
   stageEls[0].classList.add("active");
+  showStage(0);
+  updateStageAccess();
 }
 
 /* 6. طيف الإنفاق */
@@ -2989,8 +3224,8 @@ function spendingSpectrumInit(sel, zones, onVerdict){
   function updateHandle(pos){
     position=Math.max(0,Math.min(100,pos));
     handle.style.left=position+"%";
-    handle.style.setProperty("--c", getZoneColor(position));
-    handle.querySelector("::before")?.style.setProperty("background", getZoneColor(position));
+    handle.style.setProperty("--c",getZoneColor(position));
+    handle.setAttribute("aria-valuenow",String(Math.round(position)));
     
     // Update zones
     zoneEls.forEach((z,i)=>{
@@ -3004,6 +3239,7 @@ function spendingSpectrumInit(sel, zones, onVerdict){
     if(zone){
       verdict.className=`spectrum-verdict ${zone.verdict}`;
       verdict.textContent=zone.verdictText;
+      handle.setAttribute("aria-valuetext",zone.title);
       if(onVerdict) onVerdict(zone);
     }
   }
@@ -3013,33 +3249,37 @@ function spendingSpectrumInit(sel, zones, onVerdict){
     return zone?zone.color:"var(--line)";
   }
   
-  // Drag handle
+  handle.setAttribute("role","slider");
+  handle.tabIndex=0;
+  handle.setAttribute("aria-label","مؤشر الاعتدال في الإنفاق");
+  handle.setAttribute("aria-valuemin","0");
+  handle.setAttribute("aria-valuemax","100");
+
+  function updateFromPointer(e){
+    const rect=track.getBoundingClientRect();
+    if(rect.width)updateHandle(((e.clientX-rect.left)/rect.width)*100);
+  }
+
   let dragging=false;
-  handle.onmousedown=e=>{dragging=true; e.preventDefault(); sfx.tap()};
-  document.onmousemove=e=>{
+  handle.onpointerdown=e=>{dragging=true;handle.setPointerCapture(e.pointerId);e.preventDefault();sfx.tap()};
+  handle.onpointermove=e=>{
     if(!dragging) return;
-    const rect=track.getBoundingClientRect();
-    const pos=((e.clientX-rect.left)/rect.width)*100;
-    updateHandle(pos);
+    updateFromPointer(e);
   };
-  document.onmouseup=()=>{if(dragging){dragging=false; sfx.ok()}};
-  
-  // Touch
-  handle.ontouchstart=e=>{dragging=true; sfx.tap()};
-  document.ontouchmove=e=>{
-    if(!dragging) return;
-    const rect=track.getBoundingClientRect();
-    const touch=e.touches[0];
-    const pos=((touch.clientX-rect.left)/rect.width)*100;
-    updateHandle(pos);
+  handle.onpointerup=()=>{if(dragging){dragging=false;sfx.ok()}};
+  handle.onpointercancel=()=>{dragging=false};
+
+  handle.onkeydown=e=>{
+    if(e.key==="ArrowLeft")updateHandle(position-5);
+    else if(e.key==="ArrowRight")updateHandle(position+5);
+    else if(e.key==="Home")updateHandle(0);
+    else if(e.key==="End")updateHandle(100);
+    else return;
+    e.preventDefault();
   };
-  document.ontouchend=()=>{if(dragging){dragging=false; sfx.ok()}};
-  
-  // Click on track
+
   track.onclick=e=>{
-    const rect=track.getBoundingClientRect();
-    const pos=((e.clientX-rect.left)/rect.width)*100;
-    updateHandle(pos);
+    if(e.target!==handle)updateFromPointer(e);
   };
   
   updateHandle(50);
@@ -3054,20 +3294,29 @@ function consequenceChainInit(sel, links, onComplete){
     <div class="step">${ar(i+1)}</div>
     <div class="cause">${l.cause}</div>
     <div class="arrow">→</div>
-    <div class="effect">${l.effect}</div>
-    <div class="evidence">${l.evidence}</div>
+    <div class="effect">اضغطي لكشف الدلالة</div>
+    <div class="evidence" hidden></div>
   </div>`).join("");
   
   $$(sel+" .chain-link").forEach((link,i)=>{
+    link.setAttribute("role","button");
+    link.tabIndex=0;
+    link.setAttribute("aria-expanded","false");
     link.onclick=()=>{
       if(link.classList.contains("active")) return;
       link.classList.add("active");
+      link.setAttribute("aria-expanded","true");
+      $(".effect",link).textContent=links[i].effect;
+      const evidence=$(".evidence",link);
+      evidence.textContent=links[i].evidence;
+      evidence.hidden=false;
       revealed++;
       sfx.ok();
       if(revealed===links.length){
         if(onComplete){onComplete(); confetti(); sfx.win()}
       }
     };
+    link.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();link.click()}};
   });
 }
 

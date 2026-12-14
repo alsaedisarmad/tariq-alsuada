@@ -384,6 +384,7 @@ h3{font-size:1.15rem;margin:0 0 8px;font-weight:700;color:var(--plum)}
 .road.s header b{color:var(--sun)}
 .road.h header b{color:var(--ash)}
 .road .lane{display:flex;flex-direction:column;gap:8px;flex:1}
+.road .lane .trait:disabled{pointer-events:none}
 .road .end{margin-top:12px;border-radius:18px;padding:12px 14px;font-weight:600;display:none;animation:pop .5s}
 .road.s .end{background:var(--seasoft);color:var(--sea)}
 .road.h .end{background:var(--rosesoft);color:var(--rose)}
@@ -1447,16 +1448,184 @@ a.ib{color:inherit;text-decoration:none}
   </div>
 </div>
 </section>
-
 <!-- ============ CERTIFICATE (shared, inserted after the quiz) ============ -->
 <section class="st" data-title="الشهادة" data-chap="الختام">
 <div class="wrap" style="max-width:900px">
   <div class="head"><span class="kick"><i><svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-award"/></svg></i>الشهادة</span><h2>شهادة <mark>تميّز</mark></h2>
   <p class="lead">تحصل على الشهادة من تجيب في التقويم بنسبة ٧٠٪ فأكثر.</p></div>
+  
   <div id="certArea"></div>
+  
+  <!-- Print-only area for high-quality certificate printing -->
+  <div class="cert-print-area" id="certPrintArea" aria-hidden="true"></div>
 </div>
 </section>
 
+<script>
+// Certificate rendering and printing functions (runs after core.js loads)
+(function() {
+  'use strict';
+  
+  // Wait for core.js to be loaded
+  function waitForCore() {
+    return typeof certCanvas === 'function' && typeof printImage === 'function';
+  }
+  
+  function initCert() {
+    if (!waitForCore()) {
+      setTimeout(initCert, 50);
+      return;
+    }
+    
+    const certArea = document.getElementById('certArea');
+    const certPrintArea = document.getElementById('certPrintArea');
+    if (!certArea) return;
+    
+    const CERT_MIN = 70;
+    let certURL = '', certFile = null, certJob = 0, certT = null, certPct = 0;
+    const AWARD = `<svg width="28" height="28" style="vertical-align:-6px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-award"/></svg>`;
+    
+    // Re-render certificate when station becomes active
+    const observer = new MutationObserver(() => {
+      if (certArea.closest('.st')?.classList.contains('active')) {
+        certRender();
+      }
+    });
+    observer.observe(certArea.closest('.st') || certArea, { attributes: true, attributeFilter: ['class'] });
+    
+    // Also check on page load
+    if (certArea.closest('.st')?.classList.contains('active')) {
+      certRender();
+    }
+    
+    async function certRender() {
+      const pct = store.get('certPct', 0);
+      certURL = '';
+      
+      if (pct < CERT_MIN) {
+        certArea.innerHTML = `<div class="cert-box locked">
+          <h3>${AWARD} الشهادة مقفلة</h3>
+          <p class="note">أجيبي عن أسئلة التقويم بنسبة ${ar(CERT_MIN)}٪ فأكثر لتظهر شهادتك هنا.</p>
+          <button class="btn sun sm mt" data-go="${ST.findIndex(s => s.querySelector('#quiz'))}">إلى التقويم</button>
+        </div>`;
+        return;
+      }
+      
+      certPct = pct;
+      const studentName = store.get('certName', '');
+      
+      certArea.innerHTML = `<div class="cert-box">
+        <h3>${AWARD} استحققتِ شهادة</h3>
+        <p class="note">نتيجتك في التقويم ${ar(pct)}٪. اكتبي اسمك الثلاثي كما تريدين أن يظهر في الشهادة.</p>
+        <input class="field" id="certName" maxlength="40" placeholder="اسم الطالبة" value="${esc(studentName)}">
+        <div id="certPreviewWrapper" class="cert-preview-wrapper" style="margin: 16px auto; max-width: 800px;">
+          <img id="certImg" alt="معاينة الشهادة" hidden>
+        </div>
+        <div class="cert-actions">
+          <button class="btn sun" id="certPrint"><svg><use href="#i-printer"/></svg> طباعة الشهادة</button>
+          <button class="btn sea" id="certSave"><svg><use href="#i-download"/></svg> حفظ صورة / مشاركة</button>
+        </div>
+        <p class="print-notice no-print"><strong>ملاحظة للطباعة:</strong> اضغطي «طباعة الشهادة» ثم اختاري الطابعة أو «حفظ كملف PDF». على الآيفون/آيباد: اضغطي مطولًا على المعاينة واختاري «مشاركة» → «طباعة».</p>
+      </div>`;
+      
+      const certNameInput = document.getElementById('certName');
+      certNameInput.oninput = (e) => {
+        store.set('certName', e.target.value.trim());
+        drawCert();
+      };
+      
+      document.getElementById('certPrint').onclick = () => {
+        if (certReady()) printCertificateHighQuality();
+      };
+      document.getElementById('certSave').onclick = () => {
+        if (certReady()) { sfx.win(); shareImage(certURL, certFile, 'شهادة.png', 'شهادة تميّز'); }
+      };
+      
+      await drawCert();
+    }
+    
+    async function drawCert() {
+      const job = ++certJob;
+      const name = (document.getElementById('certName') || {}).value?.trim() || store.get('certName', '');
+      
+      try {
+        const canvas = await certCanvas(name, certPct, store.get('certDate', Date.now()));
+        if (job !== certJob) return;
+        
+        certURL = canvas.toDataURL('image/png', 1.0);
+        const previewImg = document.getElementById('certImg');
+        if (previewImg) {
+          previewImg.src = certURL;
+          previewImg.hidden = false;
+        }
+        
+        canvas.toBlob(blob => {
+          if (job === certJob && blob) {
+            try { certFile = new File([blob], 'شهادة-' + (name || 'الطالبة') + '.png', { type: 'image/png' }); } catch(e) { certFile = null; }
+          }
+        }, 'image/png');
+        
+        // Also prepare print area
+        const printArea = document.getElementById('certPrintArea');
+        if (printArea) {
+          printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        }
+      } catch (e) {
+        console.error('Certificate draw error:', e);
+      }
+    }
+    
+    function certReady() {
+      const nameInput = document.getElementById('certName');
+      if (!nameInput?.value.trim()) {
+        toast('اكتبي اسمك أولًا');
+        nameInput?.focus();
+        return false;
+      }
+      if (!certURL) {
+        toast('لحظة… يتم تجهيز الشهادة');
+        drawCert();
+        return false;
+      }
+      return true;
+    }
+    
+    // High-quality print function
+    window.printCertificateHighQuality = async function() {
+      if (!certReady()) return;
+      
+      const printArea = document.getElementById('certPrintArea');
+      if (printArea) {
+        printArea.innerHTML = `<img class="cert-canvas" src="${certURL}" alt="الشهادة">`;
+        
+        // Wait for image to load
+        await new Promise(resolve => {
+          const img = printArea.querySelector('img');
+          if (img.complete) resolve();
+          else img.onload = resolve;
+        });
+        
+        window.print();
+        printArea.innerHTML = '';
+      }
+    };
+    
+    // Expose for external use
+    window.certRender = certRender;
+  }
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCert);
+  } else {
+    initCert();
+  }
+})();
+
+// Escape helper (from core.js)
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+</script>
 
 <!-- ============ 21 GAME + IDEAS ============ -->
 <section class="st" data-title="أناقش وأستنبط" data-chap="الختام">
@@ -1627,7 +1796,13 @@ function go(i){
 }
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 function buildMap(){
-  $("#chaps").innerHTML=CHAPS.map(([c,col])=>`<div class="chap" style="--c:${col}"><h4><i></i>${c}</h4>${ST.map((s,k)=>s.dataset.chap===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("")}</div>`).join("");
+  const chapterOf=s=>s.dataset.chap||"محطات الدرس";
+  const groups=CHAPS.slice(),known=new Set(groups.map(([name])=>name));
+  ST.forEach(s=>{const name=chapterOf(s);if(!known.has(name)){groups.push([name,"var(--plum2)"]);known.add(name)}});
+  $("#chaps").innerHTML=groups.map(([c,col])=>{
+    const items=ST.map((s,k)=>chapterOf(s)===c?`<button class="mst${seen.has(k)?" seen":""}${k===cur?" cur":""}" data-k="${k}"><span>${ar(k+1)}</span>${esc(s.dataset.title)}</button>`:"").join("");
+    return items?`<div class="chap" style="--c:${col}"><h4><i></i>${esc(c)}</h4>${items}</div>`:"";
+  }).join("");
 }
 function openMap(){buildMap();$("#map").hidden=false}
 $("#where").onclick=openMap;$("#mapClose").onclick=()=>$("#map").hidden=true;
@@ -1774,12 +1949,30 @@ function showSheet(url,name,msg){$("#imgSheetImg").src=url;$("#imgSheetDl").href
 $("#imgSheetClose").onclick=()=>$("#imgSheet").classList.remove("on");
 $("#imgSheet").addEventListener("click",e=>{if(e.target.id==="imgSheet")$("#imgSheet").classList.remove("on")});
 /* يجب أن تكون الصورة جاهزة مسبقًا لتعمل الطباعة والمشاركة داخل اللمسة نفسها (متطلب سفاري الآيفون) */
-function printImage(url,name){
+function printImage(url,name, options = {}){
+  const { useCertArea = false, waitForLoad = true } = options;
   if(inApp||typeof window.print!=="function"){showSheet(url,name,"هذا المتصفح لا يدعم الطباعة. اضغطي مطولًا على الصورة واختاري «طباعة» أو «حفظ في الصور»، أو افتحي الرابط في Safari.");return}
-  $("#printArea").innerHTML=`<img src="${url}" alt="">`;tcReset();document.body.classList.add("pimg");
-  try{window.print()}catch(e){showSheet(url,name)}
+  
+  const targetArea = useCertArea ? $("#certPrintArea") : $("#printArea");
+  if (!targetArea) { showSheet(url, name); return; }
+  
+  targetArea.innerHTML = `<img class="cert-canvas" src="${url}" alt="${name}">`;
+  tcReset();
+  document.body.classList.add("pimg");
+  
+  if (waitForLoad) {
+    const img = targetArea.querySelector('img');
+    if (img) {
+      img.onload = () => { try{window.print()}catch(e){showSheet(url,name)} };
+      img.onerror = () => { try{window.print()}catch(e){showSheet(url,name)} };
+    } else {
+      try{window.print()}catch(e){showSheet(url,name)}
+    }
+  } else {
+    try{window.print()}catch(e){showSheet(url,name)}
+  }
 }
-addEventListener("afterprint",()=>document.body.classList.remove("pimg"));
+addEventListener("afterprint",()=>{document.body.classList.remove("pimg"); document.querySelectorAll("#printArea, #certPrintArea").forEach(el=>el.innerHTML="")});
 function shareImage(url,file,name,title){
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title}).catch(err=>{if(err&&err.name!=="AbortError")showSheet(url,name)});return}
   showSheet(url,name);
@@ -1801,7 +1994,7 @@ async function certCanvas(nm,pct,date){
   x.fillStyle=g;x.fillRect(0,0,W,22);x.fillRect(0,H-22,W,22);x.fillRect(0,0,22,H);x.fillRect(W-22,0,22,H);
   x.strokeStyle="#D98A1C";x.lineWidth=3;x.strokeRect(48,48,W-96,H-96);x.lineWidth=1.5;x.strokeRect(60,60,W-120,H-120);
   x.fillStyle="#F6C66B33";x.beginPath();x.arc(W-60,60,200,0,7);x.fill();x.beginPath();x.arc(60,H-60,170,0,7);x.fill();
-  if(logo){const lw=170,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,96)}
+  if(logo){const lw=260,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(tinted(logo,lw,lh,"#33246E"),W/2-lw/2,82)}
   x.direction="rtl";x.textAlign="center";
   x.fillStyle="#33246E";x.font="700 104px Display";x.fillText("شهادة تميّز",W/2,350);
   x.fillStyle="#5E5A75";x.font="400 38px Body";x.fillText("تُمنح الطالبة",W/2,440);
@@ -1844,7 +2037,7 @@ function certRender(){
     <img id="certImg" alt="الشهادة" hidden>
     <div class="row center mt"><button class="btn sun sm" id="certPrint"><svg><use href="#i-print"/></svg> طباعة الشهادة</button><button class="btn sm" id="certSave"><svg><use href="#i-save"/></svg> حفظ صورة / مشاركة</button></div></div>`;
   $("#certName").oninput=e=>setName(e.target.value,e.target);
-  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png")};
+  $("#certPrint").onclick=()=>{if(certReady())printImage(certURL,"شهادة.png",{useCertArea:true})};
   $("#certSave").onclick=()=>{if(certReady()){sfx.win();shareImage(certURL,certFile,"شهادة.png","شهادة تميّز")}};
   drawCert();
 }
@@ -1864,7 +2057,7 @@ async function tcDraw(){
 }
 $("#tcName").oninput=$("#tcPct").oninput=()=>{clearTimeout(tcT);tcT=setTimeout(tcDraw,300)};
 function tcOk(){if(!$("#tcName").value.trim()){toast("اكتبي اسم الطالبة أولًا");$("#tcName").focus();return false}if(!tcURL){toast("لحظة… يتم تجهيز الشهادة");tcDraw();return false}return true}
-$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png")};
+$("#tcPrint").onclick=()=>{if(tcOk())printImage(tcURL,"شهادة.png",{useCertArea:true})};
 $("#tcSave").onclick=()=>{if(tcOk())shareImage(tcURL,tcFile,"شهادة.png","شهادة تميّز")};
 function tcReset(){tcReady=0;$("#tcAll").innerHTML=`<svg><use href="#i-award"/></svg> شهادات جميع الطالبات`}
 /* الضغطة الأولى تجهّز الشهادات، والثانية تطبعها (سفاري الآيفون يطبع داخل اللمسة فقط) */
