@@ -2008,10 +2008,8 @@ a.ib{color:inherit;text-decoration:none}
   }
 })();
 
-// Escape helper (from core.js)
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-}
+// esc() is provided by core.js (loaded before this script runs via waitForCore)
+// No need to redefine it here
 </script>
 
 <!-- ============ 29 ISTAKHLIS + ABHATH ============ -->

@@ -227,7 +227,14 @@
 <section class="st" data-title="رحلة نزول القرآن والحكمة" data-chap="القرآن والعلم">
 <div class="wrap">
   <div class="head animate-fade-in-up"><span class="kick"><i>٩</i>خصائص القرآن</span><h2>رحلة <mark>نزول القرآن</mark> منجّمًا</h2><p class="lead">تتبّعي مراحل نزول القرآن الكريم، ثم طابقي كل نص بحكمته.</p></div>
-  <div class="card enhanced animate-fade-in-scale" id="revelationJourney"></div>
+  <div class="rizq-journey" id="revelationJourney">
+    <div class="rizq-path" id="revelationPath"></div>
+    <div class="rizq-controls">
+      <button class="btn sun rizq-next"><svg><use href="#i-next"/></svg> التالي</button>
+      <button class="btn ghost rizq-reset"><svg><use href="#i-replay"/></svg> إعادة</button>
+    </div>
+    <div class="rizq-result" id="revelationResult">اضغطي «التالي» لبدء الرحلة</div>
+  </div>
   <div class="card enhanced animate-fade-in-up delay-1 mt">
     <h3>استنبطي الحكمة من نزول القرآن مفرّقًا</h3>
     <div id="revelationMatch" class="mt"></div>
@@ -272,11 +279,23 @@
 <section class="st" data-title="تنزيه الله وتكبيره" data-chap="القرآن والعلم">
 <div class="wrap">
   <div class="head animate-fade-in-up"><span class="kick"><i>١٢</i>التنزيه والتوحيد</span><h2>كوكبة <mark>تنزيه الله</mark> وتركيب آية التكبير</h2></div>
-  <div class="card enhanced animate-fade-in-scale" id="constellation"></div>
+  <div class="card enhanced animate-fade-in-scale" id="constellation">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="legend"></div>
+  </div>
   <p class="fb animate-fade-in-up" id="constellationFb"></p>
   <div class="card enhanced animate-fade-in-up mt">
     <h3>ركّبي ختام سورة الإسراء (الآية ١١١)</h3>
-    <div class="enhanced" id="duaBuilder"></div>
+    <div class="dua-builder" id="duaBuilder">
+      <div class="dua-target">
+        <div class="arabic"></div>
+        <div class="meaning"></div>
+      </div>
+      <div class="dua-words" id="duaWords"></div>
+      <div class="dua-slots" id="duaSlots" aria-label="مواضع كلمات الدعاء"></div>
+      <div class="dua-feedback" id="duaFeedback" role="status" aria-live="polite">اختاري الكلمة الأولى.</div>
+      <button class="btn ghost sm dua-reset" type="button" disabled>إعادة المحاولة</button>
+    </div>
   </div>
 </div>
 </section>

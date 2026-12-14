@@ -1,0 +1,6 @@
+Player exists: True
+Audio element exists: True
+Audio src: data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNvMgAAAAhmcmVlAB0au21kYXQhAAUAoBv/wAAAAAAAAA
+Ayat element exists: True
+Ayat content: 
+ERROR: Cannot set properties of null (setting 'innerHTML')

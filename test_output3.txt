@@ -1,0 +1,16 @@
+Player exists: True
+Audio element exists: True
+Ayat element exists: True
+Ayat content: ""
+CertArea element exists: True
+CertArea content: ""
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+
+JS Evaluation:
+  hasVersesInit: True
+  hasAyat: True
+  hasCertArea: True
+  ayatHTML: <span class="aya cur" data-i="0"><span class="m g">وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ ۖ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ ۚ إِنَّ قَتْلَهُمْ كَانَ خِطْئًا كَبِيرًا</span></span><span cl
+  certAreaHTML: <div class="cert-box locked"><h3><svg width="28" height="28" style="vertical-align:-6px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-award"></use></svg> الشهادة مقفلة</h3><p class="no
+  ST: True
+  versesInitDefined: True
