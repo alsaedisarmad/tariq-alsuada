@@ -1318,9 +1318,15 @@ a.ib{color:inherit;text-decoration:none}
 <!-- ============ 2 DAWN ============ -->
 <section class="st" data-title="إشراقة صباحية" data-chap="البداية">
 <div class="wrap" style="max-width:860px">
-  <div class="dawnbox animate-fade-in-scale" id="dawn"><span class="tag sun">إشراقة صباحية</span><p class="ln">اللهم اهدنا لأحسن الأخلاق، لا يهدي لأحسنها إلا أنت.</p><p class="ln">واصرف عنّا سيّئها، لا يصرف عنّا سيّئها إلا أنت، واجعل القرآن ربيع قلوبنا.</p></div>
+  <div class="dawnbox animate-fade-in-scale" id="dawn">
+    <div class="sunrise"><i></i></div>
+    <span class="tag sun">إشراقة صباحية</span>
+    <p class="ln">اللهم اهدنا لأحسن الأخلاق، لا يهدي لأحسنها إلا أنت.</p>
+    <p class="ln">واصرف عنّا سيّئها، لا يصرف عنّا سيّئها إلا أنت، واجعل القرآن ربيع قلوبنا.</p>
+    <p class="ln gm">صباح الخير</p>
+  </div>
   <div class="card tabari animate-fade-in-up delay-1"><div><blockquote>﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</blockquote><cite>سورة الإسراء، الآية ٩</cite></div></div>
-  <div class="row center mt animate-fade-in-up delay-2"><button class="btn ghost sm" id="dawnAgain"><svg><use href="#i-replay"/></svg> أعيدي الإشراقة</button></div>
+  <div class="row center mt animate-fade-in-up delay-2"><button class="btn ghost sm" id="dawnAgain"><svg><use href="#i-replay"/></svg> أعيدي الإشراقة</button><span class="note">سؤال: كيف نترجم معنى الآية في تعاملنا اليوم؟</span></div>
 </div>
 </section>
 
@@ -1530,7 +1536,7 @@ a.ib{color:inherit;text-decoration:none}
 <section class="st" data-title="مال اليتيم والعهد وعواقب الغش" data-chap="المكارم">
 <div class="wrap">
   <div class="head animate-fade-in-up"><span class="kick"><i>١٣</i>أمانة وعدل</span><h2>سلسلة <mark>عواقب الغش</mark> وأداء الحقوق</h2><p class="lead">اضغطي على حلقات السلسلة لتكتشفي أثر الغش في الدنيا والآخرة. تأثيرات بصرية متسلسلة.</p></div>
-  <div class="card enhanced animate-fade-in-scale" id="consequenceChain"></div>
+  <div class="consequence-chain" id="consequenceChain"></div>
   <div class="grid3 mt stagger-list">
     <article class="card enhanced animate-fade-in-up"><h3>مال اليتيم</h3><p>الإنفاق عليه وتنميته بالتجارة وعدم تعريضه للأخطار حتى يبلغ أشده.</p></article>
     <article class="card enhanced animate-fade-in-up delay-1"><h3>الوفاء بالعهد</h3><p>يشمل العهد مع الله ومع الخلق، والعباد مسؤولون عنه يوم القيامة.</p></article>
@@ -3141,11 +3147,11 @@ buildPairMatch("#vocabMatch", [
 
 // ========== 10 CONSTELLATION ==========
 constellationInit("#constellation", [
-  {id:"n1", label:"حفظ النفس", x:50, y:18, verse:"﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ﴾", desc:"تحريم قتل الأولاد خشية الفقر وتحريم القتل بغير حق."},
-  {id:"n2", label:"صيانة العرض", x:82, y:38, verse:"﴿وَلَا تَقْرَبُوا الزِّنَا﴾", desc:"سد ذرائع الفاحشة ومقدماتها لحفظ الأسرة والمجتمع."},
-  {id:"n3", label:"الأمانة والعدل", x:72, y:76, verse:"﴿وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ﴾", desc:"حفظ مال اليتيم والوفاء بالعهد وإيفاء الكيل والميزان."},
-  {id:"n4", label:"التثبت", x:28, y:76, verse:"﴿وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ﴾", desc:"مسؤولية السمع والبصر والفؤاد أمام الله يوم القيامة."},
-  {id:"n5", label:"التواضع", x:18, y:38, verse:"﴿وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا﴾", desc:"النهي عن الكبر والخيلاء وختم الوصايا بالتوحيد والحكمة."}
+  {id:"n1", label:"حفظ النفس", x:50, y:18, color:"var(--rose)", ayah:"﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ﴾", detail:"تحريم قتل الأولاد خشية الفقر وتحريم القتل بغير حق."},
+  {id:"n2", label:"صيانة العرض", x:82, y:38, color:"var(--sun)", ayah:"﴿وَلَا تَقْرَبُوا الزِّنَا﴾", detail:"سد ذرائع الفاحشة ومقدماتها لحفظ الأسرة والمجتمع."},
+  {id:"n3", label:"الأمانة والعدل", x:72, y:76, color:"var(--sea)", ayah:"﴿وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ﴾", detail:"حفظ مال اليتيم والوفاء بالعهد وإيفاء الكيل والميزان."},
+  {id:"n4", label:"التثبت", x:28, y:76, color:"var(--plum)", ayah:"﴿وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ﴾", detail:"مسؤولية السمع والبصر والفؤاد أمام الله يوم القيامة."},
+  {id:"n5", label:"التواضع", x:18, y:38, color:"var(--plum2)", ayah:"﴿وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا﴾", detail:"النهي عن الكبر والخيلاء وختم الوصايا بالتوحيد والحكمة."}
 ], [
   ["n1", "n2"], ["n2", "n3"], ["n3", "n4"], ["n4", "n5"], ["n5", "n1"]
 ], "#constellationFb", () => {
@@ -3176,24 +3182,43 @@ keepFields(".keep-justice", "justiceNote");
 
 // ========== 14 CONSEQUENCE CHAIN ==========
 consequenceChainInit("#consequenceChain", [
-  {title:"الخطوة ١: الغش في الكيل أو الميزان", detail:"يتوهم الغاش أنه يزيد ربحه بالاحتيال وبخس حقوق الناس."},
-  {title:"الخطوة ٢: محق البركة", detail:"البركة بيد الله، والغش يحجب الرزق ويمحق بركته."},
-  {title:"الخطوة ٣: ذهاب الطمأنينة والسمعة", detail:"يورث الغش ضيق الصدر والسمعة السيئة وفساد التعامل."},
-  {title:"الخطوة ٤: العقوبة في الدنيا والآخرة", detail:"عاقبة الأمانة والعدل ﴿خَيْرٌ وَأَحْسَنُ تَأْوِيلًا﴾ بخلاف عاقبة الغش."}
+  {color:"var(--rose)", cause:"الغش في الكيل أو الميزان", effect:"يتوهم الغاش أنه يزيد ربحه بالاحتيال وبخس حقوق الناس.", evidence:"البركة بيد الله، والغش يحجب الرزق ويمحق بركته."},
+  {color:"var(--sun)", cause:"محق البركة", effect:"البركة بيد الله، والغش يحجب الرزق ويمحق بركته.", evidence:"يورث الغش ضيق الصدر والسمعة السيئة وفساد التعامل."},
+  {color:"var(--sea)", cause:"ذهاب الطمأنينة والسمعة", effect:"يورث الغش ضيق الصدر والسمعة السيئة وفساد التعامل.", evidence:"عاقبة الأمانة والعدل ﴿خَيْرٌ وَأَحْسَنُ تَأْوِيلًا﴾ بخلاف عاقبة الغش."},
+  {color:"var(--plum)", cause:"العقوبة في الدنيا والآخرة", effect:"عاقبة الأمانة والعدل ﴿خَيْرٌ وَأَحْسَنُ تَأْوِيلًا﴾ بخلاف عاقبة الغش.", evidence:"من غش فليس منا، ومن لا يرحم لا يُرحم."}
 ], () => { sfx.win(); });
 
 // ========== 15 INTENTION MIRROR & DUA BUILDER ==========
 intentionMirrorInit("#intentionMirror", {
-  "تثبت": "رائع! التثبت من الخبر قبل نقله يحفظ الأمانة.",
-  "صدق": "جميل! الصدق في القول يرضي الله.",
-  "سمع": "احفظي سمعك عن الشائعات والغيبة.",
-  "بصر": "غض البصر يحفظ القلب ويزكيه."
+  pure: ["لله", "وجه الله", "إخلاص", "نية صالحة", "ابتغاء الأجر", "رضا الرب", "تثبت", "صدق"],
+  mixed: ["الناس", "السمعة", "الرياء", "المدح", "الشكر", "المصلحة", "يروني", "يرضون"],
+  showoff: ["تفاخر", "تكبر", "استعلاء", "مباهاة", "رياء محض", "أنظروني", "أعجب"]
 });
-duaBuilderInit("#duaBuilder",
-  ["اللهم", "إني", "أعوذ بك", "من شر", "سمعي", "وبصري", "ولساني", "وقلبي"],
-  ["اللهم", "إني", "أعوذ بك", "من شر", "سمعي", "وبصري", "ولساني", "وقلبي"],
-  () => { sfx.win(); }
-);
+const duaTarget31 = [
+  {text:"اللهم", meaning:"يا الله"},
+  {text:"إني", meaning:"أنا"},
+  {text:"أعوذ بك", meaning:"ألجأ إليك وأحتمي بك"},
+  {text:"من شر", meaning:"من سوء"},
+  {text:"سمعي", meaning:"سمعـي"},
+  {text:"وبصري", meaning:"وبصرِي"},
+  {text:"ولساني", meaning:"ولسانـي"},
+  {text:"وقلبي", meaning:"وقلبـي"}
+];
+const duaWords31 = [
+  {text:"اللهم", meaning:"يا الله"},
+  {text:"إني", meaning:"أنا"},
+  {text:"أعوذ بك", meaning:"ألجأ إليك وأحتمي بك"},
+  {text:"من شر", meaning:"من سوء"},
+  {text:"سمعي", meaning:"سمعـي"},
+  {text:"وبصري", meaning:"وبصرِي"},
+  {text:"ولساني", meaning:"ولسانـي"},
+  {text:"وقلبي", meaning:"وقلبـي"},
+  {text:"رب", meaning:"ربّي"},
+  {text:"أستغفرك", meaning:"أطلب مغفرتك"},
+  {text:"لي", meaning:"لي"},
+  {text:"ولوالدي", meaning:"ولوالدَي"}
+];
+duaBuilderInit("#duaBuilder", duaTarget31, duaWords31, () => { sfx.win(); });
 
 // ========== 16 SORT PROHIBITIONS ==========
 sortInit("#prohibPool", "#prohibLanes", "#prohibFb", "#prohibReset", [
